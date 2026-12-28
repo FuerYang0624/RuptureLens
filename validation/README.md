@@ -160,3 +160,8 @@ NGL 日解先剔除地震所在 GPS 日，分别比较前后 3、5、7、10 天�
 
 [Geoscience Australia](https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/gnss-networks/data-and-site-logs) 和参与台网提供 1 Hz 原始 RINEX 观测，按 [CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/) 标示来源。本站解压、筛选、差分、旋转并统计，未重新托管 RINEX 文件。五分钟解及日解来源为 [Nevada Geodetic Laboratory](https://geodesy.unr.edu/)，引用 [Blewitt、Hammond 与 Kreemer（2018）](https://doi.org/10.1029/2018EO104623)。广播导航电文来自 NOAA CORS。事后 CODE 精密轨道和 5 秒钟差来自 Scripps 镜像。计算使用 RTKLIB 2.4.3 和 RuptureLens。
 
+
+
+## 多震时窗与观测边界
+
+[花莲与太平洋跨日记录](sequence.md)包含五分钟坐标、日解、同窗地震目录及逐秒观测的处理与引用说明。
