@@ -1,0 +1,266 @@
+{
+  "type": "FeatureCollection",
+  "credit": "国土地理院「電子基準点データ」を加工して作成",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "950119",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.80113334,
+          43.36685223
+        ]
+      },
+      "properties": {
+        "station_id": "950119",
+        "rinex": "0119",
+        "name_ja": "根室２",
+        "epicentral_km": 163.084,
+        "azimuth_deg": 243.926,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "3c8076c6e303b1cd1b4ae42c5b476ca3fe90e12df96686e57e689b26bb2c3efc",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "05S050",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.68121273,
+          43.32810233
+        ]
+      },
+      "properties": {
+        "station_id": "05S050",
+        "rinex": "S050",
+        "name_ja": "Ｓ根室",
+        "epicentral_km": 173.699,
+        "azimuth_deg": 244.139,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "8a83794483bd8abdf88f70c249c94a2c352a692a559b7cea6d114aba5b2613ed",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "101182",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.51151083,
+          43.2891385
+        ]
+      },
+      "properties": {
+        "station_id": "101182",
+        "rinex": "1182",
+        "name_ja": "根室１Ａ",
+        "epicentral_km": 187.937,
+        "azimuth_deg": 244.888,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "9269245b827afbe011089c5dc239bbb5aa67432f629bc4b02ce5ce3c0255f0b9",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "950109",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.18609466,
+          44.01918327
+        ]
+      },
+      "properties": {
+        "station_id": "950109",
+        "rinex": "0109",
+        "name_ja": "羅臼",
+        "epicentral_km": 194.212,
+        "azimuth_deg": 270.605,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "9b06e4a7d8acb5dd688de3ac4b657f53af63aa242e158fc53cc2d08010628ae7",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "020864",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.05686232,
+          43.79402747
+        ]
+      },
+      "properties": {
+        "station_id": "020864",
+        "rinex": "0864",
+        "name_ja": "標津２",
+        "epicentral_km": 206.577,
+        "azimuth_deg": 263.706,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "ad71c64cccecd55fc12227345d220babf2a00fe6b8eab2263e0deb79c8f8b687",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "950113",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.98696429,
+          43.54939792
+        ]
+      },
+      "properties": {
+        "station_id": "950113",
+        "rinex": "0113",
+        "name_ja": "中標津",
+        "epicentral_km": 217.554,
+        "azimuth_deg": 256.81,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "5ace72202281a7195dc11e283fed3a8d5eacddbf5454679065414970c3ab51bf",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "940009",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.12962117,
+          43.07007855
+        ]
+      },
+      "properties": {
+        "station_id": "940009",
+        "rinex": "0009",
+        "name_ja": "浜中",
+        "epicentral_km": 226.743,
+        "azimuth_deg": 242.917,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "1651f0c9a875523aae511d2b3f38f63227cf8aa43914e6f042edde06543a5ecc",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "940004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.67584223,
+          43.91569048
+        ]
+      },
+      "properties": {
+        "station_id": "940004",
+        "rinex": "0004",
+        "name_ja": "斜里",
+        "epicentral_km": 235.64,
+        "azimuth_deg": 268.027,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "f744a8cf94813fc3a1d20906873b9799d8a346a4111d5ebc4abc9cd46d1b3ab3",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "950122",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.32503087,
+          43.23293419
+        ]
+      },
+      "properties": {
+        "station_id": "950122",
+        "rinex": "0122",
+        "name_ja": "鶴居",
+        "epicentral_km": 279.243,
+        "azimuth_deg": 252.736,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "f61291b79a580a5f35dd975c903f721ad39fb5028dc2b1879b8cf9fe2dc724d8",
+        "used_for_source": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "950108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.0297745,
+          44.06387376
+        ]
+      },
+      "properties": {
+        "station_id": "950108",
+        "rinex": "0108",
+        "name_ja": "常呂",
+        "epicentral_km": 286.826,
+        "azimuth_deg": 272.076,
+        "status": "verified",
+        "epochs": 2880,
+        "step_s": 30,
+        "first_gpst": "2026-12-18T00:00:00",
+        "last_gpst": "2026-12-18T23:59:30",
+        "longest_gap_in_90_min_s": 30.000000000000114,
+        "rinex_sha256": "849355a2e219d968fa81f8bd062c0f304372edfba3d4a1156d3cf2090ad2f697",
+        "used_for_source": false
+      }
+    }
+  ]
+}

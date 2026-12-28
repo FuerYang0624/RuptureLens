@@ -1,0 +1,326 @@
+{
+  "credit": "国土地理院「電子基準点データ」を加工して作成",
+  "terms": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+  "provider": "Geospatial Information Authority of Japan",
+  "selector": "https://terras.gsi.go.jp/data_service.php",
+  "manual": "https://terras.gsi.go.jp/data_service_help.html",
+  "registry": "https://terras.gsi.go.jp/api/kml.php?k=works",
+  "registry_utc": "2026-12-28T20:21:28.176Z",
+  "registry_sha256": "c71b93b0eeede4caaf4bcb053eb5ce77c3b8b442ec90881dbcffede0237ffaf1",
+  "available_within_520km": 133,
+  "id": "us7000u727",
+  "epoch_utc": "2026-12-18T12:54:45.853Z",
+  "lat": 44.0264,
+  "lon": 147.6085,
+  "depth_km": 79.744,
+  "selection": "local",
+  "source_entry": false,
+  "warning": false,
+  "fault_selected": false,
+  "derived": true,
+  "request": {
+    "category": "gis",
+    "sel_obs[0]": "950119",
+    "sel_obs[1]": "05S050",
+    "sel_obs[2]": "101182",
+    "sel_obs[3]": "950109",
+    "sel_obs[4]": "950113",
+    "sel_obs[5]": "020864",
+    "sel_obs[6]": "940009",
+    "sel_obs[7]": "950108",
+    "sel_obs[8]": "950122",
+    "sel_obs[9]": "940004",
+    "day_time": "UTC",
+    "day_satellite": "GRJE",
+    "day_rinex_ver": "3.02",
+    "day_filename": "normal",
+    "day_navfile": "normal",
+    "day_st_year": "2026",
+    "day_st_mon": "12",
+    "day_st_day": "18",
+    "day_ed_year": "2026",
+    "day_ed_mon": "12",
+    "day_ed_day": "18"
+  },
+  "source": "https://terras.gsi.go.jp/day_download.php",
+  "retrieved": "2026-12-28T20:23:31.473Z",
+  "archive_sha256": "e59c03e6c93876bcaa818be6b13b328a0ae110616d466e9fede7354a82415517",
+  "GPST_minus_UTC_s": 18.0,
+  "event_gpst": "2026-12-18T12:55:03.853000",
+  "navigation_sha256": "aa0fc3f38336ac14529f8f42d5ee71c1c1fa60ab659e0d101bc810686151a8d7",
+  "rtklib_sha256": "a4ff6d2c658910392c4bee9e74bb57131aba5e9f7f7a8131daf00b175b6edb1e",
+  "protocol": {
+    "version": "jpnet-52.1",
+    "method": "GPS L1/L2 IF, float, broadcast, estimated ZTD, combined forward/backward",
+    "pre": [
+      -660,
+      -60
+    ],
+    "post": [
+      360,
+      960
+    ],
+    "controls_s": [
+      -4200,
+      -2460,
+      2040,
+      3840
+    ],
+    "minimum_epochs_per_side": 18,
+    "minimum_sats": 6,
+    "maximum_window_gap_s": 60.01,
+    "reference_motion": "included",
+    "elevation_deg": 10,
+    "scope": "complete same-day GPS windows",
+    "components": "ENU mm in the tangent frame at the rover",
+    "record": "GPST",
+    "source_entry": false,
+    "warning": false,
+    "plane_selected": false
+  },
+  "primary": {
+    "total": 43,
+    "solved": 43,
+    "event": 43,
+    "all_four": 43,
+    "exceeds": 16,
+    "median_horizontal_mm": 12.532555632936681,
+    "median_max_control_mm": 16.457943286639512,
+    "rank_counts": [
+      16,
+      12,
+      8,
+      3,
+      4
+    ]
+  },
+  "check": {
+    "total": 43,
+    "solved": 43,
+    "event": 43,
+    "all_four": 43,
+    "exceeds": 21,
+    "median_horizontal_mm": 14.871224022724384,
+    "median_max_control_mm": 15.885682082822584,
+    "rank_counts": [
+      21,
+      8,
+      7,
+      4,
+      3
+    ]
+  },
+  "comparison": {
+    "common": 43,
+    "both_exceed": 14,
+    "median_change_mm": 4.454629015784278,
+    "max_change_mm": 13.393538305601735
+  },
+  "changed": "saas",
+  "definitions": [
+    "A pair is rover minus reference. Both can move. All positions below are from a double-difference solution in the rover local frame.",
+    "Time axis in seconds from the stated origin. Relative position per epoch is referenced to the component-wise median of the event pre-window.",
+    "window identifies event and control intervals. Disregard values outside the analysis span, especially transient solutions during filter initialization. These are not absolute displacements.",
+    "Each step is the difference of component-wise medians in post and pre windows, inclusive left and exclusive right. Only Q=2 and at least six GPS satellites.",
+    "The four controls have disjoint observation windows. Pairs share receivers. Counts do not indicate independent detections.",
+    "The displayed positions are derived from GNSS observations. Ephemerides and raw GNSS measurements available at GSI via the specified selector."
+  ],
+  "held_out_models": {
+    "900": {
+      "source_time": "2026-12-18T12:54:41.343Z",
+      "origin_difference_s": 4.51,
+      "origin_separation_km": 5.275588806802644,
+      "nominal": {
+        "zero": {
+          "rms": 15.547106056554595,
+          "median": 12.532555632936681,
+          "maximum": 35.25748615852411
+        },
+        "difference": {
+          "rms": 0.19468053907567898,
+          "median": 0.17541037464309367,
+          "maximum": 0.33496364706470616
+        },
+        "controls": {
+          "rms": 18.43341755627669,
+          "median": 16.457943286639512,
+          "maximum": 42.01596480304982
+        },
+        "total": 43,
+        "over_controls": 0,
+        "diagnostic_only": true,
+        "NP1": {
+          "prediction": {
+            "rms": 2.0407366507947273,
+            "median": 1.6587987221668012,
+            "maximum": 4.124779142159499
+          },
+          "residual": {
+            "rms": 15.265792930037605,
+            "median": 13.539417124732209,
+            "maximum": 33.657837316154655
+          }
+        },
+        "NP2": {
+          "prediction": {
+            "rms": 2.0271746520639535,
+            "median": 1.5338773399182901,
+            "maximum": 4.254716901076852
+          },
+          "residual": {
+            "rms": 15.309718404617161,
+            "median": 13.470614228766143,
+            "maximum": 33.80471838478694
+          }
+        }
+      },
+      "sensitivity": {
+        "zero": {
+          "rms": 17.3931518771608,
+          "median": 14.871224022724384,
+          "maximum": 35.08621586870017
+        },
+        "difference": {
+          "rms": 0.19468053907567898,
+          "median": 0.17541037464309367,
+          "maximum": 0.33496364706470616
+        },
+        "controls": {
+          "rms": 16.8106133890831,
+          "median": 15.885682082822584,
+          "maximum": 32.46076157539428
+        },
+        "total": 43,
+        "over_controls": 0,
+        "diagnostic_only": true,
+        "NP1": {
+          "prediction": {
+            "rms": 2.0407366507947273,
+            "median": 1.6587987221668012,
+            "maximum": 4.124779142159499
+          },
+          "residual": {
+            "rms": 16.99980759851319,
+            "median": 14.536639390786295,
+            "maximum": 33.450850429963445
+          }
+        },
+        "NP2": {
+          "prediction": {
+            "rms": 2.0271746520639535,
+            "median": 1.5338773399182901,
+            "maximum": 4.254716901076852
+          },
+          "residual": {
+            "rms": 17.051050156682507,
+            "median": 14.632978017012325,
+            "maximum": 33.60895022999059
+          }
+        }
+      },
+      "p_sha256": "b70d5819a5f4f063c635b7d86952595519134153bf0a7a99f4054f9c122d7b1a",
+      "okada_vs_triangles_mm": [
+        6.0007276925233555e-12,
+        2.4399426923338297e-10
+      ]
+    },
+    "1440": {
+      "source_time": "2026-12-18T12:54:41.343Z",
+      "origin_difference_s": 4.51,
+      "origin_separation_km": 5.275588806802644,
+      "nominal": {
+        "zero": {
+          "rms": 15.547106056554595,
+          "median": 12.532555632936681,
+          "maximum": 35.25748615852411
+        },
+        "difference": {
+          "rms": 0.1937162220886132,
+          "median": 0.1750300809897725,
+          "maximum": 0.33282057659165126
+        },
+        "controls": {
+          "rms": 18.43341755627669,
+          "median": 16.457943286639512,
+          "maximum": 42.01596480304982
+        },
+        "total": 43,
+        "over_controls": 0,
+        "diagnostic_only": true,
+        "NP1": {
+          "prediction": {
+            "rms": 2.055717694777031,
+            "median": 1.6758263025166622,
+            "maximum": 4.148286148170058
+          },
+          "residual": {
+            "rms": 15.262539221343156,
+            "median": 13.537094033075517,
+            "maximum": 33.63976958010746
+          }
+        },
+        "NP2": {
+          "prediction": {
+            "rms": 2.0422366833741163,
+            "median": 1.5523646281721586,
+            "maximum": 4.2783524055001125
+          },
+          "residual": {
+            "rms": 15.305785858762388,
+            "median": 13.483943950225902,
+            "maximum": 33.784415329302185
+          }
+        }
+      },
+      "sensitivity": {
+        "zero": {
+          "rms": 17.3931518771608,
+          "median": 14.871224022724384,
+          "maximum": 35.08621586870017
+        },
+        "difference": {
+          "rms": 0.1937162220886132,
+          "median": 0.1750300809897725,
+          "maximum": 0.33282057659165126
+        },
+        "controls": {
+          "rms": 16.8106133890831,
+          "median": 15.885682082822584,
+          "maximum": 32.46076157539428
+        },
+        "total": 43,
+        "over_controls": 0,
+        "diagnostic_only": true,
+        "NP1": {
+          "prediction": {
+            "rms": 2.055717694777031,
+            "median": 1.6758263025166622,
+            "maximum": 4.148286148170058
+          },
+          "residual": {
+            "rms": 16.995565455107528,
+            "median": 14.513927548110637,
+            "maximum": 33.43228568091798
+          }
+        },
+        "NP2": {
+          "prediction": {
+            "rms": 2.0422366833741163,
+            "median": 1.5523646281721586,
+            "maximum": 4.2783524055001125
+          },
+          "residual": {
+            "rms": 17.04605696104642,
+            "median": 14.608542686844045,
+            "maximum": 33.58813773561025
+          }
+        }
+      },
+      "p_sha256": "72d79a8586adb56b3c3e7965a1217ae3c0a427d5d4d2bd08ae0e4d22830afed1",
+      "okada_vs_triangles_mm": [
+        6.4293848023311284e-12,
+        1.8227919174051976e-10
+      ]
+    }
+  }
+}
