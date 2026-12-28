@@ -86,3 +86,27 @@ NOAA NDBC DART 21418 and 21413 were withheld. Times are relative to 2011-03-11T0
 - 240 秒时有五条基线可以比较。广播星历下 LKTA–WEST 的三分量峰值小于最大对照的两倍，保留该行并标记。整组中位数仍采用五条共同基线，避免按结果挑选。后处理 IGS 与 CODE 轨道和钟差须在归档后才能使用。
 
 GeoNet New Zealand、NOAA CORS、International GNSS Service、CODE 与 Scripps 提供观测和卫星产品。高频位移对照引用 [Melgar 与 Ruhl 的数据](https://doi.org/10.5281/zenodo.1434374)与[文章](https://doi.org/10.1785/0220180177)。RuptureLens 对坐标系、时刻、基线、单位及取样做了转换，并重新处理原始卫星数据。相关派生数据和图件按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。原始数据使用条件见各来源及 [GeoNet 政策](https://www.geonet.org.nz/policy)。
+
+
+## 站网基准与震源反演
+
+[图与结果](https://fueryang0624.github.io/RuptureLens/validation.html#datum)取自六场历史地震。每场都对比 Slab2 曲面和当地切平面。这里固定破裂速度为 2.5 km/s，滑动角为 90°，采用同一初始范围和一个时间窗。上节的嵌套检验允许更多参数变化。两组检验应分开读。
+
+### 计算方法
+
+GNSS 使用高频记录中震后 210 至 240 秒各分量的中位数，P 波使用各站最晚不超过震后 900 秒的有效记录。每个单元的非负滑移量为待求参数，地震矩由单元面积、滑移量和 32 GPa 剪切模量计算。除 P 波单独试验外，主对照对两类资料按训练部分的加权能量分别归一，各占一半。水平分量的系数为 1，垂向为 0.5，35 km 范围内的台站密度和 20° 方位段内的波形密度用于调整观测权重。
+
+- `fixed` 直接使用档案的东、北、上位移。`relative` 在相同资料和断层上另估一组地心地固坐标系的三维平移量。对每站使用自己的旋转矩阵，将共同平移转换到当地东、北、上方向。每个留出组合只用训练站消除平移参数，对观测、格林函数和归一化能量应用同一加权投影。每站仅计一次。
+- 每次同时留出一组沿走向相邻的 GNSS 站和一组方位相邻的 P 波站，共五组。图中 GNSS 分数用断层模型本身预测未参与拟合的原始位移。另列加回训练站平移量后的分数。台站筛选和最初断层范围沿用既有试验，仍受全网资料影响，不能视为对新地震的独立检验。
+- `plus` 和 `minus` 给同一组 GNSS 记录人为叠加正或负的地心平移向量（0.05，−0.03，0.08）米，单独检验算法。`P` 保持相同断层而仅拟合 P 波。其余命名为本地模型选择的附加复算。`vertical` 为垂向权重，`balance` 为 P 波权重，`uniform` 为站密度权重的幂，0 表示移除密度修正。模型没有改动主方案或根据检验分数指定首选解。
+- 使用地心坐标的加权法方程另行复核训练残差、平移量、非负最小二乘的最优性条件、地震矩及留出预测。该核算和原求解共用物理算子。相干的实际地壳运动、共同定位误差和震源模型偏差都可能投影到平移量上。由这组平移量无法单独识别台站误差。
+
+### 数值文件
+
+- `frame-trials.csv` 按事件、几何、试验列出 132 组结果。`gnss_vr_pct` 和 `P_vr_pct` 为留出残差按原始观测能量合并后的方差削减率，即 100 × (1 − 残差平方和 / 观测平方和)。`with_translation_vr_pct` 以预测加上训练站估得的平移量对照输入，含注入试验对应的输入平移。`mw` 使用全部参加本轮的台站求解。
+- `frame-fits.csv` 为 792 次拟合。`omitted` 为 1 至 5 中的留出组，`none` 为全资料解。`fraction_retained` 是投影后仍保留的加权 GNSS 能量比例。单位包括米、牛米和秒。
+- `frame-gnss.csv` 为 1,242 条站次的三分量位移。`observed` 是档案位移，`source` 是留出预测，`including_translation` 为叠加训练站平移后的预测。`frame-p.csv` 为 1,518 条波形通道的留出得分。两张逐站表只包含不加人为平移的 `P`、`fixed` 和 `relative`。不同试验中重复出现的台站不能当作新增观测。
+- `frame-sources.json` 记录时刻、资料、方案、附加试验、文件指纹与核验结果。另有 `frame-change.pdf` 和 `frame-change.png`。
+
+高频位移来自 [Melgar 与 Ruhl 的公开资料](https://doi.org/10.5281/zenodo.1434374)。另用 [EarthScope FDSN](https://service.iris.edu/) 的波形和 [USGS Slab2](https://doi.org/10.1126/science.aat4723) 的板片几何。RuptureLens 对数据进行了筛选、坐标和时间处理并重新反演。这组派生资料和图件按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享，不作预警用途。
+

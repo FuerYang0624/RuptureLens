@@ -170,7 +170,8 @@
   let selected=-1;
   const show=(scroll=false)=>{
     const key=location.hash.slice(1);
-    const i=Math.max(0,parts.findIndex(p=>p.id===key));
+    const anchor=key&&document.getElementById(key);
+    const i=Math.max(0,parts.findIndex(p=>p.id===key||(anchor&&p.contains(anchor))));
     selected=i;
     for(let n=0;n<parts.length;n++){
       if(n===i){tabs[n].setAttribute('aria-current','location');parts[n].classList.add('active');}
@@ -179,6 +180,11 @@
     const x=tabs[i].offsetLeft,w=tabs[i].offsetWidth;
     if (x<toc.scrollLeft||x+w>toc.scrollLeft+toc.clientWidth)toc.scrollLeft=Math.max(0,x-26);
     if(scroll&&key&&key===parts[i].id)book.scrollIntoView({behavior:'instant',block:'start'});
+    else if(scroll&&anchor&&parts[i].contains(anchor)){
+      const pad=toc.getBoundingClientRect().height+12;
+      const top=window.scrollY+anchor.getBoundingClientRect().top-pad;
+      window.scrollTo({top,behavior:'instant'});
+    }
   };
   parts.forEach((part,i)=>{
     const footer=document.createElement('nav');footer.className='next-links';footer.setAttribute('aria-label','相邻章节');
@@ -208,7 +214,7 @@
   });
   window.addEventListener('hashchange',()=>show(true));
   window.addEventListener('popstate',()=>show(false));
-  if(tabs.some(a=>a.hash===location.hash))requestAnimationFrame(()=>show(true));
+  if(location.hash&&parts.some(p=>p.contains(document.getElementById(location.hash.slice(1)))))requestAnimationFrame(()=>show(true));
   let closed=[];
   window.addEventListener('beforeprint',()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(d=>d.open=true);});
   window.addEventListener('afterprint',()=>{closed.forEach(d=>d.open=false);closed=[];});
