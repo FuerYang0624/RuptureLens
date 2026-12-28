@@ -204,7 +204,7 @@
     if (x<toc.scrollLeft||x+w>toc.scrollLeft+toc.clientWidth)toc.scrollLeft=Math.max(0,x-26);
     if(scroll&&key&&key===parts[i].id)book.scrollIntoView({behavior:'instant',block:'start'});
     else if(scroll&&anchor&&parts[i].contains(anchor)){
-      const pad=toc.getBoundingClientRect().height+12;
+      const pad=(toc.closest('.event-toc')||toc).getBoundingClientRect().height+12;
       const top=window.scrollY+anchor.getBoundingClientRect().top-pad;
       window.scrollTo({top,behavior:'instant'});
     }
