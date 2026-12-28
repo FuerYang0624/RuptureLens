@@ -8,6 +8,8 @@ RuptureLens 公开震后科研试算与历史波形回放。本仓库仅存放�
 
 [GNSS 快速解与最终解](https://fueryang0624.github.io/RuptureLens/us6000uee5.html#rapid) · [凯库拉基线](https://fueryang0624.github.io/RuptureLens/validation.html#extension) · [汤加观测](https://fueryang0624.github.io/RuptureLens/validation.html#pacific) · [花莲时序](https://fueryang0624.github.io/RuptureLens/validation.html#sequence) · [P 波与 GNSS](https://fueryang0624.github.io/RuptureLens/validation.html#joined) · [海底测站](https://fueryang0624.github.io/RuptureLens/validation.html#seabed) · [海啸源与深海检验](https://fueryang0624.github.io/RuptureLens/validation.html#dynamic)
 
+[能登地震逐秒定位](https://fueryang0624.github.io/RuptureLens/validation.html#noto) · [波形留出检验](https://fueryang0624.github.io/RuptureLens/validation.html#noto-wave) · [原始观测取数用时](https://fueryang0624.github.io/RuptureLens/methods.html#latency)
+
 日本海底测量由 [Yokota 等（2018）](https://doi.org/10.1594/PANGAEA.885139) 发布。验证目录说明了各组观测、坐标转换及许可。深海站回放不提供沿岸预报或海啸预警。
 
 Earthquake source research products. Historical replays are identified separately. These are preliminary research estimates, subject to change. For official information, consult the responsible agencies.

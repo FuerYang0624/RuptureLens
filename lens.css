@@ -109,3 +109,6 @@ dialog{width:min(96vw,1780px);height:95dvh;max-width:100vw;max-height:100dvh;bor
 
 #gnss :is(#rapid,#daily){border-top:1px solid #b1c4d3;padding-top:22px;margin-top:36px;scroll-margin-top:100px}
 @media(max-width:590px){#gnss :is(#rapid,#daily){margin-top:28px;line-height:1.54}}
+
+.book :is(#noto,#noto-wave),#latency{border-top:1px solid #b1c4d3;padding-top:23px;margin-top:36px;scroll-margin-top:102px}
+@media(max-width:590px){.book :is(#noto,#noto-wave),#latency{margin-top:27px;line-height:1.45;scroll-margin-top:78px}}
