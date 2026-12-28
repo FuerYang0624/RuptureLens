@@ -1,0 +1,11 @@
+# RuptureLens
+
+[震后震源研究](https://fueryang0624.github.io/RuptureLens/) · [方法和来源](https://fueryang0624.github.io/RuptureLens/methods.html) · [检验](https://fueryang0624.github.io/RuptureLens/evaluation.html) · [图件与数据](https://fueryang0624.github.io/RuptureLens/data.html)
+
+RuptureLens 公开震后科研试算与历史波形回放。本仓库仅存放网站和研究成果。观测、机构估计和独立反演分开标注。请核对版本与数据时间。自动结果可能修订或撤回，不提供地震预警、灾情认定或应急指令。
+
+每个震例提供独立的 ZIP、图件、参数与校验清单。请在使用时列出事件号、版本、访问日期、RuptureLens 与相应数据来源。第三方数据适用原始提供方条款。
+
+Earthquake source research products. Historical replays are identified separately. These are preliminary research estimates, subject to change. For official information, consult the responsible agencies.
+
+[勘误与问题](https://github.com/FuerYang0624/RuptureLens/issues) · [版本记录](https://github.com/FuerYang0624/RuptureLens/commits/main/)

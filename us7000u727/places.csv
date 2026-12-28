@@ -1,0 +1,7 @@
+﻿id,kind,name_zh,name_en,lat,lon,distance_km,mmi,mmi_sigma,pga_pctg,pgv_cms,source_url
+6930874,settlement,色丹,Shikotan,43.79916,146.72164,75.58,5.8325,1.1,21.1122,11.231,https://www.geonames.org/6930874/
+2123979,settlement,库里尔斯克,Kuril'sk,45.22686,147.87767,135.1,5.4216,1.1,11.2017,8.3234,https://www.geonames.org/2123979/
+2119447,settlement,南库里尔斯克,Yuzhno-Kurilsk,44.02734,145.86146,140.06,5.4302,1.1,11.375,8.6443,https://www.geonames.org/2119447/
+2128975,settlement,根室,Nemuro,43.32361,145.575,181.62,5.2069,0.7841,18.8849,7.0275,https://www.geonames.org/2128975/
+2128430,settlement,罗臼,Rausu,44.01806,145.19197,193.74,4.5009,0.6705,4.9437,4.3471,https://www.geonames.org/2128430/
+2128206,settlement,标津,Shibetsu,43.65899,145.13197,203.29,5.6935,0.7138,17.8874,12.1729,https://www.geonames.org/2128206/

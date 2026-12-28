@@ -1,0 +1,12 @@
+﻿id,kind,name_zh,name_en,lat,lon,distance_km,mmi,mmi_sigma,pga_pctg,pgv_cms,source_url
+1281405,settlement,达尔塘（巴青）,Dartang,31.93333,94.0,49.79,5.4924,1.0,9.0674,8.692,https://www.geonames.org/1281405/
+8078686,settlement,亚拉,Yag La,31.8946,93.77559,51.18,5.4078,1.0,8.2853,8.307,https://www.geonames.org/8078686/
+8042569,settlement,拉西,Laxi,31.92125,94.04757,52.73,5.2216,1.0,7.759,6.9647,https://www.geonames.org/8042569/
+1279531,settlement,赞丹雪（索县）,Zaindainxoi,31.85,93.66667,57.75,4.9608,1.0,6.2666,5.8048,https://www.geonames.org/1279531/
+1279528,settlement,扎拉,Zala,31.76446,93.60966,68.34,4.6358,1.0,4.9651,4.6225,https://www.geonames.org/1279528/
+7894306,settlement,比如,Biru,31.48319,93.67741,97.55,4.272,0.8755,3.3637,3.5584,https://www.geonames.org/7894306/
+8450394,settlement,阿多,Aduo,32.93999,95.04943,132.54,4.2557,0.8849,2.925,3.5348,https://www.geonames.org/8450394/
+8452598,settlement,结多,Jieduo,32.60073,95.3043,142.37,4.0434,0.74,2.1969,2.6966,https://www.geonames.org/8452598/
+8578912,settlement,聂荣,Nierong,32.11002,92.30314,145.32,4.0462,0.74,1.9923,2.7447,https://www.geonames.org/8578912/
+1280517,settlement,那曲,Nagqu,31.47678,92.05729,192.87,4.0621,0.74,1.4133,2.6695,https://www.geonames.org/1280517/
+7927603,settlement,丁青,Dingqing,31.41153,95.58418,197.14,3.7707,0.74,1.1074,1.8257,https://www.geonames.org/7927603/

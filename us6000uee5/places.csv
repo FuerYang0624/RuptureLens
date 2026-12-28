@@ -1,0 +1,2 @@
+﻿id,kind,name_zh,name_en,lat,lon,distance_km,mmi,mmi_sigma,pga_pctg,pgv_cms,source_url
+AV.AMKA,station,AV.AMKA 台站,"Amchitka Island, Regional Station, Alaska",51.378,179.3,175.68,4.3622,0.7862,2.8547,3.7305,https://earthquake.usgs.gov/product/shakemap/us6000uee5/us/1797861299835/download/stationlist.json
