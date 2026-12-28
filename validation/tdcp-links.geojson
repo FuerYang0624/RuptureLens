@@ -1,0 +1,386 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.79278229287678,
+          -42.55284619982856
+        ]
+      },
+      "properties": {
+        "name": "HANM",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "matched"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          173.5336485180582,
+          -42.42547436210974
+        ]
+      },
+      "properties": {
+        "name": "KAIK",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "missing_solution"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.2663256338885,
+          -42.783377291986085
+        ]
+      },
+      "properties": {
+        "name": "LKTA",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "matched"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.7751959747896,
+          -42.66176650712418
+        ]
+      },
+      "properties": {
+        "name": "MRBL",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "constant_reference"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.80621957125567,
+          -41.74475085668771
+        ]
+      },
+      "properties": {
+        "name": "WEST",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "matched"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          172.48112785208542,
+          -43.49077720796407
+        ]
+      },
+      "properties": {
+        "name": "YALD",
+        "kind": "GNSS",
+        "basis": "RINEX approximate ECEF position",
+        "event": "Kaikoura2016",
+        "status": "matched"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.7751959747896,
+            -42.66176650712418
+          ],
+          [
+            171.80621957125567,
+            -41.74475085668771
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "MRBL",
+        "station2": "WEST",
+        "comparison": "constant_reference",
+        "rms3d_mm": null,
+        "peak_mm": 337.06019654,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "MRBL–WEST",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.7751959747896,
+            -42.66176650712418
+          ],
+          [
+            172.48112785208542,
+            -43.49077720796407
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "MRBL",
+        "station2": "YALD",
+        "comparison": "constant_reference",
+        "rms3d_mm": null,
+        "peak_mm": 470.64320414,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "MRBL–YALD",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.79278229287678,
+            -42.55284619982856
+          ],
+          [
+            171.80621957125567,
+            -41.74475085668771
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "HANM",
+        "station2": "WEST",
+        "comparison": "matched",
+        "rms3d_mm": 4.164546965492635,
+        "peak_mm": 742.30610932,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "HANM–WEST",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.79278229287678,
+            -42.55284619982856
+          ],
+          [
+            172.48112785208542,
+            -43.49077720796407
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "HANM",
+        "station2": "YALD",
+        "comparison": "matched",
+        "rms3d_mm": 14.126798770441608,
+        "peak_mm": 924.95714717,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "HANM–YALD",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            173.5336485180582,
+            -42.42547436210974
+          ],
+          [
+            171.80621957125567,
+            -41.74475085668771
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "KAIK",
+        "station2": "WEST",
+        "comparison": "missing_solution",
+        "rms3d_mm": null,
+        "peak_mm": null,
+        "over_noise": 0,
+        "consistent_after_challenge": 0,
+        "name": "KAIK–WEST",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            173.5336485180582,
+            -42.42547436210974
+          ],
+          [
+            172.48112785208542,
+            -43.49077720796407
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "KAIK",
+        "station2": "YALD",
+        "comparison": "missing_solution",
+        "rms3d_mm": null,
+        "peak_mm": null,
+        "over_noise": 0,
+        "consistent_after_challenge": 0,
+        "name": "KAIK–YALD",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.2663256338885,
+            -42.783377291986085
+          ],
+          [
+            171.80621957125567,
+            -41.74475085668771
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "LKTA",
+        "station2": "WEST",
+        "comparison": "matched",
+        "rms3d_mm": 5.293351655341943,
+        "peak_mm": 179.83038189,
+        "over_noise": 0,
+        "consistent_after_challenge": 0,
+        "name": "LKTA–WEST",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.2663256338885,
+            -42.783377291986085
+          ],
+          [
+            172.48112785208542,
+            -43.49077720796407
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "LKTA",
+        "station2": "YALD",
+        "comparison": "matched",
+        "rms3d_mm": 17.37549925046391,
+        "peak_mm": 233.44573924,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "LKTA–YALD",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            171.80621957125567,
+            -41.74475085668771
+          ],
+          [
+            172.48112785208542,
+            -43.49077720796407
+          ]
+        ]
+      },
+      "properties": {
+        "station1": "WEST",
+        "station2": "YALD",
+        "comparison": "matched",
+        "rms3d_mm": 13.108129065917547,
+        "peak_mm": 252.25565917,
+        "over_noise": 1,
+        "consistent_after_challenge": 1,
+        "name": "WEST–YALD",
+        "kind": "GPS relative baseline",
+        "event": "Kaikoura2016",
+        "mode": "broadcast",
+        "cut_s": 240,
+        "reference": "https://doi.org/10.5281/zenodo.1434374"
+      }
+    }
+  ]
+}

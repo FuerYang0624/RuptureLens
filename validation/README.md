@@ -73,3 +73,16 @@ NOAA NDBC DART 21418 and 21413 were withheld. Times are relative to 2011-03-11T0
 
 本次修订不改变四场中国及环太平洋地震回放产品，也不改变此前给出的 240 秒联合反演和海啸源对照。数据归属及 CC BY-SA 4.0 许可见上文。
 
+
+
+## 1 Hz 载波相位历元差
+
+凯库拉地震的九条 GPS 基线与前一组 RTKLIB 计算共用测站和原始观测。图中的线段连接测站，用于标示相对位移的两个端点。GeoJSON 与 KML 采用 WGS84 经纬度。它们不描述断层或破裂边界。单站原始 RINEX 与星历链接见 `tdcp-sources.json`。坐标来自文件头，便于辨识测站，不用于坐标基准的高精度传递。
+
+- `tdcp-baselines.csv` 共有 324 行，列出九条基线、三个截止时刻、三组卫星产品及四种处理。`dual` 为主解，`dual15` 将高度角下限提高到 15°，`L1` 只使用 L1 求解，`dual_raw` 保留趋势。`selected_challenge` 标出本地 Qwen 选择的复算项。选项固定后再打开公开位移对照。`over_noise` 表示超过震前噪声筛选线。`consistent_after_challenge` 还要求主解与追加复算相符。两者均不得直接当作震源反演的使用许可。
+- `tdcp-controls.csv` 记录 1,296 个震前对照。`tdcp-waveforms.csv` 是主解有连续计算结果的七条基线逐秒相对位移，共 6,006 行，时间取 −45 至 240 秒。两个 MRBL 对照的三分量具有恒值片段，参考列留空。两个涉及 KAIK 的计算缺连续双频观测，保留失败原因。未用插值跨越掉锁。
+- 对每个站分别求单星双频 GPS 载波观测的历元差，联合估计地心三维增量与接收机钟差。将两站序列转换到同一地心坐标系后相减，投影到第一站的东、北、上坐标轴。以震前 45 秒的分量中位数归零。两站都可能运动。共同的真实运动也会被消去，结果不得用作绝对峰值位移。
+- 以 Melgar 与 Ruhl 档案中同两站的向量差作参考。`rms3d_mm` 采用从 0 秒至截止点的三分量残差平方和除以历元数，再开平方。`offset_difference_norm_mm` 比较最后 30 个样本的分量中位数向量。240 秒表格的 `difference_inclusive_mm` 另列第 210 至 240 秒共 31 个样本的结果，以便对照旧表。前向与双向 RTKLIB 结果重取同一 30 秒末段。这里报告两种处理的差值，同一测站参与多条基线，不能按独立样本统计。
+- 240 秒时有五条基线可以比较。广播星历下 LKTA–WEST 的三分量峰值小于最大对照的两倍，保留该行并标记。整组中位数仍采用五条共同基线，避免按结果挑选。后处理 IGS 与 CODE 轨道和钟差须在归档后才能使用。
+
+GeoNet New Zealand、NOAA CORS、International GNSS Service、CODE 与 Scripps 提供观测和卫星产品。高频位移对照引用 [Melgar 与 Ruhl 的数据](https://doi.org/10.5281/zenodo.1434374)与[文章](https://doi.org/10.1785/0220180177)。RuptureLens 对坐标系、时刻、基线、单位及取样做了转换，并重新处理原始卫星数据。相关派生数据和图件按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。原始数据使用条件见各来源及 [GeoNet 政策](https://www.geonet.org.nz/policy)。

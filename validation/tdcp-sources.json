@@ -1,0 +1,578 @@
+{
+  "event": "Kaikoura2016",
+  "case_type": "retrospective tests",
+  "reference_utc": "2016-11-13T11:02:56Z",
+  "clock": "GPS - UTC = 17 s, UTC times in samples",
+  "version": "43.1",
+  "observed": [
+    {
+      "file": "mrbl3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/mrbl3180.16d.Z",
+      "sha256": "62a0a4d8d8993e36355bead0de73255d69c81117d21a1ecc9b42fb4f55a1654c",
+      "bytes": 20045319
+    },
+    {
+      "file": "hanm3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/hanm3180.16d.Z",
+      "sha256": "f2485fcba6981c8bde9071a07cf2a1131a364ab25f363c3a720a2de5122488ab",
+      "bytes": 16375961
+    },
+    {
+      "file": "kaik3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/kaik3180.16d.Z",
+      "sha256": "c443244f941e4cf947667f6a61475274bed1995b9f2e2a7d2242862cbf26fc7b",
+      "bytes": 18263589
+    },
+    {
+      "file": "lkta3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/lkta3180.16d.Z",
+      "sha256": "0cda78bc30625cdeca3abc4fa366f7e8a47f5e8ae6120fa9cb45c27068b90d4c",
+      "bytes": 16679897
+    },
+    {
+      "file": "west3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/west3180.16d.Z",
+      "sha256": "ead674f7b03ad5dd39481c2b4ff5313e477738aad0851059839cd1270e2e6829",
+      "bytes": 19291615
+    },
+    {
+      "file": "yald3180.16d.Z",
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/yald3180.16d.Z",
+      "sha256": "c4807cf60a719f61fea393c7de34f2c94f6677911600a1874706c360d5ec5d3d",
+      "bytes": 18334247
+    },
+    {
+      "file": "brdc3180.16n.gz",
+      "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2016/318/brdc3180.16n.gz",
+      "sha256": "b74c47d5db933187f836de5a41fd269c31fbfe62537ed45c61af0b651bf17134",
+      "bytes": 66353
+    },
+    {
+      "file": "igs19230.sp3.gz",
+      "url": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2016/318/igs19230.sp3.gz",
+      "sha256": "7a90eb667994acf70e08366b7322fc0891289d0cd571aa4cc7ef2d318e973c54",
+      "bytes": 99055
+    },
+    {
+      "file": "igs19230.clk_30s.Z",
+      "url": "https://garner.ucsd.edu/pub/products/1923/igs19230.clk_30s.Z",
+      "sha256": "b5c9b1ce782ab5eaf4e6d14042c8c995cc6ad1a3a3d144f196de24790d6b8953",
+      "bytes": 2746613
+    },
+    {
+      "file": "cod19230.eph.Z",
+      "url": "https://garner.ucsd.edu/pub/products/1923/cod19230.eph.Z",
+      "sha256": "d14866a9280d5633741d5e2fbd24195869b255a13daab0a9e02bb91baddefadf",
+      "bytes": 133023
+    },
+    {
+      "file": "cod19230.clk_05s.Z",
+      "url": "https://garner.ucsd.edu/pub/products/1923/cod19230.clk_05s.Z",
+      "sha256": "39d4352a9b58163de0aaddf52999d0e562b9ae344024d3627cdcddfa20b84fee",
+      "bytes": 6873033
+    }
+  ],
+  "station_receivers": {
+    "MRBL": {
+      "site": "MRBL",
+      "lon": 172.7751959747896,
+      "lat": -42.66176650712418,
+      "ecef_m": [
+        -4660613.406,
+        590822.3417,
+        -4300329.2827
+      ]
+    },
+    "HANM": {
+      "site": "HANM",
+      "lon": 172.79278229287678,
+      "lat": -42.55284619982856,
+      "ecef_m": [
+        -4668744.3092,
+        590397.0969,
+        -4291259.2453
+      ]
+    },
+    "KAIK": {
+      "site": "KAIK",
+      "lon": 173.5336485180582,
+      "lat": -42.42547436210974,
+      "ecef_m": [
+        -4685479.2764,
+        531055.7211,
+        -4280820.5299
+      ]
+    },
+    "LKTA": {
+      "site": "LKTA",
+      "lon": 172.2663256338885,
+      "lat": -42.783377291986085,
+      "ecef_m": [
+        -4646207.4735,
+        630972.7457,
+        -4310355.7549
+      ]
+    },
+    "WEST": {
+      "site": "WEST",
+      "lon": 171.80621957125567,
+      "lat": -41.74475085668771,
+      "ecef_m": [
+        -4717762.7568,
+        679317.2498,
+        -4224936.8598
+      ]
+    },
+    "YALD": {
+      "site": "YALD",
+      "lon": 172.48112785208542,
+      "lat": -43.49077720796407,
+      "ecef_m": [
+        -4594796.0646,
+        606456.1152,
+        -4367263.9664
+      ]
+    }
+  },
+  "model_advice": [
+    {
+      "mode": "broadcast",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "alternative": "dual15",
+      "request_sha256": "a23bc2732811aa46cfc522dcc607ca6847a80792536083c88c5c1a7440e3304e",
+      "traces": {
+        "HANM": {
+          "sha256": "7d90dea2a7c3d2790e721411523215405adc750e2f7c84cea6733ae0ef74ee3c",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "17408528cdaaf0dbfc4dc04c9f8b0b8f49f48f0346e1c0498a676d7a0b57adce",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4668744.3092,
+            590397.0969,
+            -4291259.2453
+          ],
+          "site": "HANM",
+          "lead": 1200,
+          "end": 240
+        },
+        "KAIK": {
+          "sha256": "8d706b368754007694a8f416fa30f9503a835ce4ae9746f348dd6f5ce008a999",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "30515dd0b916de0d96fa65a3bc52c963bc4ac2abfe23133b3d19ae0b39e0d9a8",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4685479.2764,
+            531055.7211,
+            -4280820.5299
+          ],
+          "site": "KAIK",
+          "lead": 1200,
+          "end": 240
+        },
+        "LKTA": {
+          "sha256": "a6a0e8d72608e8eb4a41b75cdb829b856d6899a971db996fe7866de3dac16331",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "48817a6a35cac04fe7e5d7e19e5d053c2e4db5d3b6a23a36a53211df070c5211",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4646207.4735,
+            630972.7457,
+            -4310355.7549
+          ],
+          "site": "LKTA",
+          "lead": 1200,
+          "end": 240
+        },
+        "MRBL": {
+          "sha256": "aabe9863a0b19cd68ad394060c713ca04a5238eeadd399047c62dde62859ce7f",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "0611f7d67f9c986fbe60acccf83a97e03e68c23d16ea7b0c38ffd3932214eb41",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4660613.406,
+            590822.3417,
+            -4300329.2827
+          ],
+          "site": "MRBL",
+          "lead": 1200,
+          "end": 240
+        },
+        "WEST": {
+          "sha256": "de66ab589298ab59d41fdd812c203f8d17807fce2e3d81730087262fc8d1da9d",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "98ab1faf1ccabe8edc7dd685df222762efcf2c6fb8fd5816d0cd885f264bf293",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4717762.7568,
+            679317.2498,
+            -4224936.8598
+          ],
+          "site": "WEST",
+          "lead": 1200,
+          "end": 240
+        },
+        "YALD": {
+          "sha256": "e7d8a27fa753460bd73a61365e78802f31e337d052395335b0c909f8603f73d6",
+          "tool": "75da8c72a97cb0ae2b591df59fe3be3861b8ecf0e8e7da12235e65a5a6cb8f79",
+          "obs": "9978835a406c54362fd2c5ea7ddc054d8f56b5d1dc97dff8e6061087c0ee8972",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4594796.0646,
+            606456.1152,
+            -4367263.9664
+          ],
+          "site": "YALD",
+          "lead": 1200,
+          "end": 240
+        }
+      },
+      "criteria": {
+        "lead": 180,
+        "fit_last": -8,
+        "anchor": [
+          -45,
+          0
+        ],
+        "end": [
+          211,
+          240
+        ],
+        "controls": [
+          -964,
+          -723,
+          -482,
+          -241
+        ]
+      },
+      "primary_preserved": true
+    },
+    {
+      "mode": "igs",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "alternative": "dual15",
+      "request_sha256": "f8d0f53049efeb942409c162751bd00dd4be2550e13db5b6010e061547dbb1d0",
+      "traces": {
+        "HANM": {
+          "sha256": "a7fc6d0874221d09bf14b5804fe906aa562948488df48365a6d7a11509a2a755",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "17408528cdaaf0dbfc4dc04c9f8b0b8f49f48f0346e1c0498a676d7a0b57adce",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4668744.3092,
+            590397.0969,
+            -4291259.2453
+          ],
+          "site": "HANM",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        },
+        "KAIK": {
+          "sha256": "82db15c9708fcf336e7994a289d987de8ea0ad25ca6983c10e40d1e9ffff8f74",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "30515dd0b916de0d96fa65a3bc52c963bc4ac2abfe23133b3d19ae0b39e0d9a8",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4685479.2764,
+            531055.7211,
+            -4280820.5299
+          ],
+          "site": "KAIK",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        },
+        "LKTA": {
+          "sha256": "34d8da18c62e197eba4dbf83db7632291515ca64745f4b61033c2e25f5370d52",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "48817a6a35cac04fe7e5d7e19e5d053c2e4db5d3b6a23a36a53211df070c5211",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4646207.4735,
+            630972.7457,
+            -4310355.7549
+          ],
+          "site": "LKTA",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        },
+        "MRBL": {
+          "sha256": "d8aa2c00259e1f4f40592e0e8ef656a8f71ea7873fc7b253717953d6eb511cbb",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "0611f7d67f9c986fbe60acccf83a97e03e68c23d16ea7b0c38ffd3932214eb41",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4660613.406,
+            590822.3417,
+            -4300329.2827
+          ],
+          "site": "MRBL",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        },
+        "WEST": {
+          "sha256": "57a7d30df1ab13d1126e205ab0046e62084d50e665325bff15aa139b6dfd2c9e",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "98ab1faf1ccabe8edc7dd685df222762efcf2c6fb8fd5816d0cd885f264bf293",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4717762.7568,
+            679317.2498,
+            -4224936.8598
+          ],
+          "site": "WEST",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        },
+        "YALD": {
+          "sha256": "65292f844b354df63b78101c8c25b8cc00a78664b843fc5aa25aac03ab32c2ad",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "9978835a406c54362fd2c5ea7ddc054d8f56b5d1dc97dff8e6061087c0ee8972",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4594796.0646,
+            606456.1152,
+            -4367263.9664
+          ],
+          "site": "YALD",
+          "lead": 1200,
+          "end": 240,
+          "orb": "c71b8f24e0c23902d9745a42617a7fb25f0a98b7b31f28bd3fccc9d8da283a77",
+          "clk": "66e0f6f8cf36073a6e534fa0434f4435dd415d6fec62c8e070241332df089057",
+          "cadence": 30,
+          "retrospective": true
+        }
+      },
+      "criteria": {
+        "lead": 180,
+        "fit_last": -8,
+        "anchor": [
+          -45,
+          0
+        ],
+        "end": [
+          211,
+          240
+        ],
+        "controls": [
+          -964,
+          -723,
+          -482,
+          -241
+        ]
+      },
+      "primary_preserved": true
+    },
+    {
+      "mode": "cod",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "alternative": "dual15",
+      "request_sha256": "cc2c9063461fc50495a911144db2cec93538de033d6b04db47501537da076855",
+      "traces": {
+        "HANM": {
+          "sha256": "2bde6512fa5619c8245d80430a04453fcf65b59674fb81cad71e75019586cb14",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "17408528cdaaf0dbfc4dc04c9f8b0b8f49f48f0346e1c0498a676d7a0b57adce",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4668744.3092,
+            590397.0969,
+            -4291259.2453
+          ],
+          "site": "HANM",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        },
+        "KAIK": {
+          "sha256": "f246fa8dcf4d1a2c30b220cdc97c61f7c21804b3856bcd15d8174a820d85e35a",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "30515dd0b916de0d96fa65a3bc52c963bc4ac2abfe23133b3d19ae0b39e0d9a8",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4685479.2764,
+            531055.7211,
+            -4280820.5299
+          ],
+          "site": "KAIK",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        },
+        "LKTA": {
+          "sha256": "51f77d4961d0411147d194347cafb30797dc94a7f4370553a45359b486f9bea0",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "48817a6a35cac04fe7e5d7e19e5d053c2e4db5d3b6a23a36a53211df070c5211",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4646207.4735,
+            630972.7457,
+            -4310355.7549
+          ],
+          "site": "LKTA",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        },
+        "MRBL": {
+          "sha256": "779ce9a894a7090167968441bd1be1f91a644e02b532456e1de245d1412cd29b",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "0611f7d67f9c986fbe60acccf83a97e03e68c23d16ea7b0c38ffd3932214eb41",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4660613.406,
+            590822.3417,
+            -4300329.2827
+          ],
+          "site": "MRBL",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        },
+        "WEST": {
+          "sha256": "fb32763132ae1aa2ea0a17390d13cac4304f3d1ebadfd33b0e5faa4e5e0ace9c",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "98ab1faf1ccabe8edc7dd685df222762efcf2c6fb8fd5816d0cd885f264bf293",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4717762.7568,
+            679317.2498,
+            -4224936.8598
+          ],
+          "site": "WEST",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        },
+        "YALD": {
+          "sha256": "8a8369adc894cf09f7046749912bee428cd8f39be813c292370edc179d624744",
+          "tool": "8f518ca7bc370de9086336b23a7a417fce170c2fdf35fa39149cfde91bcf044c",
+          "obs": "9978835a406c54362fd2c5ea7ddc054d8f56b5d1dc97dff8e6061087c0ee8972",
+          "navigation": "ef274597e0c3488251b7f2d61ec37e716b663a75620cbc818b18ac2a7d65d336",
+          "gpst": "2016-11-13T11:03:13",
+          "xyz": [
+            -4594796.0646,
+            606456.1152,
+            -4367263.9664
+          ],
+          "site": "YALD",
+          "lead": 1200,
+          "end": 240,
+          "orb": "9cc5c2e19b266066bfe01e5157d8d20d1d61f63d610238e849c700e24070be80",
+          "clk": "246adbd4a3d8eff636bbaa82c69757d443d4062cea87bfa57603af57aa93ec66",
+          "cadence": 5,
+          "retrospective": true
+        }
+      },
+      "criteria": {
+        "lead": 180,
+        "fit_last": -8,
+        "anchor": [
+          -45,
+          0
+        ],
+        "end": [
+          211,
+          240
+        ],
+        "controls": [
+          -964,
+          -723,
+          -482,
+          -241
+        ]
+      },
+      "primary_preserved": true
+    }
+  ],
+  "methods": [
+    "https://doi.org/10.1029/2010JB007941",
+    "https://doi.org/10.1093/gji/ggu113"
+  ],
+  "credit": "GeoNet New Zealand, IGS, CODE, NOAA CORS and Scripps. Reference series by Melgar and Ruhl. Calculations by RuptureLens using RTKLIB 2.4.3 and Python.",
+  "input_policy": "https://www.geonet.org.nz/policy",
+  "reference_source": "https://doi.org/10.5281/zenodo.1434374",
+  "article": "https://doi.org/10.1785/0220180177",
+  "derived_data_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modes": {
+    "broadcast": "broadcast orbits and clocks",
+    "igs": "delayed IGS orbit with 30 s clocks",
+    "cod": "delayed CODE orbit with 5 s clocks"
+  },
+  "use": "Diagnostics only. Same observations reprocessed, not independent truth or independent baselines. No warning, magnitude or source update.",
+  "frame": "East North Up in metres relative to station 2, expressed in local axes of station 1. Both sites can move. Pair before subtracting the pre-event component medians.",
+  "timestamps": "Samples at 1 Hz. Fit pre-event linear drift on [-180,-8] s except dual_raw. Zero over [-45,0). Trajectories shown to 240 s. Absolute time of retrieval is later.",
+  "variants": {
+    "dual": "GPS dual frequency ionosphere-free, minimum elevation 10 deg",
+    "dual15": "minimum elevation 15 deg",
+    "dual_raw": "without detrending",
+    "L1": "L1 with dual quality control"
+  },
+  "comparisons": {
+    "matched": "all samples and no constant run",
+    "constant_reference": "constant three-component reference for >= 5 s",
+    "missing_solution": "no continuous TDCP series"
+  },
+  "controls": "Repeat on shifted windows at -964,-723,-482,-241 s. Scored intervals do not overlap. Pre-event fit periods overlap earlier scores. Require 3 valid controls and peak >= max(30 mm, twice the largest control).",
+  "consistency": "Both main and local challenge pass screening, changes in final vector and peak displacement each <= max(20 mm, 25 percent of main peak). Not an accuracy certificate.",
+  "rmse": "3D norm of component RMS differences over inclusive post-event time [0,cut]. Matched baselines are retained even when noise screen fails. Do not count shared stations as independent samples.",
+  "offsets": "Difference between component medians on (cut-30,cut]. Comparable values also supplied on [210,240] inclusive at 240 s for checking the earlier RTKLIB table.",
+  "prior_methods": "Only the 240 s matched dual run is compared to the RTKLIB source rows. Each RTKLIB trajectory was re-evaluated on the same 30 samples as TDCP.",
+  "disclaimer": "Time-differenced carrier phase (TDCP) without phase windup, full antenna calibration, ocean loading or solid Earth tides. ECEF receiver header coordinates and ephemeris choice matter.",
+  "origin": {
+    "time": "2016-11-13T11:02:56Z",
+    "lon": 173.054,
+    "lat": -42.737,
+    "depth": 15.0
+  }
+}

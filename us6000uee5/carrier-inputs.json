@@ -139,6 +139,38 @@
         ],
         "delayed": true
       }
+    },
+    {
+      "mode": "fin",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "sensitivity": "dual15",
+      "request_sha256": "f58d1cb8f94e487b1ce4de710ac3931b739f031dd30beed38604347f26cdc309",
+      "seconds": 5.9639,
+      "role": "diagnostic only",
+      "orbit_clock": {
+        "orbit_step_s": 300,
+        "clock_step_s": 5,
+        "provider": "CODE",
+        "type": "fin",
+        "orbit_sha256": "37996b4bc295f1ee3162a2584bd2a488786442ebd5f6544a240dfaa4bd9bfa72",
+        "clock_sha256": "564becba4c2e8f60ae73cac8f2757417404be7763f54a75be326f7aee72523a0",
+        "scale": "GPS",
+        "sources": [
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2447/COD0OPSFIN_20263340000_01D_05M_ORB.SP3.gz",
+            "sha256": "3222754b07cdcd2bfe4777fdb6ffd474388dc1033442d3367625426cbaef036a",
+            "archive_modified_utc": "2026-12-10T18:20:29.000Z",
+            "retrieved_utc": "2026-12-28T15:38:48.668Z"
+          },
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2447/COD0OPSFIN_20263340000_01D_05S_CLK.CLK_V2.gz",
+            "sha256": "ec853f896bab8288816ba8177f740a514837619c3a3d3128df533e77c3f618eb",
+            "archive_modified_utc": "2026-12-10T18:20:31.000Z",
+            "retrieved_utc": "2026-12-28T16:06:06.257Z"
+          }
+        ],
+        "delayed": true
+      }
     }
   ],
   "column_order": "local ENU",
@@ -237,6 +269,41 @@
       "site": "AV09",
       "mode": "rap",
       "sha256": "90df91e1f17f4f4a599b555d1d882d3539fa1439c2cfee5604c540b871dbef8c",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 5996
+    },
+    {
+      "site": "AB02",
+      "mode": "fin",
+      "sha256": "80a4f0004e8f27435eaab8882808cd6a34ba5fade048e4baa318a85bf43edabe",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 5995
+    },
+    {
+      "site": "AB21",
+      "mode": "fin",
+      "sha256": "7f0309d0772fdc263a9fc9165ac2f266c6ecf2150f5081d4f9c05beff9f507f3",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6037
+    },
+    {
+      "site": "AC58",
+      "mode": "fin",
+      "sha256": "038cc4f7f1d499bb539e5d75cbb6645a8c6b5c8903457d371292d901d211e892",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6002
+    },
+    {
+      "site": "AC60",
+      "mode": "fin",
+      "sha256": "6bc6c5761335d574bae027d7012d9b5f0ff92c085ba9cd1b0031aa9678577c2a",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6279
+    },
+    {
+      "site": "AV09",
+      "mode": "fin",
+      "sha256": "6ef54c00cb051056f8da18cbb5c935678ab7e210e192dc6db96a0bca805b68c8",
       "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
       "pairs": 5996
     }

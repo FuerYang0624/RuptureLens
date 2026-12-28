@@ -97,3 +97,6 @@ dialog{width:min(96vw,1780px);height:95dvh;max-width:100vw;max-height:100dvh;bor
  .book>.toc:has(a:nth-child(10):last-child) a{letter-spacing:-.055em}
 }
 
+.plain-data table{font-variant-numeric:tabular-nums}.plain-data td:not(:first-child),.plain-data th:not(:first-child){text-align:right}
+@media screen and (max-width:560px){.plain-data :is(th,td){padding:9px 6px;font-size:13px}.plain-data th{font-size:12px}}
+@media screen and (max-width:355px){.plain-data :is(th,td){font-size:12px;padding-inline:4px}}
