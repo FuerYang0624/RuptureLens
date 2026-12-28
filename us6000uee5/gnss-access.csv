@@ -1,0 +1,6 @@
+﻿checked_utc,site,lat,lon,km,system,file,url,access,nominal_s,verified_s,displacement
+2026-12-28T09:52:05.708Z,AC66,51.3781,179.3013,169.55979907,EarthScope,ac66334d.26d.Z,https://data.earthscope.org/archive/gnss/highrate/1-Hz/rinex/2026/334/ac66/ac66334d.26d.Z,authorization_required,1,,False
+2026-12-28T09:52:05.708Z,AC60,52.7146,174.0763,224.0512408,EarthScope,ac60334d.26d.Z,https://data.earthscope.org/archive/gnss/highrate/1-Hz/rinex/2026/334/ac60/ac60334d.26d.Z,authorization_required,1,,False
+2026-12-28T09:52:05.708Z,AB21,51.8641,-176.6626,443.39689147,EarthScope,ab21334d.26d.Z,https://data.earthscope.org/archive/gnss/highrate/1-Hz/rinex/2026/334/ab21/ab21334d.26d.Z,authorization_required,1,,False
+2026-12-28T09:52:05.708Z,AC60,52.7146,174.0763,224.0512408,NOAA CORS,ac603340.26o.gz,https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ac60/ac603340.26o.gz,epochs_checked,,15,False
+2026-12-28T09:52:05.708Z,AB21,51.8641,-176.6626,443.39689147,NOAA CORS,ab213340.26o.gz,https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ab21/ab213340.26o.gz,epochs_checked,15,15,False

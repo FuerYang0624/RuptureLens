@@ -1,0 +1,2 @@
+﻿checked_utc,site,lat,lon,km,system,file,url,access,nominal_s,verified_s,displacement
+2026-12-28T09:51:57.407Z,STK200JPN,43.529,141.845,472.37,CDDIS,STK200JPN_R_20263521245_15M_01S_MO.crx.gz,https://cmr.earthdata.nasa.gov/search/granules.json?concept_id=G4465130470-CDDIS,metadata_only,1,,False

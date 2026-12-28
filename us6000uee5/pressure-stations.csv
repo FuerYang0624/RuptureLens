@@ -1,0 +1,9 @@
+﻿station,lat,lon,distance_km,status,checked_utc,event_utc,n_15s,n_60s,n_900s,continuous_s,harmonic_fit_N,control_abs_p95_m,url,sha256,meaning
+21414,48.977,178.199,334.73994791,unavailable,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,,,,,,,https://www.ndbc.noaa.gov/data/realtime2/21414.dart,,pressure QC only
+21415,50.12,171.867,402.44268228,continuous_fast,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,720,0,0,10785,1645,0.099649773275,https://www.ndbc.noaa.gov/data/realtime2/21415.dart,5eb15a4722c33e90ce8d8f37b74167eeea87f4093c2bfac14e2e3bbd77f55cd3,pressure QC only
+46413,48.031,-173.766,794.07487526,no_coverage,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,0,0,0,,,,https://www.ndbc.noaa.gov/data/realtime2/46413.dart,a0ac21c567884435c7777047b274491c7492f145a78a0467b50323c663d3fb14,pressure QC only
+46408,49.677,-169.825,966.90108852,partial_fast,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,0,72,0,1860,616,,https://www.ndbc.noaa.gov/data/realtime2/46408.dart,e902e5d9c2895a52f250b5d3bc1c52a4af6a99d0c0231767cf0af416b3478bbe,pressure QC only
+21416,48.126,163.355,1053.7558115,unavailable,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,,,,,,,https://www.ndbc.noaa.gov/data/realtime2/21416.dart,,pressure QC only
+46402,50.913,-164.147,1320.5901018,continuous_fast,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,16,176,0,10740,1341,0.11701752745,https://www.ndbc.noaa.gov/data/realtime2/46402.dart,fc3041a2146b0a33e7ce6f0c4ba7014c417e249034c83b24a4b2840bf3217811,pressure QC only
+46403,52.7,-156.983,1775.7079596,continuous_fast,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,720,0,0,10785,1617,0.11505390326,https://www.ndbc.noaa.gov/data/realtime2/46403.dart,a82e0be37e06a1c6195df26ed255226f9bb4274847cdc87b3ec843460692f88a,pressure QC only
+21419,44.401,155.653,1776.1675027,unavailable,2026-12-28T09:41:29.084Z,2026-11-30T03:07:41.209000Z,,,,,,,https://www.ndbc.noaa.gov/data/realtime2/21419.dart,,pressure QC only
