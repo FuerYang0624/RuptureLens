@@ -1,0 +1,247 @@
+{
+  "origin": {
+    "time": "2026-11-30T03:07:41.209000Z",
+    "lon": 176.8881,
+    "lat": 51.8675
+  },
+  "event_id": "us6000uee5",
+  "units": "metres in sample series, millimetres in summary",
+  "receiver_coordinates": {
+    "AB02": {
+      "site": "AB02",
+      "lon": -168.8546517688615,
+      "lat": 52.970607775415694,
+      "ecef_m": [
+        -3776807.243,
+        -744084.917,
+        5068727.604
+      ]
+    },
+    "AB21": {
+      "site": "AB21",
+      "lon": -176.6626314301692,
+      "lat": 51.8641533861701,
+      "ecef_m": [
+        -3940202.657,
+        -229769.115,
+        4993529.361
+      ]
+    },
+    "AC58": {
+      "site": "AC58",
+      "lon": -170.21780000253807,
+      "lat": 57.15609197410965,
+      "ecef_m": [
+        -3416995.053,
+        -589124.364,
+        5335363.073
+      ]
+    },
+    "AC60": {
+      "site": "AC60",
+      "lon": 174.076281705565,
+      "lat": 52.71462458468981,
+      "ecef_m": [
+        -3851329.345,
+        399607.572,
+        5051381.858
+      ]
+    },
+    "AV09": {
+      "site": "AV09",
+      "lon": -166.54181737666838,
+      "lat": 53.875637058257766,
+      "ecef_m": [
+        -3664984.639,
+        -877056.392,
+        5128680.281
+      ]
+    }
+  },
+  "inputs": {
+    "AB02": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ab02/ab023340.26o.gz",
+      "sha256": "cb05462d2534b0e2634e1e806458f2c7272e10537c320190c6eec4cb775eec8a",
+      "retrieved": "2026-12-28T09:47:55.840Z",
+      "uncompressed_sha256": "9ab5fc00a4dfb4aeb940bc9b5125d0c44327d5279f2ee333c5ae76df730292bf"
+    },
+    "AB21": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ab21/ab213340.26o.gz",
+      "sha256": "611cd306a63886e20a824ff0a6a131538a0998519098466dbfc8264d0dc2a655",
+      "retrieved": "2026-12-28T08:08:27.849Z",
+      "uncompressed_sha256": "8058addb096f6f094fc9253f33299bb887509c01dfabac028ea5ee8849081911"
+    },
+    "AC58": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ac58/ac583340.26o.gz",
+      "sha256": "5a329612824ed986a516e0dee4ea24bad7035ad1fc141e75eb63dc9060ca25e1",
+      "retrieved": "2026-12-28T09:48:26.091Z",
+      "uncompressed_sha256": "4bfa9a1bf6ba2b2ce9f9e5f47b804998e33565c1d7ba01d5b7fb833e0558067d"
+    },
+    "AC60": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/ac60/ac603340.26o.gz",
+      "sha256": "24de2cc2d0f94f9a1e34a8a351443ffc65afd3ba16657c426de1e39e281d7f20",
+      "retrieved": "2026-12-28T08:05:34.962Z",
+      "uncompressed_sha256": "dfccad8ebfe0fbe4ad3851ce960fcb49a072fa1f4e4cec56cea8b45b2c04d6c8"
+    },
+    "AV09": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/av09/av093340.26o.gz",
+      "sha256": "192bbfa0b954d5cec0df343314c7ce3fe4439501505d87a0ef9054c21572a029",
+      "retrieved": "2026-12-28T09:49:09.283Z",
+      "uncompressed_sha256": "b8193c72430b9f7f2a03d53e3425dc7fc4d80a13d77f51352f08d573e7a385f8"
+    },
+    "nav": {
+      "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/334/brdc3340.26n.gz",
+      "sha256": "d1e646ed050acfd509f3ff469b8bad3072927534ebf22cd9038666b3ff42fe5c",
+      "retrieved": "2026-12-28T08:02:46.397Z",
+      "uncompressed_sha256": "0cbf87c43647ecd9838cb33428e787b5e806fffc4e69ecea2ac54220747952cd"
+    }
+  },
+  "method": "GPS time-differenced carrier phase at 15 s. No interpolation across invalid pairs. No source update or high-rate PGD from these observations.",
+  "time_origin": "UTC, GPST = UTC + 18 s on the event date",
+  "engine": "RTKLIB 2.4.3 plus RuptureLens TDCP routines",
+  "recipes": [
+    {
+      "mode": "broadcast",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "sensitivity": "dual15",
+      "request_sha256": "4be0db5d4c8cf15f572e60d6ac4cc005a73df8670f0b72326cfc9758cadfc0f3",
+      "seconds": 5.9951,
+      "role": "diagnostic only"
+    },
+    {
+      "mode": "rap",
+      "model": "qwen4-35b-a3b-q4_K_M",
+      "sensitivity": "dual15",
+      "request_sha256": "a68003db52b62a78fba7a8664e8851770026e4d74a36df541212c7fa0ccc1626",
+      "seconds": 5.954,
+      "role": "diagnostic only",
+      "orbit_clock": {
+        "orbit_step_s": 300,
+        "clock_step_s": 30,
+        "provider": "CODE",
+        "type": "rap",
+        "orbit_sha256": "d0103750ad69b5a2c6633a610e4774dd40f5d7a580f63c32697f67f864ff9243",
+        "clock_sha256": "cf61db66d624f6579442961c3561a0386eb8fa22d205e67714ee82a6fd4d9093",
+        "scale": "GPS",
+        "sources": [
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2447/COD0OPSRAP_20263340000_01D_05M_ORB.SP3.gz",
+            "sha256": "97b1c4cff7beef032f470330fb7cb2555579b46f8070054205c2f7f405e32d9e",
+            "archive_modified_utc": "2026-12-01T14:55:06.000Z",
+            "retrieved_utc": "2026-12-28T15:15:07.731Z"
+          },
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2447/COD0OPSRAP_20263340000_01D_30S_CLK.CLK.gz",
+            "sha256": "54122d2b12f3fdb4098948910c29e4744b48740b493b4531efafa17246fbbad2",
+            "archive_modified_utc": "2026-12-01T14:55:06.000Z",
+            "retrieved_utc": "2026-12-28T15:20:44.363Z"
+          }
+        ],
+        "delayed": true
+      }
+    }
+  ],
+  "column_order": "local ENU",
+  "corrections": "Sagnac, satellite clock and troposphere, broadcast ephemeris for both ends of each interval. Precise orbits use the paired clock file.",
+  "limits": "No phase wind-up, antenna offset variation, ocean loading or solid Earth tide correction. Pre-event linear slope can bias terminal offsets.",
+  "mask_deg": 10,
+  "min_satellites": 6,
+  "require_pdop_below": 7,
+  "fit_and_reference_s": [
+    -600,
+    -30
+  ],
+  "target_s": [
+    360,
+    930
+  ],
+  "controls_s": [
+    -7800,
+    -6240,
+    -4680,
+    -3120,
+    -1560
+  ],
+  "settings": {
+    "dual": "dual-frequency ionosphere-free, linear drift fit on pre-event increments integrated as positions",
+    "L1": "single frequency L1 with a dual frequency quality screen",
+    "dual15": "dual frequency, 15 degree elevation mask",
+    "dual_raw": "dual frequency, no linear drift removal"
+  },
+  "screen": "Horizontal norm >= 30 mm and >= twice the largest valid control (minimum 3 of 5). Diagnostic only. Main setting is dual.",
+  "phase_geometry": [
+    {
+      "site": "AB02",
+      "mode": "broadcast",
+      "sha256": "5768acc79139221b575be3b701844ab9acded674930a177d3a4595fff9460281",
+      "binary": "fb5be1e40631f8297ba4da57d0b99af4338c5921b21bc241417721c8b89ebd6b",
+      "pairs": 5995
+    },
+    {
+      "site": "AB21",
+      "mode": "broadcast",
+      "sha256": "cff60332ac5fd620ed07921ebc3e265b829135936831b8f0302f1a65045823a8",
+      "binary": "fb5be1e40631f8297ba4da57d0b99af4338c5921b21bc241417721c8b89ebd6b",
+      "pairs": 6037
+    },
+    {
+      "site": "AC58",
+      "mode": "broadcast",
+      "sha256": "0fb3544711af55c2c4ada5651a0d34763c40c58934587e9ae13161ad1b90548a",
+      "binary": "fb5be1e40631f8297ba4da57d0b99af4338c5921b21bc241417721c8b89ebd6b",
+      "pairs": 6002
+    },
+    {
+      "site": "AC60",
+      "mode": "broadcast",
+      "sha256": "3fa589eebf487673ec31567e72deef5b981690c5a7a1ec0111e9d3be416e0c7c",
+      "binary": "fb5be1e40631f8297ba4da57d0b99af4338c5921b21bc241417721c8b89ebd6b",
+      "pairs": 6279
+    },
+    {
+      "site": "AV09",
+      "mode": "broadcast",
+      "sha256": "0c4f234a50f30edf4360de6ade5e52a419e1afd133fa6884e29b5ccd6d69fdf2",
+      "binary": "fb5be1e40631f8297ba4da57d0b99af4338c5921b21bc241417721c8b89ebd6b",
+      "pairs": 5996
+    },
+    {
+      "site": "AB02",
+      "mode": "rap",
+      "sha256": "9eeeb1794a03b8541cd7d008b1277fa2f04c095620d7b03a1af164690a1afa11",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 5995
+    },
+    {
+      "site": "AB21",
+      "mode": "rap",
+      "sha256": "c68c422c178222f19d0f38dbf1a6d42584c86a5c73105ef2426281c651a76927",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6037
+    },
+    {
+      "site": "AC58",
+      "mode": "rap",
+      "sha256": "3795b8dfbabb2ca94f5e0368438c5d7098d479561b326ca2a1e3860b7f95d761",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6002
+    },
+    {
+      "site": "AC60",
+      "mode": "rap",
+      "sha256": "4259b8d33b51965e6ede8533741d922a6312f75cf454d1e8a1f99481a17bea33",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 6279
+    },
+    {
+      "site": "AV09",
+      "mode": "rap",
+      "sha256": "90df91e1f17f4f4a599b555d1d882d3539fa1439c2cfee5604c540b871dbef8c",
+      "binary": "2eaa5c60fee321d3b3b1e79100e48c5eb21b8e2169174800a66c0a6cace2cd1b",
+      "pairs": 5996
+    }
+  ],
+  "primary_solution": "dual",
+  "reference": "https://doi.org/10.1029/2010JB007941",
+  "use_in_source": false
+}

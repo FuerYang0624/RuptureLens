@@ -1,0 +1,71 @@
+{
+  "id": "us6000uee5",
+  "origin_utc": "2026-11-30T03:07:41.209Z",
+  "n_samples": 16205,
+  "records": [
+    {
+      "site": "9461380",
+      "name": "Adak Island",
+      "distance_km": 445.842,
+      "state": "review",
+      "rows": 3241,
+      "paired_verified": 539,
+      "post_one_minute": 360,
+      "before_flags": 9,
+      "after_flags": 1,
+      "median_verified_mm": 0.0
+    },
+    {
+      "site": "9461710",
+      "name": "Atka",
+      "distance_km": 614.207,
+      "state": "comparable",
+      "rows": 3241,
+      "paired_verified": 540,
+      "post_one_minute": 360,
+      "before_flags": 0,
+      "after_flags": 0,
+      "median_verified_mm": 3.0
+    },
+    {
+      "site": "9462450",
+      "name": "Nikolski",
+      "distance_km": 974.872,
+      "state": "comparable",
+      "rows": 3241,
+      "paired_verified": 516,
+      "post_one_minute": 360,
+      "before_flags": 0,
+      "after_flags": 0,
+      "median_verified_mm": 1.0
+    },
+    {
+      "site": "9464212",
+      "name": "Village Cove, St Paul Island",
+      "distance_km": 1013.892,
+      "state": "review",
+      "rows": 3241,
+      "paired_verified": 516,
+      "post_one_minute": 360,
+      "before_flags": 0,
+      "after_flags": 0,
+      "median_verified_mm": -64.0
+    },
+    {
+      "site": "9462620",
+      "name": "Unalaska",
+      "distance_km": 1135.279,
+      "state": "comparable",
+      "rows": 3241,
+      "paired_verified": 540,
+      "post_one_minute": 360,
+      "before_flags": 0,
+      "after_flags": 0,
+      "median_verified_mm": 3.0
+    }
+  ],
+  "checked": "2026-12-28T15:21:31.711Z",
+  "attribution": false,
+  "datum": "MLLW",
+  "data_hash": "4aa6ade5e1810b3d850ca6a5e77b9d506bdacdb7624ebac2313f31795d024690"
+}
