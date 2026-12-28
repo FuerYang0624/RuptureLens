@@ -36,3 +36,28 @@ NOAA NDBC DART 21418 and 21413 were withheld. Times are relative to 2011-03-11T0
 
 本站只提供历史研究检验，不提供沿岸风险评估或海啸警报。紧急信息请遵循当地主管部门发布的指引。
 
+### 远震 P 波与陆上 GNSS 联合试验
+
+从同一档案的 8 场逆冲假设筛选样本起步。日本东北、伊基克、伊亚佩尔用于开发，随后按已保存的方案加入另外五场。全部属于事后研究。使用 [Ruhl 等（2019）](https://doi.org/10.1785/0220180177) 提供的发震时间、位置和深度，震级未写入目标函数。高频位移使用 [Diego Melgar 和 Christine Ruhl（2018）](https://doi.org/10.5281/zenodo.1434374) 的 v2 归档。波形来自 [EarthScope FDSN](https://service.earthscope.org/fdsnws/dataselect/1/) 与相应台网，台站和通道见 `joined-p.csv`。重复利用台网波形前请查阅各台网条款并引用其 DOI。此处不分发原始波形。
+
+- `joined-events.csv` 列出 8 场地震。茨城另保留一条补查记录，不重复计数。`joined-p.csv` 保存通过或未通过检查的通道标识、震中距、震相窗、信噪比、站点留出结果和输入摘要。P 取带极性的远震垂直分量，最长用震后 900 秒记录，保留 PP 前安全间隔。各道无自由调时或调幅。GNSS 取震后 210–240 秒三分量中位位移。资料到达时刻未知。
+- `joined-validation.csv` 每个可算事件有 7 行。对初始范围 D0 的曲面和切平面各做仅位移、仅 P 波与等权联合 3 次对照。另以 nested 标识按内部交叉检验选参的联合解。所有留出值按站拼接后统一求 VR，方程为 100 × (1 − 残差平方和 / 观测平方和)。GNSS 列同时给出整体与分量。P 波另给各站 VR 中位数和余弦相似度。弱分量 VR 对微小误差很敏感。
+- `joined-folds.csv` 给出五组外层留出和全数据解。GNSS 按走向分区，P 波按连续方位分区。每次保留其余四组做内部选择，再预测被留出组。完整解用五组作内部选参。分组前已按全资料筛站，PGD 提供共用范围，不能解释成完全独立的前瞻试验。`joined-gnss.csv` 列出各站的测量、全数据拟合、留出预测、相邻时窗差及噪声量。
+- `joined-method.json` 保存区域、候选集、数据来源和摘要。`joined-coverage.csv` 以直达 P 走时检查每个时间脉冲的起始、峰值、终止能否落入各台窗终点以前，所列百分比按地震矩加权。这是必要条件，不能单独证明时间分辨率。
+- `joined-triangles.csv` 包含两场基准曲面全部三角形，`joined-dense.csv` 为网距减半并放开子格独立滑移的对照。`joined-spacing.csv` 区别仅细分几何和同时增加滑移自由度。KML 与 GeoJSON 是基准曲面的贴地投影，不能用其水平面积代替断层面积。
+- 三角形顶点经纬度按 WGS84，局部东、北坐标由震中方位等距换算，深度向下为正。两个三角形合成一格并共用滑移，倾角与面积分别计算。刚度 32 GPa，泊松比 0.25。以每个三角形的面积乘刚度和各脉冲滑移得地震矩。`joined-time.csv` 每 0.25 s 记录瞬时矩率与解析积分的累计矩。以 onset 为起始，半宽 h 为 8 s，中心在 onset + h。每个脉冲的矩率为 M₀ × max(0, 1 − |t − onset − h| / h) / h。分位时刻以解析积分求根。
+- `joined-balance.csv` 与 `joined-balance-folds.csv` 是看到基准结果后执行的敏感性试验。按训练分量平衡能量，另试 75°、90°、105° 滑动角。保留各震例的退化结果。上述 GNSS 派生数据、模型与图件按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。请保留原始作者、链接、改动和本页署名。
+
+### 日本东北的海底 GNSS-A
+
+原始海底资料由 Yusuke Yokota、Tadashi Ishikawa 和 Shun-ichi Watanabe（2018）整理，见 [PANGAEA 885139](https://doi.org/10.1594/PANGAEA.885139) 和[配套论文](https://doi.org/10.1038/sdata.2018.182)。本次选用的 PANGAEA 数据文件许可为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。资料来源、文件摘要和坐标转换见 `seabed-source.json`。日期转成 ISO 格式，地心坐标转为经纬度与椭球高，取资料提供的专用同震向量，按其参考位置定义东、北、上。海底阵列配置可能更换，未将不同阵列的两次解直接相减。延迟 16–38 天的测量可能包含震后形变。
+
+`seabed-sites.csv` 与 `seabed-tests.csv` 检验没有使用海底位移的六种震源，分别评价弹性平面与接收点高程假设。`seabed-update.csv` 与 `seabed-update-sites.csv` 是后续重算，采用前者的自由表面近似。固定原几何与时间参数，海底权重 0、0.1、0.25、0.5。水平误差为东、北残差平方和除以站数再开方。leave_site_out 每次留出一处海底站，in_sample 用全部站，short_interval_model 仅保留 21 天内的测量。陆上 GNSS 与 P 波的留出试验纳入全部海底站。两类留出分开评价。
+
+### 时变破裂和深海 DART
+
+`dynamic-runs.csv` 给出 40 组正演。`dynamic-tests.csv` 有 92 行，含 24 行坐标冲突对照、26 行伊亚佩尔反例。`dynamic-series.csv` 按原始采样时刻对齐，残差为计算减观测。`dynamic-method.json` 记录 [NOAA NDBC DART](https://www.ndbc.noaa.gov/dart.shtml) 原始文件与处理方式。站位争议和时间窗沿用上节约定。历史站点结果在设计后续试验时已知，深海水柱没有进入滑移反演、调时或调幅。网格间的差异为数值敏感性，不能当作完整的不确定度。
+
+带有 `-source.nc` 的文件是联合选参基准模型的源区网格，NetCDF 经典格式，纬度由南至北，经纬度为格点中心。east、north、up 是弹性自由表面位移，正方向为东、北、上。eta_equivalent 为时变强迫逐项累加的等效水源，单位均为米。wet 为 1 代表地形平均后水深至少 30 m，其余格点的等效源为 0。边缘 110 km 以余弦渐消，传播计算范围大于输出源区。等效源包括垂向项与水平位移沿水深梯度的投影，再经过等效水深传递滤波。部分变量读取示例为 `gmt grdinfo 'Tohoku2011-source.nc?eta_equivalent' -L1`。
+
+时变加载保留各脉冲的局部时间，按相邻两箱分摊，保持总滑移与一阶时间矩。统一加载为全区 150 秒半余弦。积分基于线性浅水方程与球面格距，不计算淹没、频散、自引力或弹性反馈。海底位移、等效源、模拟自由表面和实测水柱残差含义各异。仅供历史震例研究，不用于预警、疏散或沿岸灾情判断。

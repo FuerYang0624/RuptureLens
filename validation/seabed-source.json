@@ -1,0 +1,23 @@
+{
+  "data": "https://doi.pangaea.de/10.1594/PANGAEA.885139",
+  "article": "https://doi.org/10.1038/sdata.2018.182",
+  "author": "Yusuke Yokota, Tadashi Ishikawa and Shun-ichi Watanabe (2018), PANGAEA 885139",
+  "data_license": "https://creativecommons.org/licenses/by/3.0/",
+  "inputs": [
+    {
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.885139?format=textfile",
+      "sha256": "3bcae334fb5c0173e1f5e807e1007c099d04f38be7e4048c23d4f8fd7853bb64"
+    },
+    {
+      "url": "https://store.pangaea.de/Publications/Yokota-etal_2018/Before_Tohoku.zip",
+      "sha256": "cad923fdf21ca538b4a892fa3f59f1fedf4111515492b73522381977a469617d"
+    },
+    {
+      "url": "https://store.pangaea.de/Publications/Yokota-etal_2018/Coseismic_Tohoku.zip",
+      "sha256": "6110b17f12d1f6238026f942099c08d808e6a95c960205ef0c9d4cd61dbc06b5"
+    }
+  ],
+  "use": "Historical independent measurements, no slip adjustment. Nominal local basis ENU. Positions from the last pre-event ECEF epoch, ITRF2005 and GRS80. Only released common-transponder coseismic movements are used.",
+  "note": "The first post-earthquake survey is 16-38 calendar days later. Includes deformation during the campaign interval. The alternative elastic depth calculation is a sensitivity only.",
+  "changes": "Dates converted to ISO format, pre-event positions converted to geographic coordinates and dedicated movement vectors compared to forward models. Model derivatives under CC BY-SA 4.0, observe the separate data licences."
+}

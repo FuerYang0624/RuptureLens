@@ -1,0 +1,63 @@
+{
+  "version": "40.1",
+  "type": "research replay, no forecast, deep water only",
+  "sources": {
+    "gnss": "https://doi.org/10.5281/zenodo.1434374",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "gnss_attribution": "Diego Melgar and Christine Ruhl (2018), High-rate GNSS displacement waveforms for large earthquakes v2.0",
+    "origins": "https://doi.org/10.1785/0220180177",
+    "slab": "https://www.usgs.gov/data/slab2-a-comprehensive-subduction-zone-geometry-model",
+    "waveforms": "https://service.earthscope.org/fdsnws/dataselect/1/",
+    "station_metadata": "https://service.earthscope.org/fdsnws/station/1/",
+    "bathy": "https://doi.org/10.1029/2019EA000658"
+  },
+  "gnss_a": "https://doi.pangaea.de/10.1594/PANGAEA.885139",
+  "gnss_a_attribution": "Yusuke Yokota, Tadashi Ishikawa and Shun-ichi Watanabe (2018), PANGAEA 885139",
+  "gnss_a_license": "https://creativecommons.org/licenses/by/3.0/",
+  "station_files": {
+    "https://www.ndbc.noaa.gov/data/historical/dart/21418t2011.txt.gz": "588b4ca1b370d536450b1308cb8f80aa98b3d3e244b236c9c0c9a16a6e059470",
+    "https://www.ndbc.noaa.gov/data/historical/dart/21413t2011.txt.gz": "8f2add4988a2181cc840786e19ffe8533bb3a83280b563763656b1cc06a095db",
+    "https://www.ndbc.noaa.gov/data/historical/dart/32402t2014.txt.gz": "d8e4021c5c056530ad85ce2991eb9ce82f649390954892f5550b356e09b2706b",
+    "https://www.ndbc.noaa.gov/data/historical/dart/32401t2014.txt.gz": "9f618845dd56e78802a5d703b05405e81509f3945d022c5b062ba211e93c3e3f",
+    "https://www.ndbc.noaa.gov/data/historical/dart/32402t2015.txt.gz": "2389ff223f2ce7a83be2294603370c5565e8df41255b20432a580f690c90499e",
+    "https://www.ndbc.noaa.gov/data/historical/dart/32401t2015.txt.gz": "9d5c0783468b93e6305cbb3587608370c660ce022fc727d51536351e5cca4e1e"
+  },
+  "comparison": {
+    "no_arrival_fit": true,
+    "no_amplitude_adjustment": true,
+    "inputs": "residuals after fixed detiding and a pre-event median from -1800 to -30 s",
+    "weight": "local interval via one-sided endpoint and central difference inside",
+    "vr": "100 * (1 - SUM(w * (u-v)^2) / SUM(w * u^2))",
+    "peak": "maximum signed value in the fixed comparison interval; not first arrival"
+  },
+  "design": "deformation, P and joint on common curved D0, one triangular pulse, 2.5 km/s. selected: nested structural and timing search. component and rake: post hoc vertical sensitivity. campaign: GNSS-A sensitivity, alpha .25.",
+  "scope": "Station list and windows retained from prior tests. Earlier gauge scores seen during design. Not an unseen prospective benchmark. Exclude coordinate_conflict. Negative control is exploratory.",
+  "duplicate": "Iquique2014 rake and component have equal full-source arrays, simulated once.",
+  "delayed": {
+    "setup_sha256": "56ed03c4973fcccb92e9175dac9b742aad4e963d1d708620089ddc6f08f5cf78",
+    "weights": [
+      0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "offshore": "Hold one of six offshore stations, keep all land and P",
+    "onshore": "Use original five folds and include all six offshore stations",
+    "loss": "alpha controlled offshore share with component-wise RMS floor, baseline scaled by 1-alpha. No retuning of kinematic parameters."
+  },
+  "grid": "Only Tohoku2011 and Iquique2014. Integrated elastic displacement at free surface with 110 km taper; source = vertical + horizontal gradient contribution, depth-filtered and restricted to wet cells, not a water level at time zero.",
+  "source_time": "Source time step labels refer to bin width, not integration step. Triangle centers split linearly over adjacent bins preserving total slip and first time moment. Uniform: entire integrated source follows a 150 s half cosine.",
+  "software_sha256": {
+    "water40.py": "73c87052ecf3dc867b1812e18df3799d9a3b1db5a38dadd6a574fab5d674f6b1",
+    "balancesea40.py": "fc650714984d7000591765159e91128b2ee11034a81059fc3441956f5264b01d",
+    "seabedlate40.py": "8dbb121c0118e70dd5c642f56b89324e766dd6efaece29a950ea97439a9d596a",
+    "balanced40.py": "68c841dbe3833bb7c2d5431e3e45c722c05029d4a4edca7524e4e3b5fea4620c",
+    "acoustic40.py": "30a0276c78e2dcf8f8a577ad4685256152a3b4f98e13248fe4d39a542632bd27",
+    "oceangrid40.py": "8f2ea891dac4e1959bf96e16b74e120076ece3e978cad3338d2ffcaf2668f31e",
+    "waves36.py": "229190d8f1361b74fe451517f604ace1298847540829cdfba6d667d2c5537026",
+    "linear36.c": "48a05243590d13775f4f852023b807392f2c6cb3a7b0bc103c189344c9c522e3",
+    "seasource36.py": "6f266a21a6bda101cce3493e86ef84bf5bec1187c0c8fb4f60ef5b505bb28ec4",
+    "seaobs36.py": "c222a16be5d4211a4d0294ffc10b92f1a5648147649f74a5bac20a933e5e664c",
+    "waterdata40.py": "21012a26b3949fdd49f05e9d48240b47e10a06cfce35f5373fac8ba59c0b3ec0"
+  }
+}

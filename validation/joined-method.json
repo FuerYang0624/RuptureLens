@@ -1,0 +1,195 @@
+{
+  "mode": "retrospective paired source tests; no alerts or coastal forecasts",
+  "version": "40.3",
+  "origins": [
+    {
+      "event": "Tohoku2011",
+      "origin_utc": "2011-03-11T05:46:24.000Z",
+      "latitude_deg": 38.297,
+      "longitude_deg": 142.372,
+      "depth_km": 30.0
+    },
+    {
+      "event": "Iquique2014",
+      "origin_utc": "2014-04-01T23:46:47.000Z",
+      "latitude_deg": -19.61,
+      "longitude_deg": -70.769,
+      "depth_km": 25.0
+    },
+    {
+      "event": "Illapel2015",
+      "origin_utc": "2015-09-16T22:54:33.000Z",
+      "latitude_deg": -31.57,
+      "longitude_deg": -71.654,
+      "depth_km": 29.0
+    },
+    {
+      "event": "Ecuador2016",
+      "origin_utc": "2016-04-16T23:58:36.000Z",
+      "latitude_deg": 0.382,
+      "longitude_deg": -79.922,
+      "depth_km": 20.6
+    },
+    {
+      "event": "Miyagi2011A",
+      "origin_utc": "2011-03-09T02:45:12.000Z",
+      "latitude_deg": 38.3285,
+      "longitude_deg": 143.2798,
+      "depth_km": 8.3
+    },
+    {
+      "event": "Miyagi2011B",
+      "origin_utc": "2011-04-07T14:32:43.000Z",
+      "latitude_deg": 38.2028,
+      "longitude_deg": 141.9237,
+      "depth_km": 60.7
+    },
+    {
+      "event": "Iwate2011",
+      "origin_utc": "2011-03-11T06:08:53.000Z",
+      "latitude_deg": 39.839,
+      "longitude_deg": 142.7815,
+      "depth_km": 31.7
+    },
+    {
+      "event": "Ibaraki2011",
+      "origin_utc": "2011-03-11T06:15:34.000Z",
+      "latitude_deg": 36.1083,
+      "longitude_deg": 141.2653,
+      "depth_km": 43.2
+    }
+  ],
+  "fixed": {
+    "version": "40.1",
+    "phase": "P on broadband vertical",
+    "units": "m of slip, m of geodetic displacement, processed instrument traces",
+    "constraint": "Slab2 and matched planar models, nonnegative thrust slip, 32 GPa, speed on 3-D source distances",
+    "assigned_rake_deg": 90.0,
+    "half_s": 8.0,
+    "speed_kms": 2.5,
+    "vertical_weight": 0.5,
+    "regularization": [
+      0.075,
+      0.04
+    ],
+    "earth": "ak135",
+    "p_band": [
+      0.009,
+      0.052
+    ],
+    "p_selected": [
+      34.0,
+      86.0
+    ],
+    "p_seconds": [
+      56.0,
+      138.0
+    ],
+    "p_snr": 3.0,
+    "delay": "absolute",
+    "pp_guard_s": 8.0,
+    "minimum_stations": 12,
+    "minimum_gnss": 10,
+    "geodetic_window_s": [
+      210,
+      240
+    ],
+    "azimuth_max_gap_deg": 145.0,
+    "trials": [
+      "deformation",
+      "P",
+      "joint"
+    ],
+    "joint_weight": 0.5,
+    "training": "normalized energy for each modality. No published moment or rupture enters the loss",
+    "folds": "5 along-strike GNSS blocks and 5 contiguous azimuth P groups withheld together. Identical supports and bands",
+    "reference": "postprocessed GNSS and archived waveforms, independent of agency tensor, DART and slip maps. Geometry support determined from GNSS. P-only is conditional on that support."
+  },
+  "search": {
+    "version": "40.2",
+    "speed_kms": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "family": [
+      "slab",
+      "flat"
+    ],
+    "angles": [
+      90.0
+    ],
+    "depth": "Slab2 or tangent depth",
+    "gnss_scale_steps": 2,
+    "pulse_offsets_s": [
+      [
+        0
+      ],
+      [
+        0,
+        12,
+        24,
+        36
+      ]
+    ],
+    "half_s": 8.0,
+    "weight_p": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "folded": "Hold the corresponding GNSS site and teleseismic groups, fit only on three of the four remaining groups for inner selection. Refit on the four available groups. Repeat independently. Domains set from the prior PGD screen, common to all groups.",
+    "selection": "inner training-complement RMS over pooled validation residuals, equal GNSS and P energy terms. No origin revision or post-fit shift.",
+    "planes": "Match horizontal footprint, fit times jointly; no retained cells shall intersect seabed in either representation.",
+    "penalty": "Static energy on aggregate slip + space penalty on window increments + a finite inter-window difference penalty.",
+    "no_pressure_input": true
+  },
+  "inputs": {
+    "gnss": "https://doi.org/10.5281/zenodo.1434374",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "gnss_attribution": "Diego Melgar and Christine Ruhl (2018), High-rate GNSS displacement waveforms for large earthquakes v2.0",
+    "origins": "https://doi.org/10.1785/0220180177",
+    "slab": "https://www.usgs.gov/data/slab2-a-comprehensive-subduction-zone-geometry-model",
+    "waveforms": "https://service.earthscope.org/fdsnws/dataselect/1/",
+    "station_metadata": "https://service.earthscope.org/fdsnws/station/1/",
+    "bathy": "https://doi.org/10.1029/2019EA000658"
+  },
+  "cutoff_s": 900,
+  "mu_pa": 32000000000.0,
+  "poisson_ratio": 0.25,
+  "support_source": "240 s peak displacement screen, not held out",
+  "development": [
+    "Tohoku2011",
+    "Iquique2014",
+    "Illapel2015"
+  ],
+  "extension": [
+    "Ecuador2016",
+    "Miyagi2011A",
+    "Miyagi2011B",
+    "Iwate2011",
+    "Ibaraki2011"
+  ],
+  "programme_utc": "2026-12-28T13:03:39.157Z",
+  "extension_plan_sha256": "f2b7ec1f2d2c36acc66e8e76bba32d2806f8e568a570edacb971523ba0425d3e",
+  "fits_sha256": {
+    "Tohoku2011": "c443bbd2a9600ebced32c7f52da7e987df4c8e35af7d56886ba676af645cb316",
+    "Iquique2014": "eadfc7e0ab68dbfcae11d75367f103c48fd14bce136c145f342fd85a1811f2e2",
+    "Illapel2015": "68bdc41751e055de697e39e89c09b07d7e5dea93dc112db963f120eb348345bb",
+    "Ecuador2016": "1d1a65850e03ab3a79493cf0845d6b2b40472bf77646f4a259b7078e4fbbc0b0",
+    "Miyagi2011A": "7bc06d41bc8cce59a55d1e854cb8db8dedf601a110f8c287bd4ef3e7b6118604",
+    "Miyagi2011B": "a99e85ecd5cee796cde2fab82654735563644dd9c937655759af643f959c6b3e"
+  },
+  "station_data": "GNSS offset derivatives CC BY-SA 4.0. P channels listed by ID, raw waveforms excluded.",
+  "correction": "Time statistics integrate triangular pulses with actual triangle areas. Exact checks against pre-correction validation and slip arrays.",
+  "software_sha256": {
+    "great40": "99a27dbcde0ef0fa0d510c2291a50e9fa3ba5e5483b4ecacbfab6c35acf796f5",
+    "nested40": "fdf742b5c8480561e3890d653ea8127d15113d00aff6b5b3d33e9fe26defdc52",
+    "resolution40": "462eded50bbdeaa05744ddca6277b3b3cdb2e0ff3578f9f13f84cb75206a81a9",
+    "moment40": "1d081e56fd70fabe4e9442b96045811718c9e568c3d5819b923f450aef22d2fe",
+    "gnsssea37": "a87284f9cedb4c1fd3a8c0af8d66db8d2abdbd8c0b5c74a8f944469128420b74",
+    "slabs36": "8ccbae5c8075cd809962e207f15dbef81317e74c19f1703dd759a895b58073ea",
+    "water40": "73c87052ecf3dc867b1812e18df3799d9a3b1db5a38dadd6a574fab5d674f6b1",
+    "openjoined40": "c4d0c94c380388d9187806c7a0e177cc2c476dba589478bf013a3adbb28434fa"
+  }
+}

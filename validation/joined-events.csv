@@ -1,0 +1,10 @@
+﻿event,origin_utc,latitude_deg,longitude_deg,depth_km,cohort,acquisition,gnss_stations,P_prepared,P_snr_tested,P_passed,P_snr_max,P_gap_deg,state,candidates,diagnostics,inversion_sha256
+Tohoku2011,2011-03-11T05:46:24.000Z,38.297,142.372,30,development,first,127,50,47,45,72104.146763,57.647266293,conditional_test,36,unstable_components,c443bbd2a9600ebced32c7f52da7e987df4c8e35af7d56886ba676af645cb316
+Iquique2014,2014-04-01T23:46:47.000Z,-19.61,-70.769,25,development,first,13,53,44,44,4983.4398718,60.064171181,conditional_test,108,unstable_clock,eadfc7e0ab68dbfcae11d75367f103c48fd14bce136c145f342fd85a1811f2e2
+Illapel2015,2015-09-16T22:54:33.000Z,-31.57,-71.654,29,development,first,14,57,43,43,7525.227872,61.280884797,conditional_test,108,unstable_components|nonunique_shape,68bdc41751e055de697e39e89c09b07d7e5dea93dc112db963f120eb348345bb
+Ecuador2016,2016-04-16T23:58:36.000Z,0.382,-79.922,20.6,extension,first,16,62,48,48,1476.3409105,51.001075063,conditional_test,108,unstable_components|unstable_clock,1d1a65850e03ab3a79493cf0845d6b2b40472bf77646f4a259b7078e4fbbc0b0
+Miyagi2011A,2011-03-09T02:45:12.000Z,38.3285,143.2798,8.3,extension,first,14,53,48,45,2665.3124026,58.163360398,conditional_test,108,unstable_components|nonunique_shape|unstable_clock,7bc06d41bc8cce59a55d1e854cb8db8dedf601a110f8c287bd4ef3e7b6118604
+Miyagi2011B,2011-04-07T14:32:43.000Z,38.2028,141.9237,60.7,extension,first,23,36,30,28,57.913570339,57.374395502,conditional_test,108,unstable_components|weak_dynamic_predictions|unstable_moment|nonunique_shape,a99e85ecd5cee796cde2fab82654735563644dd9c937655759af643f959c6b3e
+Iwate2011,2011-03-11T06:08:53.000Z,39.839,142.7815,31.7,extension,first,41,51,44,5,5.2119391598,,insufficient_P_stations,0,not inverted,
+Ibaraki2011,2011-03-11T06:15:34.000Z,36.1083,141.2653,43.2,extension,first,160,29,27,0,1.5233075083,,insufficient_P_stations,0,not inverted,
+Ibaraki2011,2011-03-11T06:15:34.000Z,36.1083,141.2653,43.2,extension,supplement,160,47,40,0,1.8526708909,,insufficient_P_stations,0,not inverted,

@@ -1,0 +1,7 @@
+﻿event,stations,moment_no_P_onset_pct,moment_no_P_peak_pct,moment_no_full_P_pct,moment_lt_12_full_P_pct,moment_lt_half_full_P_pct
+Tohoku2011,45,1.0085747755,2.0393830704,3.62459246,7.1469302086,13.273683861
+Iquique2014,44,0,0,0.017368710789,0.034804679479,0.037275269186
+Illapel2015,43,0,0,0,0,0
+Ecuador2016,48,0,0,0,0,0
+Miyagi2011A,45,0,0,0,0,0
+Miyagi2011B,28,0,0,0,0,0
