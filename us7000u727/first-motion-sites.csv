@@ -1,0 +1,6 @@
+﻿geonames,name,longitude,latitude,km_from_catalog_epicenter,mmi,pga_pct_g,pgv_cm_s,kind,index,mmi_sigma,product,credit,estimate
+6930874,Shikotan,146.72164,43.79916,75.577529326,5.8448202667,20.333613476,11.193725724,model_only,1,1.1,urn:usgs-product:us:shakemap:us7000u727:1797599875377,GeoNames CC BY 4.0,USGS ShakeMap model
+2123979,Kuril'sk,147.87767,45.22686,135.09959653,5.5899109333,12.35023136,9.4308169493,model_only,2,1.1,urn:usgs-product:us:shakemap:us7000u727:1797599875377,GeoNames CC BY 4.0,USGS ShakeMap model
+2122334,Otrada,145.86454,44.06832,139.84005423,4.9553333333,8.9495484587,5.9825909227,model_only,3,1.1,urn:usgs-product:us:shakemap:us7000u727:1797599875377,GeoNames CC BY 4.0,USGS ShakeMap model
+2119447,Yuzhno-Kurilsk,145.86146,44.02734,140.05759173,5.5555093333,11.97674848,9.381008192,model_only,4,1.1,urn:usgs-product:us:shakemap:us7000u727:1797599875377,GeoNames CC BY 4.0,USGS ShakeMap model
+2128975,Nemuro,145.575,43.32361,181.62113743,5.1632764444,7.7421350222,6.9013079111,model_only,5,1.1,urn:usgs-product:us:shakemap:us7000u727:1797599875377,GeoNames CC BY 4.0,USGS ShakeMap model

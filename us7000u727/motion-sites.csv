@@ -1,0 +1,9 @@
+﻿geonames,name,longitude,latitude,km_from_catalog_epicenter,mmi,pga_pct_g,pgv_cm_s,kind,index,mmi_sigma,product,credit,estimate
+6930874,Shikotan,146.72164,43.79916,75.577529326,5.8325041778,21.112240924,11.231007289,model_only,1,1.1,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2123979,Kuril'sk,147.87767,45.22686,135.09959653,5.4216245333,11.201731058,8.3233639324,model_only,2,1.1,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2122334,Otrada,145.86454,44.06832,139.84005423,4.9,8.8678592996,5.739966592,model_only,3,1.1,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2119447,Yuzhno-Kurilsk,145.86146,44.02734,140.05759173,5.4301859556,11.375029675,8.6442868587,model_only,4,1.1,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2128975,Nemuro,145.575,43.32361,181.62113743,5.2069312169,18.884901058,7.0274579365,model_only,5,0.78414179894,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2128206,Shibetsu,145.13197,43.65899,203.28934571,5.6934632275,17.887441032,12.172941667,model_only,6,0.71383968254,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2129034,Nakashibetsu,144.97181,43.54849,218.76328155,6.1964648,19.145790471,17.154760516,model_only,7,0.64435518222,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model
+2128215,Honmachi,144.66737,43.91145,236.35263926,5.2366666667,5.47644696,8.7500843467,model_only,8,0.71322893333,urn:usgs-product:us:shakemap:us7000u727:1797694602409,GeoNames CC BY 4.0,USGS ShakeMap model

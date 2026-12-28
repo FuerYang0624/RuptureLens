@@ -1,0 +1,7 @@
+﻿geonames,name,longitude,latitude,km_from_catalog_epicenter,mmi,pga_pct_g,pgv_cm_s,kind,index,mmi_sigma,product,credit,estimate
+1281405,Dartang,94,31.93333,49.7870361,5.4924392523,9.0674414019,8.6919861682,model_only,1,1,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model
+8078686,Yag La,93.77559,31.8946,51.175271843,5.4077757009,8.2852527103,8.3069878505,model_only,2,1,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model
+8042569,Laxi,94.04757,31.92125,52.727762829,5.221552935,7.7589803302,6.964717956,model_only,3,1,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model
+1279531,Zaindainxoi,93.66667,31.85,57.754811352,4.9607903564,6.2665997904,5.8048387421,model_only,4,1,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model
+1279528,Zala,93.60966,31.76446,68.337951392,4.6357945493,4.9651200252,4.6224893249,model_only,5,1,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model
+1280517,Nagqu,92.05729,31.47678,192.87270019,4.0620652129,1.4133130467,2.6694592191,model_only,6,0.74,urn:usgs-product:us:shakemap:us6000u43g:1795881799876,GeoNames CC BY 4.0,USGS ShakeMap model

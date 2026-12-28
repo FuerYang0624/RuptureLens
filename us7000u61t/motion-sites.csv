@@ -1,0 +1,9 @@
+﻿geonames,name,longitude,latitude,km_from_catalog_epicenter,mmi,pga_pct_g,pgv_cm_s,kind,index,mmi_sigma,product,credit,estimate
+1899293,Laojunpo,105.42118,35.74716,9.9483722649,5.6977513514,18.491126486,8.1879174054,model_only,1,1.2,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1899294,Qingjiangyi,105.43918,35.67739,17.838502252,5.005409009,11.123178498,4.8612554474,model_only,2,1.1,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1798813,Pingfeng,105.56197,35.74182,18.667455604,4.9553357357,10.835280084,4.7834089369,model_only,3,1.1,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1814392,Dagou,105.23253,35.97986,21.542695684,4.7,8.9448767888,3.8714253654,model_only,4,1.1,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+7349654,Hanjiaji,105.12972,35.87688,23.857206013,4.6,8.2533938258,3.6350094414,model_only,5,1.1,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1812749,Dingxi,104.62303,35.57088,75.095408008,3.6653289289,1.9069626667,0.95977316476,model_only,6,0.76,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1809152,Guyuan,106.28083,36.00667,82.844260192,3.7,1.7969280541,0.95774408198,model_only,7,0.76,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model
+1785212,Zhangjiachuan,106.20902,34.98756,119.79318492,3.2872408138,0.91911442575,0.54674368296,model_only,8,0.76,urn:usgs-product:us:shakemap:us7000u61t:1797808010520,GeoNames CC BY 4.0,USGS ShakeMap model

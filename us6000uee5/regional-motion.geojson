@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[177.528,51.5601]},"properties":{"name":"ShakeMap origin","kind":"model_origin","product":"urn:usgs-product:ak:shakemap:a2026xrhoeg:1796008189083","depth_km":12.4,"origin":"2026-11-30T03:07:46.179Z","magnitude":6.6}}]}
