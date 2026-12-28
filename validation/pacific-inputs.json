@@ -1,0 +1,214 @@
+{
+  "credit": "Geoscience Australia · GNSS Data Centre and contributing CORS networks",
+  "annual_report": "https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/gnss-networks/data-and-site-logs",
+  "archive_license": "https://creativecommons.org/licenses/by/3.0/au/",
+  "raw_access": "https://data.gnss.ga.gov.au/docs/rinex-file-s3/v1.0/s3-access.html",
+  "na": "IGS20 GNSS coordinate solutions from Nevada Geodetic Laboratory. Blewitt, Hammond and Kreemer (2018).",
+  "ngl_reference": "https://doi.org/10.1029/2018EO104623",
+  "sources": "USGS ComCat. Broadcast navigation messages from NOAA CORS. CODE final clocks and orbits via Scripps. RTKLIB 2.4.3 and RuptureLens processing.",
+  "events": {
+    "us7000pntq": {
+      "event": {
+        "id": "us7000pntq",
+        "latitude": -20.3036,
+        "longitude": -174.0718,
+        "depth_km": 29,
+        "origin_utc": "2025-03-30T12:18:50.362Z",
+        "mag": 7,
+        "mag_type": "mww",
+        "agency": "USGS ComCat"
+      },
+      "record": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pntq",
+      "comcat_sha256": "96fa4e10c1e6aae34787bf2677b55087d9021f3d6480dbf3f695f6e8c01364e5",
+      "comcat_retrieval": "2026-12-28T17:10:34.692Z",
+      "orbit_clock": {
+        "orbit_step_s": 300,
+        "clock_step_s": 5,
+        "provider": "CODE",
+        "type": "fin",
+        "orbit_sha256": "af44b54b7257098f2ce5c4457a713cd12869a3498113bac0534713d0dd268bc1",
+        "clock_sha256": "e109c997a63f4558d460e63c72b9213faa54d80b96b487e3e6020cea13b6235c",
+        "scale": "GPS",
+        "sources": [
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2360/COD0OPSFIN_20250890000_01D_05M_ORB.SP3.gz",
+            "sha256": "4a1c00af439feba6d8d4831eef1cca704ef778210d03c30253cf8b207f2ccd62",
+            "archive_modified_utc": "2025-04-10T11:20:15.000Z",
+            "retrieved_utc": "2026-12-28T17:23:16.002Z"
+          },
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2360/COD0OPSFIN_20250890000_01D_05S_CLK.CLK_V2.gz",
+            "sha256": "712f72d87767a69c61efe0594d212448a0072d60a92af0e9e31cdc3a82e4fde1",
+            "archive_modified_utc": "2026-02-03T22:28:28.000Z",
+            "retrieved_utc": "2026-12-28T17:34:59.443Z"
+          }
+        ],
+        "delayed": true
+      },
+      "broadcast": {
+        "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2025/089/brdc0890.25n.gz",
+        "sha256": "b7f17ed7f0a28dffcfa35d2fb7e5fd661d65db1e7230500ae341d9731d47a80d",
+        "modified": "2025-04-03T18:15:16.000Z",
+        "retrieved": "2026-12-28T17:18:19.761Z",
+        "uncompressed_sha256": "52fe72c1da424d714a5ab8c832ad6920e6681af8f6dec549678a84ec88d8fad1"
+      },
+      "solver_s": 8.868,
+      "gaps": "unavailable epochs are never interpolated",
+      "local_advice": {
+        "broadcast": {
+          "model": "qwen4-35b-a3b-q4_K_M",
+          "trial": "dual15"
+        },
+        "fin": {
+          "model": "qwen4-35b-a3b-q4_K_M",
+          "trial": "dual15"
+        }
+      },
+      "sites": [
+        {
+          "site": "NIUM",
+          "longitude_deg": -169.9270668,
+          "latitude_deg": -19.0765657,
+          "km": 455.289,
+          "sample_s": 1
+        },
+        {
+          "site": "TONG",
+          "longitude_deg": -175.1792233,
+          "latitude_deg": -21.144713,
+          "km": 148.246,
+          "sample_s": 1
+        }
+      ],
+      "ngl": [
+        {
+          "station": "NIUM",
+          "files": [
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/NIUM.tenv3",
+              "sha256": "bad82b2f6979204bfe6abdd2bd414627204a46387402f17ff459a8e8f304ac30",
+              "received_utc": "2026-12-28T17:42:24.595Z"
+            },
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/kenv/NIUM/NIUM.2025.kenv.zip",
+              "sha256": "0d7cb2152a4a03b45ed8951ea7c184722063a8ef43484ab77b0aceaccb29a3f8",
+              "received_utc": "2026-12-28T17:42:12.545Z"
+            }
+          ],
+          "five_minute": true
+        },
+        {
+          "station": "TONG",
+          "files": [
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/TONG.tenv3",
+              "sha256": "44e9bd1fececb4429a4aced9431c0be321c747ded53d2e516ea2d577af7bb32a",
+              "received_utc": "2026-12-28T17:40:12.936Z"
+            },
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/kenv/TONG/TONG.2025.kenv.zip",
+              "sha256": "3c62a519afefa85343ebd707a1262152f8cde1dc66542a808ceba0190dbd9787",
+              "received_utc": "2026-12-28T17:40:18.258Z"
+            }
+          ],
+          "five_minute": true
+        }
+      ]
+    },
+    "us7000s789": {
+      "event": {
+        "id": "us7000s789",
+        "latitude": -18.5387,
+        "longitude": -175.4763,
+        "depth_km": 234,
+        "origin_utc": "2026-03-24T04:37:51.627Z",
+        "mag": 7.5,
+        "mag_type": "mww",
+        "agency": "USGS ComCat"
+      },
+      "record": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000s789",
+      "comcat_sha256": "96fa4e10c1e6aae34787bf2677b55087d9021f3d6480dbf3f695f6e8c01364e5",
+      "comcat_retrieval": "2026-12-28T17:10:34.692Z",
+      "orbit_clock": {
+        "orbit_step_s": 300,
+        "clock_step_s": 5,
+        "provider": "CODE",
+        "type": "fin",
+        "orbit_sha256": "937e6713910030952576cfc1db8f7210e9f90137f394207b2b11f8b30280645e",
+        "clock_sha256": "157f5ba763aad21a8d61b3df886a67b58e89624457260c6771082c545cf7e671",
+        "scale": "GPS",
+        "sources": [
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2411/COD0OPSFIN_20260830000_01D_05M_ORB.SP3.gz",
+            "sha256": "6fc725ed52f14e2ada22ccee5893f090ab00a56a5e6d73c921650a9b4f843b87",
+            "archive_modified_utc": "2026-04-02T17:20:41.000Z",
+            "retrieved_utc": "2026-12-28T17:35:38.694Z"
+          },
+          {
+            "url": "https://garner.ucsd.edu/pub/products/2411/COD0OPSFIN_20260830000_01D_05S_CLK.CLK_V2.gz",
+            "sha256": "fff49f2714356e14a076232f309cbf712785b3590e1b00e2300a6fd27ec9136e",
+            "archive_modified_utc": "2026-04-02T17:20:43.000Z",
+            "retrieved_utc": "2026-12-28T17:42:19.419Z"
+          }
+        ],
+        "delayed": true
+      },
+      "broadcast": {
+        "source": "https://noaa-cors-pds.s3.amazonaws.com/rinex/2026/083/brdc0830.26n.gz",
+        "sha256": "0cc00d2c3405965f01562f311b2a014eca8cfb32e6a1955a7471ed29b816cb82",
+        "modified": "2026-03-28T18:14:24.000Z",
+        "retrieved": "2026-12-28T17:18:32.917Z",
+        "uncompressed_sha256": "c0c574f7b5a05881e0247f9110b3b0d50b56b1b08186406fba7b375f5cb4da9c"
+      },
+      "solver_s": 7.602,
+      "gaps": "unavailable epochs are never interpolated",
+      "local_advice": {
+        "broadcast": {
+          "model": "qwen4-35b-a3b-q4_K_M",
+          "trial": "dual15"
+        },
+        "fin": {
+          "model": "qwen4-35b-a3b-q4_K_M",
+          "trial": "dual15"
+        }
+      },
+      "sites": [
+        {
+          "site": "TONG",
+          "longitude_deg": -175.1792233,
+          "latitude_deg": -21.144713,
+          "km": 290.165,
+          "sample_s": 1
+        }
+      ],
+      "ngl": [
+        {
+          "station": "TONG",
+          "files": [
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/TONG.tenv3",
+              "sha256": "44e9bd1fececb4429a4aced9431c0be321c747ded53d2e516ea2d577af7bb32a",
+              "received_utc": "2026-12-28T17:40:12.936Z"
+            },
+            {
+              "url": "https://geodesy.unr.edu/gps_timeseries/IGS20/kenv/TONG/TONG.2026.kenv.zip",
+              "sha256": "c88d649429aaa5929459a0cf4939fbf25d9a3cf3ebaabdca5bf7877753817c62",
+              "received_utc": "2026-12-28T17:43:01.193Z"
+            }
+          ],
+          "five_minute": false
+        }
+      ]
+    }
+  },
+  "case_type": "retrospective data availability and processing. No magnitude, rupture model, tsunami estimate or warning.",
+  "scope": "Derived records use the public GA archive. No raw RINEX or traces from a private sensor network.",
+  "clock": "GPS = UTC + 18 s. Stored timestamps are file metadata, not when RuptureLens or an external service could first access the data. Orbits, navigation archives and clocks are retrospective.",
+  "times": "Seconds relative to the USGS origin, without time shifts. Solver timing includes a model review and archived input preparation, and excludes initial transfers and publication.",
+  "controls": "Four controls at -964, -723, -482 and -241 s. Require three complete control solutions. At least six GPS satellites after checks at every epoch. No interpolation. Blank means unavailable or inapplicable.",
+  "calculations": "Three-component peak distance in mm from the median of -45 to 0 s (exclusive). Relative motion is first minus second in local axes of the first. Final ENU is component-wise median over 30 s.",
+  "quality": "For the two required settings the peak must meet 30 mm and twice its largest valid prior peak. Peak and terminal-vector differences must be no larger than the larger of 20 mm and 25 percent of primary peak. A peak at the last epoch is flagged separately and the signal could be incomplete.",
+  "variants": "Primary dual-frequency ionosphere-free, 10 deg elevation, prior linear trend removed. dual15 requires 15 deg. dual_raw retains trend. L1 uses single frequency after dual checks. trials marked selected_additional are chosen by the local model. All other methods are secondary sensitivity checks.",
+  "waves": "Per station and method, only the longest available of the 60, 120, 240 s windows is shown. No replacement of rejected epochs. Prefer time-aligned analysis over amplitude-only comparisons.",
+  "ngl": "Separate checks using NGL solutions, not a reference for 1 Hz peaks. Seven-day and neighboring windows exclude the mixed day. Theil-Sen uses days -65 to -8. For five-minute coordinates, guard 15 minutes. Positive differences are median after minus median before."
+}

@@ -27,7 +27,24 @@
   const big=dialog.querySelector('img'), view=dialog.querySelector('.viewport');
   const zoom=dialog.querySelector('[data-zoom]');
   const reset=()=>{ dialog.classList.remove('zoom'); zoom.textContent='原图'; view.scrollTo(0,0); };
+  let revision=0;
+  const display=url=>{
+    const request=++revision;
+    zoom.disabled=true;
+    zoom.textContent='加载中';
+    view.setAttribute('aria-busy','true');
+    const finish=ready=>{
+      if(request!==revision||!dialog.open)return;
+      zoom.disabled=false;
+      zoom.textContent=ready?'原图':'重试';
+      view.removeAttribute('aria-busy');
+    };
+    big.onload=()=>requestAnimationFrame(()=>finish(big.complete&&big.naturalWidth>0));
+    big.onerror=()=>finish(false);
+    big.src=url;
+  };
   const enlarge=(x,y)=>{
+    if(zoom.disabled)return;
     if (dialog.classList.contains('zoom')) {reset();return;}
     const p=big.getBoundingClientRect();
     if (!big.naturalWidth || !big.naturalHeight || p.width===0 || p.height===0) return;
@@ -41,18 +58,24 @@
   for (const a of document.querySelectorAll('a.pic, a[data-view-image]')) a.addEventListener('click',e=>{
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
-    big.src=a.href;
     big.alt=(a.querySelector('img') || a.closest('figure').querySelector('img')).alt;
     dialog.querySelector('h2').textContent=big.alt;
-    dialog.showModal();reset();document.documentElement.style.overflow='hidden';
+    dialog.showModal();reset();display(a.href);document.documentElement.style.overflow='hidden';
   });
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{
     if (e.target===dialog && !dialog.querySelector('.tools').contains(e.target)) dialog.close();
   });
-  dialog.addEventListener('close',()=>{document.documentElement.style.overflow='';big.removeAttribute('src');});
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    revision++;
+    big.onload=big.onerror=null;
+    document.documentElement.style.overflow='';big.removeAttribute('src');
+    view.removeAttribute('aria-busy');
+  });
   big.addEventListener('click',e=>enlarge(e.clientX,e.clientY));
   zoom.addEventListener('click',()=>{
+    if(!big.naturalWidth){display(big.src);return;}
     const box=big.getBoundingClientRect();enlarge(box.left+box.width/2,box.top+box.height/2);
   });
 })();

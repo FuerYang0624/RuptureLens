@@ -1,0 +1,201 @@
+{
+  "event": "Kaikoura2016",
+  "origin": {
+    "time": "2016-11-13T11:02:56Z",
+    "lon": 173.054,
+    "lat": -42.737,
+    "depth": 15.0
+  },
+  "reference_utc": "2016-11-13T11:02:56Z",
+  "clock": "GPS - UTC = 17 s, UTC times in samples",
+  "modes": {
+    "broadcast": "broadcast orbits and clocks",
+    "igs": "delayed IGS orbit with 30 s clocks",
+    "cod": "delayed CODE orbit with 5 s clocks"
+  },
+  "methods": [
+    "https://doi.org/10.1029/2010JB007941",
+    "https://doi.org/10.1093/gji/ggu113"
+  ],
+  "variants": {
+    "dual": "GPS dual frequency ionosphere-free, minimum elevation 10 deg",
+    "dual15": "minimum elevation 15 deg",
+    "dual_raw": "without detrending",
+    "L1": "L1 with dual quality control"
+  },
+  "reference_source": "https://doi.org/10.5281/zenodo.1434374",
+  "article": "https://doi.org/10.1785/0220180177",
+  "derived_data_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "use": "Diagnostics only. Same observations reprocessed, not independent truth or independent baselines. No warning, magnitude or source update.",
+  "archive": "GeoNet 1 Hz. Additional records from 2016 day 318. The stations and 30 links below were fixed before scoring.",
+  "credit": "GeoNet New Zealand and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE. IGS, CODE, NOAA CORS, Scripps. Reference displacement archive by Melgar and Ruhl. RuptureLens with RTKLIB 2.4.3.",
+  "earlier_files": "tdcp-sources.json",
+  "earlier_sha256": "5e4c6d21ba3e4c7fe44095ac85d05826351e96645d9a5f1a3dd9a9a747e7361b",
+  "receiver_data": {
+    "AVLN": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/avln3180.16d.Z",
+      "bytes": 2860085,
+      "sha256": "6867d1d1cb0d1ba983435b1c79fa8d63b6d8fee667a4c194db7704bc86b1f7e6",
+      "observation": "32af88e48e6ae44c6b3f788ab6d8f46a0aa6041789de8c910534b707377619cd"
+    },
+    "GLDB": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/gldb3180.16d.Z",
+      "bytes": 3001237,
+      "sha256": "579853cf7cefbc2f653ccd37e4837c865ca9895279cebdf54c018284b9e01227",
+      "observation": "a7233bba046bd4b78c98400da99279d702ece4a1347b63534de849b733545817"
+    },
+    "HIKB": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/hikb3180.16d.Z",
+      "bytes": 853459,
+      "sha256": "a73904c6dce811d53090f0dce1621002d692fdb5037bb3c2d5207f1d947499c1",
+      "observation": "9fb7367ab7527f293a60b2de79e435015bf933901f63ab3d0482c7ece387f37e"
+    },
+    "METH": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/meth3180.16d.Z",
+      "bytes": 3370409,
+      "sha256": "a0846134c93979468d0e08e234c979a43d1bbddb88026898cd9b3ee1e801fd84",
+      "observation": "c9e90c534a1fd82e8111716e4c0d130ea4c33eb7a133f2ae85557b8daa51c16d"
+    },
+    "MQZG": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/mqzg3180.16d.Z",
+      "bytes": 16573085,
+      "sha256": "3fbd250f80b54df810f8f5bb8678cdf7bcb860ade63869f2281f46b541658e88",
+      "observation": "01d722474a309bcc8f16320b150fa382aaef94f62ad1686adc20772ddf101899"
+    },
+    "MTJO": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/mtjo3180.16d.Z",
+      "bytes": 3379763,
+      "sha256": "baadf84a29aff4b09920e7562c04014b6e58fd4ec9a8ef85e2ea6313d53bbafc",
+      "observation": "ef5138bec96ecb5cf40d2cddf8aa986967cec34a8b7c88be36568705cfd04c4c"
+    },
+    "NLSN": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/nlsn3180.16d.Z",
+      "bytes": 3080190,
+      "sha256": "4ef00c77b1b977a30f643dab13862af4e08af2adcbb6a7af07e9c1cfa578306a",
+      "observation": "8d5cba5c240e67693ee3295b64929a7d85b7890ed5287b9448b36d51a213612f"
+    },
+    "NPLY": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/nply3180.16d.Z",
+      "bytes": 19639341,
+      "sha256": "1e39dd0029a403cca916584e7d7be2d2f7608fe5498b6b9f8010f890ce9a2cc8",
+      "observation": "cf1e5d05b9c0045a2042aaea64eb79e407277959ad422e6c0c90e3fdf8eec22c"
+    },
+    "PAEK": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/paek3180.16d.Z",
+      "bytes": 3022156,
+      "sha256": "5b645341594eea4584ed7288eac1e8fe55f9e4faa58ff5eeb330713a63cbe442",
+      "observation": "73024af75a460575281856d6906ac764b0ae7950c9d1cfaefb31a454dbe18f1d"
+    },
+    "TKHL": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/tkhl3180.16d.Z",
+      "bytes": 3318093,
+      "sha256": "6dc7220a4bd92bffcee2a8be57f779b4d7dddc20e4d81f1871a92e3c63c268fd",
+      "observation": "fc0d93c4033ff1b7aaee9e096c6523e32929b93d5094e8c5aec0f0deef85c2b8"
+    },
+    "TRWH": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/trwh3180.16d.Z",
+      "bytes": 3037389,
+      "sha256": "c3ee48d2ffe6678ce3ec558648fc13fb4aa5ec0443610f8068b0ea2579e9706e",
+      "observation": "27920589228f3c4f1063705d88bfd7beddbcf86e2a87fff7bab5b6b15a06d6de"
+    },
+    "WAIM": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/waim3180.16d.Z",
+      "bytes": 3521931,
+      "sha256": "12606511b509135ce62d0c27d1314758a6d1dc0ad4090d23e637e2b5e1911fc4",
+      "observation": "10f4f12d89ef690cc66cb151040a6ea5265c1ab136e8affbf356214d63c4cecc"
+    },
+    "WARK": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/wark3180.16d.Z",
+      "bytes": 18060787,
+      "sha256": "e4bb3b3c2cf990d8b497253a5d5a735af021621eb9118fb3a18aa04a571d99ab",
+      "observation": "48448177475995b3e0e687442ce21f2db452c521a6477d6a6833cbc838bbee47"
+    },
+    "WGTN": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/wgtn3180.16d.Z",
+      "bytes": 3189731,
+      "sha256": "0c585fbfeb317345d71719336281e0019d5bd3a2c957e09691e9b774ab69c5da",
+      "observation": "13700451f4e3163b7c4f27c6a110969a5593084f084a24ca1e4d24ce471df0c5"
+    },
+    "WRPA": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/wrpa3180.16d.Z",
+      "bytes": 2710677,
+      "sha256": "8984561ff8af525fe4f2a4813f9cfc8f37d9e3eb68265d554c82d1d9def59704",
+      "observation": "e5ad0f33c1a9b0f71d7694c7ed4ad9cb479c5be3e4b812c537c23d6c5ff57332"
+    },
+    "CHTI": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/chti3180.16d.Z",
+      "bytes": 829903,
+      "sha256": "133534ad89497a168fd786031a7b1b23a4b9e506a024ac1b46af9e377b3af6a3",
+      "observation": "ef7a0e12cf69aa79d655065208a129c9d592c92b3419a4fa63b51e159d777866"
+    },
+    "BLUF": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/bluf3180.16d.Z",
+      "bytes": 20792943,
+      "sha256": "105ee72cd04db081f218c776fe8da36abd919d99e17f300f17dbc6ef5849357c",
+      "observation": "47fe475268dae2d8cc4736514b368a4b2cacdee93bb24d6f9370ffe2d4a185b4"
+    },
+    "AUKT": {
+      "url": "https://geonet-open-data.s3.amazonaws.com/gnss/event.highrate/1hz/rinex/2016/318/aukt3180.16d.Z",
+      "bytes": 365767,
+      "sha256": "af48c8d17b289f07d66aa77c73b61f32471a1ed3fab7cb2586e683642eb08f00",
+      "observation": "d71a7f88bb5ae612e24a68e20cd6a247616751de6a3c854e193b61152481eb9d"
+    }
+  },
+  "protocol_sha256": "ca67bcf3070d339e421a970bfc3e7b9cb654a44bf67fb67209e71b2971fe01d6",
+  "test_sites": [
+    "AVLN",
+    "GLDB",
+    "HIKB",
+    "METH",
+    "MQZG",
+    "MTJO",
+    "NLSN",
+    "NPLY",
+    "PAEK",
+    "TKHL",
+    "TRWH",
+    "WAIM",
+    "WARK",
+    "WGTN",
+    "WRPA"
+  ],
+  "coverage_only": [
+    "CHTI",
+    "BLUF",
+    "AUKT"
+  ],
+  "anchors": [
+    "WEST",
+    "YALD"
+  ],
+  "orbit_versions": {
+    "broadcast": {
+      "record_sha256": "9af0a5c27a49f90cde7b12f5dd138177f98e625637d0221617831167369b8a42",
+      "check_sha256": "7c251f0705540c91ee30a78579cceeef28ce0f571920270c366082cfd63ee834",
+      "series_sha256": "ea23cdbe9c49120b9d635cc031a41be541b948d7b9c8574422f1913c94a92dec",
+      "advisor": "qwen4-35b-a3b-q4_K_M",
+      "additional_test": "dual15"
+    },
+    "igs": {
+      "record_sha256": "dbbdb7ff992ee7587cdbd489f91bb2eeb03ab025a830b5ea02bcf55f68235af6",
+      "check_sha256": "ad219a9079d16db0ad443f131dc28686344d6ce6d43b14147ab0b4b9a8e4c1bd",
+      "series_sha256": "57e08687b7f9284ac6da6595309688b15880a966fb79241a46d65b850f2f95b9",
+      "advisor": "qwen4-35b-a3b-q4_K_M",
+      "additional_test": "dual15"
+    },
+    "cod": {
+      "record_sha256": "31dca0ef704237a742b757875e77e697f4b27aa2fda9367d295add05bbdf08e7",
+      "check_sha256": "9851354ea3dcaa242f9b428624e23bcc49b71e641719a8a19ef57287785036a3",
+      "series_sha256": "ba016d3bcc857ee67fdc31d9309518fb7a56c79bf8d300316bdf88557fea5add",
+      "advisor": "qwen4-35b-a3b-q4_K_M",
+      "additional_test": "dual15"
+    }
+  },
+  "phase_quality": "GPS dual 10 degrees primary. At least 6 satellites. Solve increments with continuous 1 s epochs. Use the median over -45 through -1 s after rotating to site ENU and subtracting the anchor. Both stations may move.",
+  "timing": "GPS stamps in the station file. Counts describe all epochs, and also samples in [-180,0) and [0,240] s. max_window_gap_s includes any gap between a window boundary and available epochs. Timestamps in the waveform table are offsets from reference_utc.",
+  "products": "extension-tests has 30 planned links times 4 variants times 3 products times 3 endpoints. Blank numeric cells are unavailable or inapplicable. An incomplete site is kept for every attempted combination. extension-waves provides the 240 s main traces, in metres.",
+  "controls": "Control columns a to d are aligned to -964, -723, -482 and -241 s, respectively. At least 3 required. Threshold is the larger of 30 mm and twice the largest valid control. Control histories overlap.",
+  "definitions": "3D RMS is the square root of the mean squared vector length of differences from 0 s through cut_s inclusive. Terminal differences use the two component-wise medians over the final 30 epochs. All components in the first station frame.",
+  "consistency": "Both variants meet the screen. Neither the peak difference nor the terminal vector difference exceeds the larger of 20 mm or 25 percent of the primary peak.",
+  "common": "For each endpoint, use only matched primary links across all 3 orbital products irrespective of threshold. Report their unweighted medians together and by anchor. These are correlated estimates from the same signals."
+}

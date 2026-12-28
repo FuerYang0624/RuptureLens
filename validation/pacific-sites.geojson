@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -174.0718,
+          -20.3036
+        ]
+      },
+      "properties": {
+        "name": "2025 USGS",
+        "role": "epicentre",
+        "origin_utc": "2025-03-30T12:18:50.362Z",
+        "event": "us7000pntq",
+        "source": "USGS ComCat"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -169.9270668,
+          -19.0765657
+        ]
+      },
+      "properties": {
+        "name": "2025 NIUM",
+        "role": "receiver",
+        "origin_utc": "2025-03-30T12:18:50.362Z",
+        "event": "us7000pntq",
+        "source": "Geoscience Australia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -175.1792233,
+          -21.144713
+        ]
+      },
+      "properties": {
+        "name": "2025 TONG",
+        "role": "receiver",
+        "origin_utc": "2025-03-30T12:18:50.362Z",
+        "event": "us7000pntq",
+        "source": "Geoscience Australia"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -175.4763,
+          -18.5387
+        ]
+      },
+      "properties": {
+        "name": "2026 USGS",
+        "role": "epicentre",
+        "origin_utc": "2026-03-24T04:37:51.627Z",
+        "event": "us7000s789",
+        "source": "USGS ComCat"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -175.1792233,
+          -21.144713
+        ]
+      },
+      "properties": {
+        "name": "2026 TONG",
+        "role": "receiver",
+        "origin_utc": "2026-03-24T04:37:51.627Z",
+        "event": "us7000s789",
+        "source": "Geoscience Australia"
+      }
+    }
+  ]
+}

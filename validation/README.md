@@ -110,3 +110,53 @@ GNSS 使用高频记录中震后 210 至 240 秒各分量的中位数，P 波使
 
 高频位移来自 [Melgar 与 Ruhl 的公开资料](https://doi.org/10.5281/zenodo.1434374)。另用 [EarthScope FDSN](https://service.iris.edu/) 的波形和 [USGS Slab2](https://doi.org/10.1126/science.aat4723) 的板片几何。RuptureLens 对数据进行了筛选、坐标和时间处理并重新反演。这组派生资料和图件按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享，不作预警用途。
 
+
+
+## 凯库拉与汤加的 GPS 处理对照
+
+[凯库拉扩展基线](https://fueryang0624.github.io/RuptureLens/validation.html#extension) · [汤加测站和时窗](https://fueryang0624.github.io/RuptureLens/validation.html#pacific)
+
+这两项试验检查从原始接收机记录到位移时序的处理。地震发生后先看观测时刻和卫星几何，再看相位解算是否连续、不同处理之间能否复现。它们不进入四场地震的速报，不提供面向公众的预警。
+
+### 2016 年凯库拉地震
+
+另外检索 18 站，其中 15 站在试验前确定为比较对象。每站分别与 WEST、YALD 做差。HIKB 的观测时段没有覆盖震时，保留两条缺失基线。CHTI、BLUF、AUKT 三站只列覆盖情况，其中 CHTI 同样缺震时资料。图中三角为 15 个比较站，方形为两个参照站。震中和 UTC 零点沿用对照档案。图为以该震中为中心的方位等距投影，两幅地图使用同一坐标系。地形为 SRTM15+。
+
+| 文件 | 如何使用 |
+|---|---|
+| `extension.pdf` 与 `extension.png` | 左图看站点分布，右图横向比较同一站换参照站后的均方根差 |
+| `extension-sites.csv` | 接收机坐标、首末 GPS 时刻、全天文件实际历元数及目标窗缺口。覆盖起止之间也可能有缺测 |
+| `extension-tests.csv` | 30 条计划基线 × 3 组星历 × 4 种设置 × 3 个时窗，共 1,080 行，含未通过和缺失项 |
+| `extension-waves.csv` | 主方案 28 条可比基线、3 组星历、每组从 −45 秒到 240 秒共 286 个时刻，24,024 行。单位为米 |
+| `extension-summary.csv` | 60、120、240 秒的同组比较，分别列出两参照站和合计的中位数 |
+| `extension-source.json` | 原始 RINEX 链接与校验值、算法、时间定义和试验清单校验值。参照站、卫星产品见同目录 `tdcp-sources.json` |
+
+坐标轴取第一站的东、北、上。先将两个站的向量放到同一坐标系再相减，各分量减去震前 45 秒的中位数。参照站也会运动。时序差为震后 0 秒至该窗结束的三分量差向量长度的均方根。末段差先在各自最后 30 个时刻逐分量取中位数，再求三维向量差的模。对照档案与本次计算使用相同观测。基线共享测站，不能按独立误差处理。
+
+`primary_intersection` 为 1 的主方案基线在该时长下三组卫星产品均有完整对照。未通过筛选的可比项同样计入中位数。`control_a_mm` 到 `control_d_mm` 的中心分别移到震前 964、723、482、241 秒。至少三个有效对照才可比较。`screened` 表示主检验，`consistent` 同时检查模型另选的一组设置。表中空白为不适用或资料不足。阈值及参数容差见 `extension-source.json`。三种产品的 240 秒时序差中位数为广播星历 16.72 mm、事后 IGS 12.46 mm、事后 CODE 12.41 mm。
+
+资料由新西兰 GeoNet 及其资助方 NHC、Earth Sciences NZ、LINZ、NEMA 和 MBIE 提供。卫星产品来自 IGS、CODE、NOAA CORS 和 Scripps。[Melgar 与 Ruhl 的公开档案](https://doi.org/10.5281/zenodo.1434374)提供对照时序，本文进行了坐标旋转、站间差分和统计。涉及该档案的派生数据按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。
+
+### 2025 与 2026 年汤加地震
+
+星号和时间零点来自 USGS ComCat 的 [2025 年 3 月 30 日事件](https://earthquake.usgs.gov/earthquakes/eventpage/us7000pntq)和 [2026 年 3 月 24 日事件](https://earthquake.usgs.gov/earthquakes/eventpage/us7000s789)。这两次用于测试资料和计算流程。图件采用等距圆柱投影，标准纬线为南纬 19.6°，北向朝上。图中两年共用的 TONG 用一次标记，原坐标在文件中分别列出。
+
+| 文件 | 如何使用 |
+|---|---|
+| `pacific.pdf` 与 `pacific.png` | 站位、NIUM 上分量及各时窗三维峰值占对应噪声筛选线的百分比 |
+| `pacific-files.csv` | 8 个 15 分钟分片的公开地址、文件校验值、历元和时刻。较早的震前文件可以有负的时间差 |
+| `pacific-tests.csv` | 24 组单站和站间试算。主解和本地模型选出的第二种设置都参与检查。`peak_s` 为峰值相对发震时刻的秒数。`at_last_epoch` 标记是否在窗末 |
+| `pacific-methods.csv` | 四种设置的 96 个结果，含 8 个不完整解。`min_gps` 为目标窗内逐秒合格卫星数的最小值 |
+| `pacific-components.csv` | 每站每种设置最长合格窗的连续三分量序列，共 5,880 个时刻，单位为毫米。截断后未插值 |
+| `pacific-longer.csv` | NGL 五分钟坐标和日坐标的 30 组前后对照，震后中位数减震前中位数。单位为毫米 |
+| `pacific-sites.kml` 与 `pacific-sites.geojson` | 仅含两个目录震中和三个事件对应的站点。无位移箭头或危险范围 |
+| `pacific-inputs.json` | 目录、轨道和钟差版本，采样、漂移与 Qwen 复算选择，测站和资料来源 |
+
+主方案为双频无电离层组合，高度角下限 10°。比较用 15°、不去线性漂移、只用 L1 求解。L1 仍使用双频检查。主方案的筛选线取 30 mm 和最大震前对照峰值两倍中的较大者。参照站可能运动，站间峰值不约束绝对位移。Qwen 仅选择复算方法。数值由解算器计算，是否符合检验由程序复核。对照窗和目标窗长度一致，不同窗可能共用拟合时段。
+
+2025 年 NIUM 一个原始分片缺 29 个历元，仍有三个完整对照。240 秒事后精密解在末端达到最大值。保留漂移和单频复算均未过各自筛选线。2026 年 TONG 在两个 240 秒主解中均有 16 个不合格历元，最少仅余 5 颗 GPS 卫星，低于所需 6 颗。五分钟坐标也缺足够的震前记录。文件结束不代表运动停止。峰值、末段变化和永久位移必须区分。
+
+NGL 日解先剔除地震所在 GPS 日，分别比较前后 3、5、7、10 天。去趋势版用前 65 天到前 8 天的 Theil–Sen 斜率。五分钟解排除发震前后各 15 分钟，比较前后各 60、120、180 分钟。不同时间尺度和同一接收机的处理存在关联。原始文件的存储时刻、下载时刻及事后精密产品的可得时刻不同。
+
+[Geoscience Australia](https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/gnss-networks/data-and-site-logs) 和参与台网提供 1 Hz 原始 RINEX 观测，按 [CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/) 标示来源。本站解压、筛选、差分、旋转并统计，未重新托管 RINEX 文件。五分钟解及日解来源为 [Nevada Geodetic Laboratory](https://geodesy.unr.edu/)，引用 [Blewitt、Hammond 与 Kreemer（2018）](https://doi.org/10.1029/2018EO104623)。广播导航电文来自 NOAA CORS。事后 CODE 精密轨道和 5 秒钟差来自 Scripps 镜像。计算使用 RTKLIB 2.4.3 和 RuptureLens。
+
