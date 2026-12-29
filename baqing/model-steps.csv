@@ -1,0 +1,5 @@
+﻿train,turn,model,initial_vr_pct,edge_fraction,upper_fraction,peak_m,segment_residuals_mm,action,test,training_best,training_vr_pct,objective,replications_of_selected_shape
+A,1,qwen4-35b-a3b-q4_K_M,92.12,0.231,0.397,3.09,14.9 / 71.57 / 61.17,relay,中心两侧设两处连续折点，分别测试正负 12 度,relay_left,91.17,89.93,8
+A,2,qwen4-35b-a3b-q4_K_M,92.12,0.231,0.397,3.09,14.9 / 71.57 / 61.17,bend,沿走向一处连续弯折，分别测试左右 12 度,bend_left,92.71,91.5,9
+D,1,qwen4-35b-a3b-q4_K_M,87.31,0.052,0.521,3.53,17.82 / 54.05 / 40.96,bend,沿走向一处连续弯折，分别测试左右 12 度,bend_right,89.62,88.4,9
+D,2,qwen4-35b-a3b-q4_K_M,87.31,0.052,0.521,3.53,17.82 / 54.05 / 40.96,relay,中心两侧设两处连续折点，分别测试正负 12 度,relay_left,88.89,87.57,9

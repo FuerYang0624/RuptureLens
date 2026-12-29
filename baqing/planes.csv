@@ -1,0 +1,9 @@
+﻿family,plane,strike_deg,dip_deg,rake_deg,source
+RL15,1,8.481697169697387,56.88332661055682,-99.78304728735218,"RuptureLens independent acquisition, 900 s"
+RL15,2,205.9972590179433,34.37294833472484,-75.39960522928997,"RuptureLens independent acquisition, 900 s"
+USGS Mww,1,175.16,56.56,-118.74,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g/moment-tensor
+USGS Mww,2,40.02,42.97,-53.94,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g/moment-tensor
+GEOFON,1,34.75031851043446,54.49288340006359,-71.45248800599009,https://geofon.gfz.de/data/alerts/2026/gfz2026usgs/mt.txt
+GEOFON,2,184.73624329998574,39.48760779295724,-114.02874197997534,https://geofon.gfz.de/data/alerts/2026/gfz2026usgs/mt.txt
+PKU P+W,1,18.000000000000018,52.99999999999998,-90.99999999999997,https://pku-geophysics-source.group/htmls/20261023Xizangnaqu.html
+PKU P+W,2,199.66134312813668,37.01157880423603,-88.67325973429071,https://pku-geophysics-source.group/htmls/20261023Xizangnaqu.html
