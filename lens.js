@@ -55,12 +55,82 @@
     dialog.classList.add('zoom'); zoom.textContent='适配';
     view.scrollTo(big.clientWidth*cx-view.clientWidth/2,big.clientHeight*cy-view.clientHeight/2);
   };
+  const plateBar=dialog.querySelector('.plate-nav');
+  let album=[],at=-1,swipe=null;
+  const focusedImage=a=>{
+    const img=a.querySelector('img')||a.closest('figure')?.querySelector('img');
+    return img?.alt||a.getAttribute('aria-label')||'图件';
+  };
+  const present=(a,init=false)=>{
+    const title=focusedImage(a);
+    big.alt=title;
+    dialog.querySelector('h2').textContent=title;
+    if(plateBar){
+      const quake=dialog.querySelector('[data-quake]');
+      const place=document.querySelector('.eventheader h1')?.textContent?.trim();
+      const atLocal=document.querySelector('.eventheader time')?.textContent?.trim()?.slice(0,10);
+      if(quake){
+        quake.hidden=!place;
+        quake.textContent=place?[place,atLocal].filter(Boolean).join('　·　'):'';
+        quake.title=quake.textContent;
+      }
+      plateBar.hidden=album.length<2;
+      dialog.classList.toggle('in-album', !plateBar.hidden);
+      if(!plateBar.hidden){
+        const holder=a.closest('figure');
+        const pdf=holder.querySelector('a[href$=".pdf"]');
+        const pdfDownload=plateBar.querySelector('[data-print]');
+        pdfDownload.hidden=!pdf;
+        if(pdf){
+          pdfDownload.href=pdf.href;
+          pdfDownload.setAttribute('aria-label','下载 '+title+' PDF');
+        }else pdfDownload.removeAttribute('href');
+        const png=plateBar.querySelector('[data-raster]');
+        png.href=a.href;png.setAttribute('aria-label','下载 '+title+' PNG');
+        plateBar.querySelector('[data-place]').textContent=[at+1,album.length].join(' / ');
+        plateBar.querySelector('[data-note]').textContent=holder.querySelector('figcaption > span')?.textContent||'';
+      }
+    }
+    if(init){
+      dialog.showModal();
+      dialog.querySelector('[data-close]').focus({preventScroll:true});
+    }
+    reset();display(a.href);
+  };
+  const turn=delta=>{
+    if(!dialog.open||album.length<2)return;
+    at=(at+delta+album.length)%album.length;
+    present(album[at]);
+  };
+  if(plateBar){
+    plateBar.querySelector('[data-before]').addEventListener('click',()=>turn(-1));
+    plateBar.querySelector('[data-after]').addEventListener('click',()=>turn(1));
+    document.addEventListener('keydown',e=>{
+      if(!dialog.open||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||plateBar.hidden||dialog.classList.contains('zoom'))return;
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        if(!e.repeat)turn(e.key==='ArrowRight'?1:-1);
+      }
+    });
+    view.addEventListener('touchstart',e=>{
+      swipe=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;
+    },{passive:true});
+    view.addEventListener('touchcancel',()=>{swipe=null;},{passive:true});
+    view.addEventListener('touchend',e=>{
+      const start=swipe;swipe=null;
+      if(!start||plateBar.hidden||e.touches.length||!e.changedTouches.length||dialog.classList.contains('zoom'))return;
+      const finger=e.changedTouches[0],dx=finger.clientX-start[0],dy=finger.clientY-start[1];
+      if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.9)turn(dx<0?1:-1);
+    },{passive:true});
+  }
   for (const a of document.querySelectorAll('a.pic, a[data-view-image]')) a.addEventListener('click',e=>{
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
-    big.alt=(a.querySelector('img') || a.closest('figure').querySelector('img')).alt;
-    dialog.querySelector('h2').textContent=big.alt;
-    dialog.showModal();reset();display(a.href);document.documentElement.style.overflow='hidden';
+    const collection=a.closest('.gallery60');
+    album=collection?[...collection.querySelectorAll('figure a.pic')]:[];
+    at=album.indexOf(a);
+    present(a,true);
+    document.documentElement.style.overflow='hidden';
   });
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{
@@ -69,7 +139,9 @@
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     revision++;
-    big.onload=big.onerror=null;
+    big.onload=big.onerror=null;album=[];at=-1;swipe=null;
+    dialog.classList.remove('in-album');
+    if(plateBar){plateBar.hidden=true;for(const link of plateBar.querySelectorAll('a'))link.removeAttribute('href');}
     document.documentElement.style.overflow='';big.removeAttribute('src');
     view.removeAttribute('aria-busy');
   });
@@ -410,3 +482,254 @@
     }
   }
 })();
+
+'use strict';
+(() => {
+  const root = document.getElementById('wv');
+  if (!root) return;
+  const get = id => document.getElementById('wv-' + id);
+  const phases = {W:'W 相', P:'远震 P 波', regional:'区域波形'};
+  const series = {
+    obs:  {col:2, color:'#20353b', width:1.58, title:'观测'},
+    fit:  {col:3, color:'#c34b25', width:1.65, title:'全台拟合'},
+    held: {col:4, color:'#00796d', width:1.77, title:'方位留出预测', dash:'6 3'}
+  };
+  const field=get('find'), phase=get('phase'), order=get('order'), channel=get('channel');
+  const slider=get('sample'), figure=get('figure'), checks=Array.from(root.querySelectorAll('input[data-line]'));
+  const eventId=root.dataset.event, en='http://www.w3.org/2000/svg';
+  const fmt=(z,d=1)=>Number(z).toFixed(d).replace(/^-0\.0+$/,v=>v.slice(1)).replace(/^-/, '−');
+  const freq=x=>String(Number((Number(x)*1000).toFixed(4)));
+  const create=(tag,props={},txt=null)=>{
+    const x=document.createElementNS(en,tag);
+    for(const [n,v]of Object.entries(props))x.setAttribute(n,String(v));
+    if(txt!==null)x.textContent=String(txt);
+    return x;
+  };
+  function save(file,value,type){
+    const href=URL.createObjectURL(new Blob([value],{type}));
+    const a=document.createElement('a');
+    a.href=href;a.download=file;
+    document.body.append(a);a.click();a.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(href),60000);
+  }
+  function initial(){
+    const index=new Map();
+    const rows=JSON.parse(get('meta').content.textContent).map((m,i)=>{
+      const item={key:m.window+'='+m.channel,i,m,points:[],lines:[]};
+      index.set(item.key,item);
+      return item;
+    });
+    const lines=get('raw').content.textContent.trim().split(/\r?\n/);
+    const heading=lines.shift();
+    for(const line of lines){
+      const [ident,mode,...values]=line.split(',');
+      const r=index.get(mode+'='+ident);
+      const nums=values.map(Number);
+      if(!r||nums.length!==5||!nums.every(Number.isFinite))throw new Error('wave data');
+      r.points.push(nums);r.lines.push(line);
+    }
+    if(rows.some(r=>r.points.length!==Number(r.m.sample_count)))throw new Error('sample count');
+    const ranked=rows.slice().sort((a,b)=>a.m.held_vr_pct-b.m.held_vr_pct);
+    const preferred=ranked[Math.floor((ranked.length-1)/2)];
+    let visible=[],item=null,pos=0,svg=null,pointer=null,geom=null,idleWidth=null;
+    const selected=()=>checks.filter(el=>el.checked).map(el=>el.dataset.line);
+    const baseName=()=>eventId+'-'+item.m.channel+'-'+item.m.window;
+    const icon=(s,x,y,label,size=12,color='#415e5d',anchor='middle')=>s.append(create('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor},label));
+    const stroke=(s,x1,y1,x2,y2,color,weight=1,dash='none')=>s.append(create('line',{x1,y1,x2,y2,stroke:color,'stroke-width':weight,'stroke-dasharray':dash}));
+    function current(i){
+      if(!item||!pointer||!geom)return;
+      i=Math.min(Math.max(0,Math.round(i)),item.points.length-1);
+      const r=item.points[i];
+      const x=geom.X(r[0]);
+      pointer.setAttribute('transform','translate('+x+' 0)');
+      for(const dot of pointer.querySelectorAll('circle'))dot.setAttribute('cy',geom.Y(r[Number(dot.dataset.col)]));
+      slider.value=String(i);
+      const stats=[['P 相对时间',fmt(r[0],2)+' s'],...selected().map(z=>[series[z].title,fmt(r[series[z].col],4)])];
+      slider.setAttribute('aria-valuetext',stats.map(s=>s.join(' ')).join('，'));
+      const box=get('values');box.replaceChildren();
+      for(const [name,value]of stats){
+        const node=document.createElement('span');
+        const b=document.createElement('b');b.textContent=value;
+        node.append(name+' ',b);box.append(node);
+      }
+    }
+    function render(){
+      if(!item||!visible.length)return;
+      const pts=item.points,w=Math.max(260,Math.round(figure.clientWidth)),h=w<520?235:271;
+      const left=w<520?40:51,right=w-12,top=23,bottom=h-44;
+      idleWidth=w;
+      const start=pts[0][0],end=pts.at(-1)[0],seriesIds=selected();
+      const extent=Math.max(1,...pts.map(p=>Math.max(Math.abs(p[2]),Math.abs(p[3]),Math.abs(p[4]))));
+      const span=Math.ceil((extent-1e-10)*10)/10;
+      const X=t=>left+(right-left)*(t-start)/(end-start);
+      const Y=y=>bottom-(bottom-top)*(.5+.5*y/span);
+      geom={left,right,X,Y};
+      const s=create('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':item.m.channel+' '+phases[item.m.window]+' 波形对照',
+        'font-family':'Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif',width:'100%',height:h});
+      s.append(create('title',{},item.m.channel+' · '+phases[item.m.window]));
+      s.append(create('rect',{x:0,y:0,width:w,height:h,fill:'white'}));
+      for(const v of [1,.5,0,-.5,-1]){
+        const y=Y(v*span);
+        stroke(s,left,y,right,y,v?'#dde7e4':'#a8bcb9',v?.8:1);
+        icon(s,left-8,y+4,v===0?'0':fmt(v*span,Math.abs((v*span*10)%1)>1e-5?2:1),w<520?10:12,'#4f6866','end');
+      }
+      const a=(end-start)/(w<440?4:8),power=10**Math.floor(Math.log10(a));
+      const step=power*[1,2,2.5,5,10].find(n=>n>=a/power);
+      for(let j=Math.ceil(start/step);j<=Math.floor(end/step);j++){
+        const t=j*step,x=X(t);
+        if(x>right-8&&t!==0)continue;
+        stroke(s,x,top,x,bottom,t===0?'#927f60':'#e4ebe9',t===0?1.1:.7,t===0?'3 3':'none');
+        icon(s,x,bottom+16,String(Number(t.toFixed(3))).replace(/^-/,'−'),w<520?10:12);
+      }
+      icon(s,left,13,'归一化振幅',11,'#496666','start');
+      icon(s,(left+right)/2,h-7,'相对理论 P 波到时  /  s',w<520?11:12);
+      for(const id of seriesIds){
+        const q=series[id];
+        const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(4)+' '+Y(p[q.col]).toFixed(4)).join('');
+        s.append(create('path',{d,fill:'none',stroke:q.color,'stroke-width':q.width,'stroke-linejoin':'round',
+          'stroke-linecap':'round','stroke-dasharray':q.dash||'none','data-series':id}));
+      }
+      pointer=create('g',{'data-readout':''});
+      stroke(pointer,0,top,0,bottom,'#657c79',1.05,'2 2');
+      for(const id of seriesIds){
+        const q=series[id];
+        pointer.append(create('circle',{cx:0,r:3.5,stroke:'white','stroke-width':1.3,fill:q.color,'data-col':q.col}));
+      }
+      s.append(pointer);
+      svg=s;figure.replaceChildren(s);
+      current(Number(slider.value));
+    }
+    function scrollTrace(e){
+      if(!item||!visible.length||!geom||!svg)return;
+      const rect=svg.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*(svg.viewBox.baseVal.width/rect.width);
+      current((x-geom.left)*(item.points.length-1)/(geom.right-geom.left));
+    }
+    function exportSvg(){
+      if(!svg||!item)return;
+      const chart=svg.cloneNode(true);chart.querySelector('[data-readout]').remove();
+      const W=svg.viewBox.baseVal.width,H=svg.viewBox.baseVal.height,r=item.m;
+      const width=Math.max(700,W),height=heightFor(W,H,width);
+      function heightFor(w,h,total){return Math.ceil(total*h/w)+150;}
+      const plate=create('svg',{viewBox:'0 0 '+width+' '+height,width,height,'font-family':'Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif'});
+      plate.append(create('rect',{width,height,fill:'#fff'}));
+      const heading=get('code').textContent+'   /   '+phases[r.window]+'     ·     '+root.querySelector('h1').textContent.split(' · ')[0]+'    '+eventId;
+      icon(plate,10,23,heading,15,'#1a3537','start');
+      icon(plate,10,44,'RuptureLens    '+r.window_end_s+' s 窗     '+get('band').textContent,12,'#405957','start');
+      const labels=selected();
+      labels.forEach((id,i)=>{
+        const q=series[id],x=12+207*i;
+        stroke(plate,x,67,x+26,67,q.color,q.width,q.dash);
+        icon(plate,x+32,71,q.title,13,'#23393a','start');
+      });
+      chart.setAttribute('y','84');chart.setAttribute('width',width);chart.setAttribute('height',H*width/W);
+      plate.append(chart);
+      const y=height-41;
+      icon(plate,10,y,'理论 P 到时   '+r.theoretical_p_utc+'     震中距  '+fmt(r.distance_deg)+'°     方位角  '+fmt(r.azimuth_deg)+'°     信噪比  '+fmt(r.snr,2),12,'#365553','start');
+      icon(plate,10,y+22,'拟合 VR  '+fmt(r.fit_vr_pct)+'%      留出 VR  '+fmt(r.held_vr_pct)+'%      已加窗 · 本窗使用同一尺度归一化',12,'#365553','start');
+      save(baseName()+'.svg',new XMLSerializer().serializeToString(plate),'image/svg+xml;charset=utf-8');
+    }
+
+    function choose(next,touchHash=true){
+      if(!next||visible.length===0)return;
+      item=next;
+      pos=visible.indexOf(next);
+      channel.value=String(item.i);
+      if(channel.size>1){
+        const margin=channel.clientHeight/Math.max(1,channel.size);
+        channel.scrollTop=Math.max(0,(pos-4)*margin);
+      }
+      const r=item.m;
+      get('type').textContent=phases[r.window];
+      get('code').textContent=r.channel;
+      get('prev').disabled=pos===0;
+      get('next').disabled=pos===visible.length-1;
+      get('num').textContent=(pos+1)+' / '+visible.length;
+      const facts=get('facts');facts.replaceChildren();
+      for(const [name,v]of [['震中距',fmt(r.distance_deg)+'°'],['方位角',fmt(r.azimuth_deg)+'°'],['信噪比',fmt(r.snr,2)],['拟合 VR',fmt(r.fit_vr_pct)+'%'],['留出 VR',fmt(r.held_vr_pct)+'%']]){
+        const node=document.createElement('div'),label=document.createElement('span'),b=document.createElement('b');
+        label.textContent=name;b.textContent=v;
+        if(name.endsWith('VR')&&v.startsWith('−'))b.className='wv-negative';
+        node.append(label,b);facts.append(node);
+      }
+      get('band').textContent='频带 '+freq(r.low_hz)+'–'+freq(r.high_hz)+' mHz　·　间隔 '+fmt(r.sample_step_s,0)+' s　·　'+r.sample_count+' 点';
+      const lat=Number(r.latitude),lon=Number(r.longitude);
+      get('arrival').textContent='台站 '+Math.abs(lat).toFixed(3)+'°'+(lat<0?'S':'N')+' '+Math.abs(lon).toFixed(3)+'°'+(lon<0?'W':'E')+'　·　理论 P 波到时 '+r.theoretical_p_utc.replace('T',' ').replace('Z',' UTC');
+      slider.max=String(item.points.length-1);
+      const peak=item.points.reduce((best,p,i)=>Math.abs(p[2])>Math.abs(item.points[best][2])?i:best,0);
+      slider.value=String(peak);
+      render();
+      if(touchHash&&location.protocol!=='file:'&&location.hash.slice(1)!==item.key){
+        try{history.replaceState(null,'','#'+item.key);}catch(e){}
+      }
+    }
+    function refresh(prefer=null,touchHash=true){
+      const find=field.value.trim().toUpperCase();
+      const by=order.value,windowKind=phase.value;
+      visible=rows.filter(x=>(!windowKind||x.m.window===windowKind)&&x.m.channel.toUpperCase().includes(find)).sort((a,b)=>{
+        if(by!=='channel'){
+          const d=(Number(a.m[by])-Number(b.m[by]))*(by==='snr'?-1:1);
+          if(d)return d;
+        }
+        return a.m.channel.localeCompare(b.m.channel,'en')||a.m.window.localeCompare(b.m.window,'en');
+      });
+      get('size').textContent=visible.length+' / '+rows.length;
+      channel.replaceChildren();
+      get('empty').hidden=visible.length>0;
+      get('center').hidden=!visible.length;
+      channel.disabled=!visible.length;
+      for(const x of visible){
+        const o=document.createElement('option');o.value=String(x.i);
+        const m=x.m;
+        const mark=by==='held_vr_pct'||by==='fit_vr_pct'?fmt(m[by],1)+'%':by==='snr'?'SNR '+fmt(m[by],1):by==='azimuth_deg'?fmt(m[by],1)+'°':fmt(m.distance_deg,1)+'°';
+        o.textContent=m.channel+'　'+(m.window==='regional'?'区域':m.window)+'　'+mark;
+        channel.append(o);
+      }
+      if(!visible.length)return;
+      choose(visible.includes(prefer)?prefer:visible[0],touchHash);
+    }
+    function size(){
+      const n=matchMedia('(max-width: 850px)').matches?1:14;
+      if(channel.size!==n){channel.size=n;if(item)channel.value=String(item.i);}
+      if(idleWidth!==figure.clientWidth)render();
+    }
+    checks.forEach(el=>el.addEventListener('change',()=>{
+      if(!selected().length)el.checked=true;
+      render();
+    }));
+    field.addEventListener('input',()=>refresh());
+    phase.addEventListener('change',()=>refresh());
+    order.addEventListener('change',()=>refresh());
+    get('clear').addEventListener('click',()=>{
+      field.value='';phase.value='';order.value='distance_deg';refresh(preferred);
+    });
+    get('prev').addEventListener('click',()=>choose(visible[pos-1]));
+    get('next').addEventListener('click',()=>choose(visible[pos+1]));
+    channel.addEventListener('change',()=>choose(rows[Number(channel.value)]));
+    slider.addEventListener('input',()=>current(Number(slider.value)));
+    figure.addEventListener('pointermove',scrollTrace);
+    figure.addEventListener('pointerdown',scrollTrace);
+    get('save').addEventListener('click',()=>{
+      const data=[heading,...item.lines].join('\r\n')+'\r\n';
+      save(baseName()+'.csv','\ufeff'+data,'text/csv;charset=utf-8');
+    });
+    get('svg').addEventListener('click',exportSvg);
+    window.addEventListener('resize',size);
+    window.addEventListener('hashchange',()=>{
+      const r=index.get(location.hash.slice(1));
+      if(!r)return;
+      if(!visible.includes(r)){phase.value='';field.value='';refresh(r,false);}
+      else choose(r,false);
+    });
+    get('loading').hidden=true;get('panel').hidden=false;
+    size();refresh(index.get(location.hash.slice(1))||preferred,false);
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(size).observe(figure);
+  }
+  try{initial();}catch(error){
+    get('panel').hidden=true;
+    get('loading').hidden=false;
+    get('loading').textContent='当前波形无法显示。可下载上方数据表核对。';
+    throw error;
+  }
+})();
+
