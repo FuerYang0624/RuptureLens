@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><Style id="search"><LineStyle><color>ff2056c4</color><width>2</width></LineStyle><PolyStyle><color>182056c4</color></PolyStyle></Style><Placemark><name>us6000uee5 · ASF 1</name><styleUrl>#search</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>175.1344,50.5950,0 178.6951,50.5950,0 178.6951,52.8192,0 175.1344,52.8192,0 175.1344,50.5950,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>

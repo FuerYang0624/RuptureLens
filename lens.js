@@ -159,32 +159,6 @@
 
 'use strict';
 (() => {
-  const form=document.querySelector('.filters');
-  if (form) {
-    const list=document.querySelector('.catalog'), rows=Array.from(list.querySelectorAll('article.entry'));
-    const q=form.querySelector('input'), channel=form.querySelector('[data-filter]'), sort=form.querySelector('[data-sort]');
-    const empty=list.querySelector('[data-empty]'),count=document.querySelector('[data-count]');
-    function normal(s){return s.normalize('NFKC').toLowerCase().replace(/[年月/.]/g,'-').replace(/日/g,'').replace(/[\s·]+/g,' ').trim();}
-    function update(){
-      const query=normal(q.value),terms=query?query.split(' '):[];
-      let n=0;
-      rows.sort((a,b)=> (sort.value==='size'?Number(b.dataset.magnitude)-Number(a.dataset.magnitude):0)||b.dataset.origin.localeCompare(a.dataset.origin));
-      for(const row of rows) {
-        const v=normal(row.dataset.search);
-        const hit=terms.every(t=>v.includes(t)||(t.includes('-')&&v.includes(t.replace(/-(\d)(?!\d)/g,'-0$1')))) &&
-              (channel.value==='all'||row.dataset.product.split(' ').includes(channel.value));
-        row.hidden=!hit;
-        if (hit)n++;
-        list.insertBefore(row,empty);
-      }
-      empty.hidden=n!==0;
-      count.textContent=n+' 场';
-    }
-    form.hidden=false;
-    q.addEventListener('input',update);channel.addEventListener('change',update);sort.addEventListener('change',update);
-    empty.querySelector('button').addEventListener('click',()=>{q.value='';channel.value='all';sort.value='date';update();q.focus();});
-    window.addEventListener('pageshow',update);update();
-  }
   const book=document.querySelector('.book');
   if (!book)return;
   const toc=book.querySelector('.toc'),tabs=Array.from(toc.querySelectorAll('a'));
@@ -254,3 +228,185 @@
   }
 })();
 
+
+'use strict';
+(() => {
+  const form=document.querySelector('.filters'), root=document.querySelector('.catalog');
+  if (!form || !root) return;
+  const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
+  const rows=$$('article.entry',root), empty=$('[data-empty]'), count=$('[data-count]'), search=$('[name=q]');
+  const type=$('[data-filter]'), mechanism=$('[data-mechanism]'), sort=$('[data-sort]');
+  const lo=$('[data-from]'), hi=$('[data-to]'), cal=$('.range60'), months=$('.months'), period=$('[data-period]');
+  const map=$('#mapview'), pins=$$('[data-pin]'), panels=$$('[data-inset]'), steps=$('.stepper');
+  const params=new URLSearchParams(location.search);
+  const bindings={q:search,product:type,mechanism,sort,from:lo,to:hi};
+  const defaults=Object.fromEntries(Object.entries(bindings).map(([k,e])=>[k,e.value]));
+  let zone='cst', selected='', candidates=[], kind='all';
+  const kinds=$$('[data-kind-choice]');
+  const code=(s)=>s.normalize('NFKC').toLowerCase().replace(/[年月/.]/g,'-').replace(/日/g,'').replace(/[·\s]+/g,' ').trim();
+  const display=t=>new Date(Date.parse(t)+(zone==='cst'?28800000:0)).toISOString();
+  const day=t=>display(t).slice(0,10);
+  const setUrl=()=>{
+    const next=new URL(location.href);
+    for (const [k,v] of Object.entries(bindings)){
+      if(v.value && v.value!==defaults[k])next.searchParams.set(k,v.value);
+      else next.searchParams.delete(k);
+    }
+    if(kind!=='all')next.searchParams.set('kind',kind);else next.searchParams.delete('kind');
+    if(zone==='utc')next.searchParams.set('tz',zone);else next.searchParams.delete('tz');
+    if(selected && selected!==candidates[0])next.searchParams.set('event',selected);
+    else next.searchParams.delete('event');
+    if(next.href!==location.href && location.protocol!=='file:')history.replaceState(null,'',next);
+  };
+  // In mixed catalogues, place the selected label first and leave close epicentres intact.
+  function annotate(){
+    if(!kinds.length)return;
+    const svg=$('.world svg'),NS='http://www.w3.org/2000/svg';
+    $$('.auto-caption',svg).forEach(x=>x.remove());
+    if(!selected)return;
+    const visible=pins.filter(x=>!x.classList.contains('off'));
+    svg.classList.toggle('auto-locator',visible.some(e=>e.dataset.pin.startsWith('e-')));
+    if(!svg.classList.contains('auto-locator'))return;
+    const positions=visible.map(e=>{
+      const p=$('.point',e);return {e,x:+p.getAttribute('cx'),y:+p.getAttribute('cy'),active:e.dataset.pin===selected};
+    }).sort((a,b)=>Number(b.active)-Number(a.active));
+    const used=positions.map(({x,y})=>[x-7,y-7,x+7,y+7]);
+    const create=(el,attrs,parent)=>{
+      const node=document.createElementNS(NS,el);
+      for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+      parent.append(node);return node;
+    };
+    let count=0;
+    for(const {e,x,y,active} of positions){
+      if(count>=6)break;
+      const g=create('g',{class:'auto-caption '+[...e.classList].find(c=>c.startsWith('tone-'))+(active?' active':''),'aria-hidden':'true'},svg);
+      const path=create('path',{},g),t=create('text',{},g);
+      t.textContent=e.dataset.name;
+      const w=t.getComputedTextLength();
+      let best=null;
+      for(const [dx,dy] of [[22,-13],[-22,-13],[18,18],[-18,18],[8,30],[-8,30],[9,-29],[-9,-29],[40,-4],[-40,-4]]){
+        const l=x+dx-(dx<0?w:0),v=y+dy;
+        const rect=[l-3,v-9,l+w+3,v+9];
+        if(rect[0]<1||rect[2]>359||rect[1]<1||rect[3]>179)continue;
+        const n=used.filter(([a,b,c,d])=>a<rect[2]&&c>rect[0]&&b<rect[3]&&d>rect[1]).length;
+        if(!best||best.n>n)best={n,rect,l,v,dx,dy};
+        if(!n)break;
+      }
+      if(!best||(!active&&best.n)){g.remove();continue;}
+      const {dx,dy,l,v,rect}=best;
+      const scale=8/Math.hypot(dx,dy);
+      path.setAttribute('d','M'+(x+scale*dx)+' '+(y+scale*dy)+' L'+(x+dx-Math.sign(dx)*2)+' '+v);
+      t.setAttribute('x',l);t.setAttribute('y',v+3.5);
+      used.push(rect);count++;
+    }
+  }
+  function changeMap(id,store=true){
+    selected=candidates.includes(id)?id:candidates[0]||'';
+    map.hidden=!selected; steps.hidden=candidates.length<2;
+    $('.stepper [data-index]').textContent=(1+candidates.indexOf(selected))+' / '+candidates.length;
+    for(const x of panels)x.hidden=x.dataset.inset!==selected;
+    for(const x of pins){
+      x.classList.toggle('off',!candidates.includes(x.dataset.pin));
+      if(x.dataset.pin===selected)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');
+    }
+    for(const row of rows)row.classList.toggle('onmap',row.dataset.entry===selected);
+    annotate();if(store)setUrl();
+  }
+  function changeZone(value){
+    zone=value==='utc'?'utc':'cst';
+    for (const el of $$('[data-zone]'))el.textContent=zone==='utc'?'UTC':'北京时间';
+    for (const btn of $$('[data-zone-choice]'))btn.setAttribute('aria-pressed',String(btn.dataset.zoneChoice===zone));
+    for (const t of $$('[data-time]')){
+      const s=display(t.dateTime);
+      $('span',t).textContent=s.slice(0,10);$('b',t).textContent=s.slice(11,19);
+    }
+    months.replaceChildren();
+    const all=Array.from(new Set(rows.map(r=>day(r.dataset.origin).slice(0,7)))).sort().reverse();
+    for(const m of all){
+      const b=document.createElement('button'); b.type='button'; b.textContent=m;b.dataset.month=m;
+      b.addEventListener('click',()=>{
+        lo.value=m+'-01'; hi.value=new Date(Date.UTC(Number(m.slice(0,4)),Number(m.slice(5,7)),0)).toISOString().slice(0,10);
+        done();update();
+      });months.append(b);
+    }
+  }
+  function update(use=''){
+    const terms=code(search.value).split(' ').filter(Boolean);
+    const bad=!!(lo.value && hi.value && hi.value<lo.value);
+    $('[data-error]').hidden=!bad;
+    period.textContent=(lo.value||hi.value)?(lo.value===hi.value?lo.value:(lo.value||'开始')+' – '+(hi.value||'至今')):'全部时间';
+    period.title=period.textContent;cal.classList.toggle('active',!!(lo.value||hi.value));
+    for(const b of $$('[data-month]'))b.classList.toggle('active',lo.value===b.dataset.month+'-01'&&hi.value.startsWith(b.dataset.month));
+    const diff=(a,b)=>Date.parse(b.dataset.origin)-Date.parse(a.dataset.origin);
+    rows.sort((a,b)=>(sort.value==='size'?Number(b.dataset.magnitude)-Number(a.dataset.magnitude):0)||(sort.value==='old'?-1:1)*diff(a,b));
+    const visible=[];
+    for(const row of rows){
+      const data=row.dataset, d=day(data.origin), text=code(data.search+' '+d+' '+display(data.origin).slice(11,19));
+      const match=(kind==='all'||data.kind===kind)&&terms.every(t=>text.includes(t)||(/^\d{4}-/.test(t)&&text.includes(t.replace(/-(\d)(?!\d)/g,'-0$1').replace(/-$/,'')))) &&
+        (type.value==='all'||data.product.split(' ').includes(type.value)) &&
+        (mechanism.value==='all'||data.mech===mechanism.value) &&
+        (!lo.value||d>=lo.value) && (!hi.value||d<=hi.value);
+      row.hidden=!match; if(match)visible.push(data.entry);
+      if(row.nextSibling!==empty)root.insertBefore(row,empty);
+    }
+    for(const x of kinds)x.setAttribute('aria-pressed',String(kind===x.dataset.kindChoice));
+    empty.hidden=!!visible.length; count.textContent=visible.length+' 场';
+    candidates=visible.filter(k=>panels.some(p=>p.dataset.inset===k));
+    changeMap(use);
+  }
+  function done(){cal.open=false;$('summary',cal).focus({preventScroll:true});}
+  for(const pin of pins)pin.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();changeMap(pin.dataset.pin);
+  });
+  for (const btn of $$('[data-next]'))btn.addEventListener('click',()=>{
+    if(candidates.length)changeMap(candidates[(candidates.indexOf(selected)+Number(btn.dataset.next)+candidates.length)%candidates.length]);
+  });
+  for(const button of kinds)button.addEventListener('click',()=>{kind=button.dataset.kindChoice;update();});
+  for(const button of $$('[data-zone-choice]'))button.addEventListener('click',()=>{changeZone(button.dataset.zoneChoice);update(selected);});
+  for(const btn of $$('[data-reset]'))btn.addEventListener('click',()=>{
+    for(const [k,v] of Object.entries(bindings))v.value=defaults[k];
+    kind='all';cal.open=false;update();search.focus({preventScroll:true});
+  });
+  for(const field of [type,mechanism,sort,lo,hi])field.addEventListener('change',()=>update());
+  search.addEventListener('input',()=>update());
+  $('[data-done]').addEventListener('click',()=>{if(lo.value&&hi.value&&hi.value<lo.value){lo.focus();return;}done();update();});
+  $('[data-period-reset]').addEventListener('click',()=>{lo.value=hi.value='';done();update();});
+  for(const kind of ['click','focusin'])document.addEventListener(kind,e=>{if(cal.open&&!cal.contains(e.target))cal.open=false;});
+  cal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();done();}});
+  for(const [k,el] of Object.entries(bindings)){
+    if(!params.has(k))continue;
+    el.value=params.get(k);if(!el.value)el.value=defaults[k];
+  }
+  if(kinds.length){$('.switchset').hidden=false;if(kinds.some(x=>x.dataset.kindChoice===params.get('kind')))kind=params.get('kind');}
+  changeZone(params.get('tz'));update(params.get('event'));
+  form.hidden=false;$('.timebuttons').hidden=false;
+  if(kinds.length && document.fonts)document.fonts.ready.then(annotate);
+  window.addEventListener('pageshow',e=>{if(e.persisted)update(selected);});
+})();
+
+(() => {
+  for (const pane of document.querySelectorAll('[data-radar]')){
+    const buttons=[...pane.querySelectorAll('[data-cover]')];
+    const shapes=[...pane.querySelectorAll('[data-footprint]')];
+    const label=pane.querySelector('[data-coverage-name]');
+    const choice=pane.querySelector('[data-scenepick]');
+    if(choice){
+      choice.parentElement.hidden=false;
+      choice.addEventListener('change',()=>buttons.find(b=>b.dataset.cover===choice.value)?.click());
+    }
+    for(const button of buttons){
+      button.addEventListener('click',()=>{
+        if(choice)choice.value=button.dataset.cover;
+        for(const node of buttons)node.setAttribute('aria-pressed',String(button===node));
+        for(const shape of shapes){
+          const active=shape.dataset.footprint===button.dataset.cover;
+          shape.classList.toggle('off',!active);
+          if(active)label.textContent=shape.dataset.label;
+        }
+        const frame=pane.querySelector('figure'), margin=(document.querySelector('.event-toc')||document.querySelector('.toc'))?.getBoundingClientRect().height||0;
+        if(frame.getBoundingClientRect().top<margin)window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top-margin-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      });
+    }
+  }
+})();
