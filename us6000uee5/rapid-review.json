@@ -46,8 +46,8 @@
     "mtw-model.json": "01176c0a8e18d124725dd6d9da4f04e4d17fa9629de129c4aec07e63a39fdb7f",
     "mtw-stations.csv": "e2b7157c11363a3c38fbcb54dcff2eee30d51a31a0a3e8a86c2f18123306b1e4",
     "mtw-variants.csv": "5c82f1910caf5bc59cf352044a7e0bf163ed8e18eaf0c53d12aa03f3a0205c19",
-    "mtw.pdf": "c6f8d7c2d174ea5431ab15baeae2f67fde7aead26affbb9cce5d5426dc5b4481",
-    "mtw.png": "7819d4192bd22ad60dbe08fad35520e3169344ae2743656f0876c2bd5f287872",
+    "mtw.pdf": "0d22ec3c578771b1c8184eae98e85c51c4e08065451fe52005e3645198dfbe38",
+    "mtw.png": "1f76021c2cf15498e20193154018619913557db158ee236e0050ed08e1baebe2",
     "rapid-channels.csv": "c16c30c5cd61d4b197b38385f76dad418985a66adbbdef6acc1889215e12042f",
     "rapid-dc.png": "58732fbcbcc80ffaea4ad538b75e7d72f3831250155934438c78a7089ac711ac",
     "rapid-globe.png": "3a5939976a61cc0af23c7b16e67f747a33e9386759374b2d77faf710826e360e",
@@ -58,9 +58,7 @@
     "rapid-waveform-samples.csv": "14e26f0ab7dc86614eff76dcbcd7b169e1f23c6b9006c899571be694db0bfb08",
     "rapid-waveform-windows.csv": "8213bfc60021ad1b842baa1ba2c22c31e84967d1cb8e7616b4b06f64e390503f",
     "rapid-waves.pdf": "b2fa36d20fa8740229d40ecdf075880b3eae6ddd33ed4d4cb6fb4376a7550eb3",
-    "rapid-waves.png": "e6f32e9a0808fca998d71be9055303b2283a1479ea3c8576e5d75d4448bef05b",
-    "mtw.kml": "407d3dea4d04a89bf8b1f1257a58367120996fa578aa5eeb5d7e0470949bfff4",
-    "mtw.geojson": "290ed7ac6372adb39d8fb22b6bba13173122a4c64cda61167c31ac5d230cc1c3"
+    "rapid-waves.png": "e6f32e9a0808fca998d71be9055303b2283a1479ea3c8576e5d75d4448bef05b"
   },
   "solution": {
     "mw": 7.311024145550113,
@@ -725,6 +723,42 @@
         }
       ],
       "updated": "2026-11-30 04:56:25 UTC"
+    }
+  },
+  "resolution_update": {
+    "version": "P-MTW/68.2",
+    "delay": "phase-delay-2Hz-v1",
+    "alignment": "utc-p-2Hz-kaiser-0.81-7.5s-v1",
+    "screen": "bounded-mtw/68.1",
+    "solver": "FaultWave 3.3 Green functions, nonnegative 3-window source model",
+    "product": "source_resolution",
+    "point_anchors": {
+      "solution": "79bf4739e7116c9dc805f57785adab5f4201f7e97ce3d4e69d27d85b5b683ddd",
+      "later": "8c80fb0dc9f8459da3156a9114bd54006e922ad4e05086fd98991ee2708c778e"
+    },
+    "selected_plane": null,
+    "release_slip": false,
+    "primary": "source-windows.csv",
+    "digests": {
+      "source-readme.md": "c5023bd2f30d7083eb26f96417060aa370430c839f4de450dcfe1eaefff233f9",
+      "source-windows.csv": "e261d8b0f73a95a605cb128f3ac60f9a2659207ef6943cfd9b5f24367d973af9",
+      "source-stations.csv": "f9053c61d33e34dfbaa3c89b6688b928949396dc0cf5067c4f65b83bc1b68e1f",
+      "source-samples.csv": "8ce7bc06a51ec681039bd8404087b0860706e7040f6a91ab01ca78a3325a82df"
+    },
+    "retired": [
+      "mtw.geojson",
+      "mtw.kml"
+    ],
+    "prior_trials": "mtw-* (0.6.5). Reference only. Unresolved slip.",
+    "blockers": {
+      "900": [
+        "edge_sensitive",
+        "point_competitive"
+      ],
+      "1440": [
+        "edge_sensitive",
+        "point_competitive"
+      ]
     }
   }
 }

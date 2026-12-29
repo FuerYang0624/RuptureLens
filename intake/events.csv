@@ -1,0 +1,17 @@
+﻿event,cohort,origin_utc,name_zh,catalog_M,latitude_deg,longitude_deg,source
+us7000u727,four,2026-12-18T12:54:45.853Z,千岛群岛,7.1,44.0264,147.6085,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive
+us7000u61t,four,2026-12-13T21:13:20.863Z,甘肃会宁,5.4,35.8327,105.3882,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t/executive
+us6000uee5,four,2026-11-30T03:07:41.209Z,拉特群岛,7.4,51.8675,176.8881,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5/executive
+us6000u43g,four,2026-10-22T14:33:40.279Z,西藏巴青,7,32.3547,93.8178,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g/executive
+us7000te21,twelve,2026-09-03T17:04:40.734Z,敦煌南偏东 272 km,5.1,37.7925,95.4663,https://earthquake.usgs.gov/earthquakes/eventpage/us7000te21/executive
+us7000tdw6,twelve,2026-09-03T11:39:42.108Z,四川 · 江油附近,5.5,31.8509,104.5554,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tdw6/executive
+us7000tdv4,twelve,2026-09-03T08:16:36.404Z,喜马拉雅山区,5.1,31.3933,80.3486,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tdv4/executive
+us7000tcht,twelve,2026-08-28T05:13:35.089Z,四川 · 泸县附近,5,29.304,105.2207,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tcht/executive
+us6000tm2y,twelve,2026-08-20T09:49:47.985Z,敦煌南偏东 273 km,5,37.793,95.5387,https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm2y/executive
+us6000tlrj,twelve,2026-08-18T21:36:27.996Z,敦煌南偏东 269 km,5.6,37.8363,95.5446,https://earthquake.usgs.gov/earthquakes/eventpage/us6000tlrj/executive
+us6000tkt2,twelve,2026-08-14T21:58:21.561Z,印尼 · 弗洛勒斯岛,7.8,-8.3358,121.3446,https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkt2/executive
+us6000tgb9,twelve,2026-07-28T07:27:14.658Z,日本 · 熊本,6.8,32.6177,130.6601,https://earthquake.usgs.gov/earthquakes/eventpage/us6000tgb9/executive
+us7000t1bu,twelve,2026-07-17T14:48:39.881Z,墨西哥 · 马德罗港附近,7.3,14.571,-92.9624,https://earthquake.usgs.gov/earthquakes/eventpage/us7000t1bu/executive
+us6000t8ec,twelve,2026-06-26T11:34:41.463Z,菲律宾 · 巴兰戈南附近,6.5,5.2867,125.0719,https://earthquake.usgs.gov/earthquakes/eventpage/us6000t8ec/executive
+us6000t7zq,twelve,2026-06-24T22:30:12.962Z,日本 · 岩手近海,6.9,40.2563,142.1794,https://earthquake.usgs.gov/earthquakes/eventpage/us6000t7zq/executive
+us6000t7zp,twelve,2026-06-24T22:05:04.053Z,委内瑞拉北岸,7.5,10.5955,-67.2205,https://earthquake.usgs.gov/earthquakes/eventpage/us6000t7zp/executive

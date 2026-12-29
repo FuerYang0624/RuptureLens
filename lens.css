@@ -1575,3 +1575,16 @@ html{scrollbar-gutter:stable}
  .route-index .quake66 .wave66 small{line-height:1.25}
  .route-index .lookup66 input::placeholder{font-size:12.5px}
 }
+
+/* The chapter toolbar stays visible over direct links on small screens. */
+.site60 :is(#arrivals,#independence){scroll-margin-block-start:83px}
+.site60 #arrivals table{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.site60 #arrivals :is(th,td){white-space:nowrap;text-align:right}
+.site60 #arrivals :is(th,td):first-child{text-align:left}
+@media(max-width:560px){
+ .site60 :is(#arrivals,#independence){scroll-margin-block-start:73px}
+ .site60 #arrivals table{font-size:clamp(12px,3.45vw,14px);table-layout:auto}
+ .site60 #arrivals :is(th,td){padding:11px 3px;font-size:inherit;letter-spacing:0}
+ .site60 #arrivals :is(th,td):first-child{min-width:0}
+}
+

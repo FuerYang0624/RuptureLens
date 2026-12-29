@@ -42,8 +42,8 @@
     "mtw-model.json": "5dd214c14991f1f1eb456f27d7e51d945d77bdeeb5b89367c9d6307a0a87c836",
     "mtw-stations.csv": "2a5d4f8606f4bb0b997003974e90b95549fa407e6c251ae44e2b2bf38edb4024",
     "mtw-variants.csv": "90c29c79fce3b25eb532303b4f1b5a2ef38953f0fad574e2a9f72b9be24ec04c",
-    "mtw.pdf": "7c343ed3d72d248ed4c26165f3b82986ea27861ca853ed37024627b3431078dc",
-    "mtw.png": "409615f7ba6a1c15f79dec3732fde0c8af4ce5c7289d38d578a3179c2c4f27f3",
+    "mtw.pdf": "07318922cd6fbb8ddf9c5f72fbee076dfa9ea20225de8873da7001b1fe63fea2",
+    "mtw.png": "be51f736a2559b484fea26f64788b41ac57a74fddd01dd2c592a5144c84aa48d",
     "rapid-channels.csv": "fd999722bf95e265d8240029ee97fdc46d3d561140a6596dc85adb7f470bfcaf",
     "rapid-dc.png": "e1e53ec0ed47f4ea6c62eaf25e5c36479a696f868564da7f8717d38590e0a3b2",
     "rapid-globe.png": "201edb0c42d72e4455e70b824d58a2c4b63a025d62245d657ca93083ea72cd12",
@@ -54,9 +54,7 @@
     "rapid-waveform-samples.csv": "95ebcb101d219afd29a2edc530aa018f81a9470a79dc33318eae52d22375ad5e",
     "rapid-waveform-windows.csv": "21bd8699d126a0d8099ec03c1f809c0a7d909b374fe280d1e3e75af78cdf89c0",
     "rapid-waves.pdf": "66c05d842dd3a9ee28d9a1ddf698219bb04b6c1de367ea5e4eed10dac399ba6b",
-    "rapid-waves.png": "09a379d8377bb818622d46bd6e7c11906f428f94cdd64e6f1169b7d81b93c61e",
-    "mtw.kml": "d226b3c943c8bbe5dcbfa567283aa424695a3aa685ea95e52f18111c1aa128ff",
-    "mtw.geojson": "0a579288d700d67f7b7d8f7f349ec3a6d87648701f9e1d4eb98dfeffea4ab1fc"
+    "rapid-waves.png": "09a379d8377bb818622d46bd6e7c11906f428f94cdd64e6f1169b7d81b93c61e"
   },
   "solution": {
     "mw": 5.410215289154045,
@@ -674,6 +672,53 @@
           "rake": 85.01893060629978,
           "label": "NP2"
         }
+      ]
+    }
+  },
+  "resolution_update": {
+    "version": "P-MTW/68.2",
+    "delay": "phase-delay-2Hz-v1",
+    "alignment": "utc-p-2Hz-kaiser-0.81-7.5s-v1",
+    "screen": "bounded-mtw/68.1",
+    "solver": "FaultWave 3.3 Green functions, nonnegative 3-window source model",
+    "product": "source_resolution",
+    "point_anchors": {
+      "solution": "c22ef02cf02974d513f3ac8d0e7305646e9f71e5a853dbb36c4cf56059b01f6d",
+      "later": "a09b1ad19c547605b5fe0c37e13ab586f80d87cb310da35663c9e91d39f2b84f"
+    },
+    "selected_plane": null,
+    "release_slip": false,
+    "primary": "source-windows.csv",
+    "digests": {
+      "source-readme.md": "3677deef41d2d711a534ba4a180cccc69547ea1e0726e0931c80f14ae14fcf34",
+      "source-windows.csv": "30eeb83c8b7b99e77ddbc68e13b69ae8c7ad9516a7c257b7dd7bfc67b843a580",
+      "source-stations.csv": "9ea5ebd9fe04fa307bb881cd25f35c39129f3fe7ff70fc06d8b7eedc18708cab",
+      "source-samples.csv": "6b108ce0104ba1757deddb9a6146a68f7f4c55928a16ce06a23f57f3bbe5872d",
+      "source-boundary.csv": "cfce977ff06cf3c9d8f5ffc74593439ddd23b126e3da8f0680d9761bbfa5bd18",
+      "source-spectrum.csv": "552c2d25d06dac909b9893e489e6f6ed7ec6227783590b7aa80eb92d8da4bb8e",
+      "source-recovery.csv": "09ac7d7dc3296b71fb824fa20c592528b9a897086c571dd1e941c9df86f2e901"
+    },
+    "retired": [
+      "mtw.geojson",
+      "mtw.kml"
+    ],
+    "prior_trials": "mtw-* (0.6.5). Reference only. Unresolved slip.",
+    "blockers": {
+      "900": [
+        "edge_sensitive",
+        "missing_quadrant",
+        "moment_sensitivity",
+        "point_competitive",
+        "sparse_P",
+        "weak_prediction"
+      ],
+      "1440": [
+        "edge_sensitive",
+        "missing_quadrant",
+        "moment_sensitivity",
+        "point_competitive",
+        "sparse_P",
+        "weak_prediction"
       ]
     }
   }

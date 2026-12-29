@@ -1,7 +1,7 @@
-case_id,origin_utc,trigger_after_s,trigger_stations,cutoff_s,stage,passed,compute_wall_s,model_s,model_rounds,test,sites,channels,mw,trial_depth_km,kagan_usgs_mww_deg,kagan_pku_pw_deg,note
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,600,initial,0,0.8062,0.0,0,base,9,,,,,,insufficient_stations
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,855,initial,1,1.6235,0.0,0,base,17,27,5.39777,8,6.9134,,
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,900,initial,1,2.9256,0.0,0,base,18,28,5.39381,8,2.6854,,
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,900,review,1,18.1964,13.8462,2,snr,17,24,5.41022,8,3.6391,,
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,1440,initial,1,4.2433,0.0,0,base,26,37,5.34395,8,6.5934,,
-us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,1440,review,1,19.0093,13.8883,2,snr,24,31,5.35248,8,6.5105,,
+case_id,origin_utc,trigger_after_s,trigger_stations,cutoff_s,stage,passed,compute_wall_s,model_s,model_rounds,test,sites,channels,waveform_records,mw,trial_depth_km,kagan_usgs_mww_deg,kagan_pku_pw_deg,note
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,600,initial,0,0.8062,0.0,0,base,4,9,9,,,,,insufficient_stations
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,855,initial,1,1.6235,0.0,0,base,17,27,27,5.39777,8,6.9134,,
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,900,initial,1,2.9256,0.0,0,base,18,28,28,5.39381,8,2.6854,,
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,900,review,1,18.1964,13.8462,2,snr,17,24,24,5.41022,8,3.6391,,
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,1440,initial,1,4.2433,0.0,0,base,26,37,37,5.34395,8,6.5934,,
+us7000u61t,2026-12-13T21:13:23.244Z,372.928,13,1440,review,1,19.0093,13.8883,2,snr,24,31,31,5.35248,8,6.5105,,

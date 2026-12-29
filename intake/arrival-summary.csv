@@ -1,0 +1,9 @@
+﻿cohort,latency,trials,primary,primary_or_expanded,any_with_private_prefetch,median_of_matches_s,maximum_distance_km
+four,median,4,4,4,4,326.1345,16.8652502455
+four,tail,4,4,4,4,331.1005,19.4310249638
+four,empirical,24,24,24,24,321.936,20.0778087041
+four,outage,24,24,24,24,329.045,20.6043815525
+twelve,median,12,7,9,10,338.9725,45.1389922989
+twelve,tail,12,7,9,10,341.4885,45.1389922989
+twelve,empirical,72,42,54,60,337.971,45.1389926336
+twelve,outage,72,36,51,53,346.287,48.9031101965

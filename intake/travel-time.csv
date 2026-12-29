@@ -1,0 +1,5 @@
+﻿path,old_rows,old_bad,old_ok,new_rows,new_bad,new_ok
+primary,1518,13,1222,1505,0,1210
+merged,1918,16,1365,1902,0,1365
+phase,1081,2,461,1079,0,461
+pair,0,0,0,15,0,15
