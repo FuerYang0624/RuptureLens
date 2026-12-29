@@ -303,135 +303,6 @@
 
 'use strict';
 (() => {
-  const form=document.querySelector('.filters'), root=document.querySelector('.catalog');
-  if (!form || !root) return;
-  const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
-  const rows=$$('article.entry',root), empty=$('[data-empty]'), count=$('[data-count]'), search=$('[name=q]');
-  const type=$('[data-filter]'), mechanism=$('[data-mechanism]'), sort=$('[data-sort]');
-  const lo=$('[data-from]'), hi=$('[data-to]'), cal=$('.range60'), months=$('.months'), period=$('[data-period]');
-  const map=$('#mapview'), pins=$$('[data-pin]'), panels=$$('[data-inset]'), steps=$('.stepper');
-  const params=new URLSearchParams(location.search);
-  const bindings={q:search,product:type,mechanism,sort,from:lo,to:hi};
-  const defaults=Object.fromEntries(Object.entries(bindings).map(([k,e])=>[k,e.value]));
-  let zone='cst', selected='', candidates=[], kind='all';
-  const kinds=$$('[data-kind-choice]');
-  const code=(s)=>s.normalize('NFKC').toLowerCase().replace(/[年月/.]/g,'-').replace(/日/g,'').replace(/[·\s]+/g,' ').trim();
-  const display=t=>new Date(Date.parse(t)+(zone==='cst'?28800000:0)).toISOString();
-  const day=t=>display(t).slice(0,10);
-  const setUrl=()=>{
-    const next=new URL(location.href);
-    for (const [k,v] of Object.entries(bindings)){
-      if(v.value && v.value!==defaults[k])next.searchParams.set(k,v.value);
-      else next.searchParams.delete(k);
-    }
-    if(kind!=='all')next.searchParams.set('kind',kind);else next.searchParams.delete('kind');
-    if(zone==='utc')next.searchParams.set('tz',zone);else next.searchParams.delete('tz');
-    if(selected)next.searchParams.set('event',selected);
-    else next.searchParams.delete('event');
-    if(next.href!==location.href && location.protocol!=='file:')history.replaceState(null,'',next);
-  };
-  function locate(id) {
-    changeMap(id);
-    const top=map.getBoundingClientRect().top;
-    if(top<-6 || top>innerHeight*.65) {
-      const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({top:Math.max(0,scrollY+top-16),behavior:smooth?'smooth':'instant'});
-    }
-  }
-  function changeMap(id,store=true){
-    selected=candidates.includes(id)?id:candidates[0]||'';
-    map.hidden=!selected; steps.hidden=candidates.length<2;
-    $('.stepper [data-index]').textContent=(1+candidates.indexOf(selected))+' / '+candidates.length;
-    for(const x of panels)x.hidden=x.dataset.inset!==selected;
-    for(const x of pins){
-      x.classList.toggle('off',!candidates.includes(x.dataset.pin));
-      if(x.dataset.pin===selected)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');
-    }
-    for(const row of rows)row.classList.toggle('onmap',row.dataset.entry===selected);
-    if(store)setUrl();
-  }
-  function changeZone(value){
-    zone=value==='utc'?'utc':'cst';
-    for (const el of $$('[data-zone]'))el.textContent=zone==='utc'?'UTC':'北京时间';
-    for (const btn of $$('[data-zone-choice]'))btn.setAttribute('aria-pressed',String(btn.dataset.zoneChoice===zone));
-    for (const t of $$('[data-time]')){
-      const s=display(t.dateTime);
-      $('span',t).textContent=s.slice(0,10);$('b',t).textContent=s.slice(11,19);
-    }
-    months.replaceChildren();
-    const all=Array.from(new Set(rows.map(r=>day(r.dataset.origin).slice(0,7)))).sort().reverse();
-    for(const m of all){
-      const b=document.createElement('button'); b.type='button'; b.textContent=m;b.dataset.month=m;
-      b.addEventListener('click',()=>{
-        lo.value=m+'-01'; hi.value=new Date(Date.UTC(Number(m.slice(0,4)),Number(m.slice(5,7)),0)).toISOString().slice(0,10);
-        done();update();
-      });months.append(b);
-    }
-  }
-  function update(use=''){
-    const terms=code(search.value).split(' ').filter(Boolean);
-    const bad=!!(lo.value && hi.value && hi.value<lo.value);
-    $('[data-error]').hidden=!bad;
-    period.textContent=(lo.value||hi.value)?(lo.value===hi.value?lo.value:(lo.value||'开始')+' – '+(hi.value||'至今')):'全部时间';
-    period.title=period.textContent;cal.classList.toggle('active',!!(lo.value||hi.value));
-    for(const b of $$('[data-month]'))b.classList.toggle('active',lo.value===b.dataset.month+'-01'&&hi.value.startsWith(b.dataset.month));
-    const diff=(a,b)=>Date.parse(b.dataset.origin)-Date.parse(a.dataset.origin);
-    rows.sort((a,b)=>(sort.value==='size'?Number(b.dataset.magnitude)-Number(a.dataset.magnitude):0)||(sort.value==='old'?-1:1)*diff(a,b));
-    const visible=[];
-    for(const row of rows){
-      const data=row.dataset, d=day(data.origin), text=code(data.search+' '+d+' '+display(data.origin).slice(11,19));
-      const match=(kind==='all'||data.kind===kind)&&terms.every(t=>text.includes(t)||(/^\d{4}-/.test(t)&&text.includes(t.replace(/-(\d)(?!\d)/g,'-0$1').replace(/-$/,'')))) &&
-        (type.value==='all'||data.product.split(' ').includes(type.value)) &&
-        (mechanism.value==='all'||data.mech===mechanism.value) &&
-        (!lo.value||d>=lo.value) && (!hi.value||d<=hi.value);
-      row.hidden=!match; if(match)visible.push(data.entry);
-      if(row.nextSibling!==empty)root.insertBefore(row,empty);
-    }
-    for(const x of kinds)x.setAttribute('aria-pressed',String(kind===x.dataset.kindChoice));
-    empty.hidden=!!visible.length; count.textContent=visible.length+' 场';
-    candidates=visible.filter(k=>panels.some(p=>p.dataset.inset===k));
-    changeMap(use);
-  }
-  function done(){cal.open=false;$('summary',cal).focus({preventScroll:true});}
-  for(const pin of pins)pin.addEventListener('click',e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();locate(pin.dataset.pin);
-  });
-  for (const row of rows)row.addEventListener('click',e=>{
-    if(!e.target.closest('a,button,select,input,summary') && !getSelection()?.toString())locate(row.dataset.entry);
-  });
-  map.addEventListener('keydown',ev=>{
-    const dir=ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0;
-    if(!dir || ev.altKey || ev.metaKey || ev.ctrlKey || !candidates.length)return;
-    ev.preventDefault();changeMap(candidates[(candidates.indexOf(selected)+dir+candidates.length)%candidates.length]);
-  });
-  for (const btn of $$('[data-next]'))btn.addEventListener('click',()=>{
-    if(candidates.length)changeMap(candidates[(candidates.indexOf(selected)+Number(btn.dataset.next)+candidates.length)%candidates.length]);
-  });
-  for(const button of kinds)button.addEventListener('click',()=>{kind=button.dataset.kindChoice;update();});
-  for(const button of $$('[data-zone-choice]'))button.addEventListener('click',()=>{changeZone(button.dataset.zoneChoice);update(selected);});
-  for(const btn of $$('[data-reset]'))btn.addEventListener('click',()=>{
-    for(const [k,v] of Object.entries(bindings))v.value=defaults[k];
-    kind='all';cal.open=false;update();search.focus({preventScroll:true});
-  });
-  for(const field of [type,mechanism,sort,lo,hi])field.addEventListener('change',()=>update());
-  search.addEventListener('input',()=>update());
-  $('[data-done]').addEventListener('click',()=>{if(lo.value&&hi.value&&hi.value<lo.value){lo.focus();return;}done();update();});
-  $('[data-period-reset]').addEventListener('click',()=>{lo.value=hi.value='';done();update();});
-  for(const kind of ['click','focusin'])document.addEventListener(kind,e=>{if(cal.open&&!cal.contains(e.target))cal.open=false;});
-  cal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();done();}});
-  for(const [k,el] of Object.entries(bindings)){
-    if(!params.has(k))continue;
-    el.value=params.get(k);if(!el.value)el.value=defaults[k];
-  }
-  if(kinds.length){$('.switchset').hidden=false;if(kinds.some(x=>x.dataset.kindChoice===params.get('kind')))kind=params.get('kind');}
-  changeZone(params.get('tz'));update(params.get('event'));
-  form.hidden=false;$('.timebuttons').hidden=false;
-
-  window.addEventListener('pageshow',e=>{if(e.persisted)update(selected);});
-})();
-
-(() => {
   for (const pane of document.querySelectorAll('[data-radar]')){
     const buttons=[...pane.querySelectorAll('[data-cover]')];
     const shapes=[...pane.querySelectorAll('[data-footprint]')];
@@ -759,4 +630,318 @@
       });
     }
   }
+})();
+
+'use strict';
+(() => {
+  const root = document.querySelector('.route-index .catalogue66');
+  if (!root) return;
+  const $ = (sel,where=root) => where.querySelector(sel);
+  const $$ = (sel,where=root) => [...where.querySelectorAll(sel)];
+  const bar = $('.tools66'), query = $('[name=q]'), list = $('#results66');
+  const refine = $('.refine66'), criteria = $('.criteria66');
+  refine.addEventListener('click',()=>{
+    const expand=refine.getAttribute('aria-expanded')!=='true';
+    refine.setAttribute('aria-expanded',String(expand));
+    criteria.classList.toggle('show66',expand);
+    if(!expand)closeDates();
+  });
+  const dateBox = $('.dates66'), after = $('[data-from]'), before = $('[data-to]');
+  const mag = $('[data-level]'), mech = $('[data-mechanism]'), product = $('[data-filter]'), sort = $('[data-sort]');
+  const empty = $('[data-empty]'), filters = {q:query,level:mag,mechanism:mech,product,sort};
+  const chips = $('[data-chips]'), more = $('[data-more]'), back = $('[data-back]');
+  const removeQ = $('[data-clear-q]'), pageSize = 30;
+  const defaults = Object.fromEntries(Object.entries(filters).map(([k,el])=>[k,el.value]));
+
+  let kind='all', zone='cst', lo='', hi='', page=1, matches=[], shown=[], highlight=-1, arrival='';
+  const norm = text => String(text).normalize('NFKC').toLowerCase().trim();
+  const flatten = text => norm(text).replace(/[\s·,，、。_.()'’\-\/]+/g,'');
+  const foldPlace = s => flatten(s).replace(/自治区|自治州|自治县|特别行政区|[省市县区]|地震$/g,'');
+  const dateOf = ms => new Date(ms).toISOString();
+  const clock = t => dateOf(t+(zone==='cst'?28800000:0));
+  const rows = $$('[data-entry]').map((el,i)=>{
+    const d=el.dataset, time=Date.parse(d.origin);
+    return {el,id:d.entry,i,time,magnitude:+d.magnitude,mw:d.mw?+d.mw:null,
+      terms:norm(d.search),plain:flatten(d.search),place:foldPlace(d.search),
+      kind:d.kind,mech:d.mech,tags:d.product.split(/\s+/),utc:dateOf(time),
+      link:$('.event-id',el),stamp:$('time',el)};
+  });
+  const lookup=new Map(rows.map(r=>[r.id,r]));
+  const zero = n => String(n).padStart(2,'0');
+  function parseDate(s){
+    if(!/^\d{4}-\d\d-\d\d$/.test(s))return '';
+    const n=Date.parse(s+'T00:00:00Z');
+    return Number.isFinite(n)&&dateOf(n).slice(0,10)===s?s:'';
+  }
+  function updateClocks(){
+    const name=zone==='utc'?'UTC':'北京时间';
+    for(const b of $$('[data-zone-choice]'))b.setAttribute('aria-pressed',String(b.dataset.zoneChoice===zone));
+    const options=new Set();
+    for(const r of rows){
+      r.shown=clock(r.time);r.day=r.shown.slice(0,10);
+      options.add(r.day.slice(0,7));
+      $('span',r.stamp).textContent=r.day;
+      $('b',r.stamp).textContent=r.shown.slice(11,19);
+      $('[data-zone]',r.el).textContent=name;
+      r.stamp.title=zone==='utc'?dateOf(r.time+28800000).slice(0,19).replace('T',' ')+' 北京时间':r.utc.slice(0,19).replace('T',' ')+' UTC';
+      r.link.setAttribute('aria-label',$('h2',r.link).textContent+'，'+r.shown.slice(0,19).replace('T',' ')+' '+name+'，查看报告');
+    }
+    const group=$('.months66');
+    group.replaceChildren();
+    for(const month of [...options].sort().reverse()){
+      const b=document.createElement('button');
+      b.type='button';b.dataset.month=month;b.textContent=month;
+      b.addEventListener('click',()=>{
+        lo=month+'-01';hi=monthEnd(month);
+        closeDates(true);update();
+      });
+      group.append(b);
+    }
+  }
+  const monthEnd = m => dateOf(Date.UTC(+m.slice(0,4),+m.slice(5),0)).slice(0,10);
+  // Parse numbers before removing punctuation. A magnitude is never matched by a date or event ID.
+  function termsFor(source){
+    let text=norm(source)
+      .replace(/https?:\/\/earthquake\.usgs\.gov\/earthquakes\/eventpage\/([a-z0-9_-]+)[^\s]*/g,' $1 ').trim();
+    if(lookup.has(text))return [r=>r.id===text];
+    text=text
+      .replace(/\bearthquakes?\b/g,' ')
+      .replace(/(\d{4}-\d\d-\d\d)t(\d\d:\d\d(?::\d\d)?)(?:\.\d+)?(z|[+]00:00|[+]08:00)?/g,
+        (_,day,time,offset)=>day+' '+time+(offset==='+08:00'?' cst ':offset?' utc ':' '))
+      .replace(/(\d{4})[年.\/-](\d{1,2})(?:[月.\/-](\d{1,2}))?[月日]?/g,
+        (_,y,m,d)=>' '+y+'-'+zero(m)+(d?'-'+zero(d):'')+' ')
+      .replace(/(^|[^\da-z-])(\d{1,2})[月\/](\d{1,2})日?(?!\d)/g,(_,prefix,m,d)=>prefix+' '+zero(m)+'-'+zero(d)+' ')
+      .replace(/(^|[^a-z0-9])(\d{4})(\d{2})(\d\d)?(?!\d)/g,(_,prefix,y,n,d)=>prefix+' '+y+'-'+n+(d?'-'+d:'')+' ')
+      .replace(/(震级|mww|mw|m)?\s*(\d(?:\.\d+)?)\s*级?\s*(及?以上|及?以下|\+)/g,
+        (_,unit,n,op)=>' '+(unit==='mw'?'mw':'m')+(op.endsWith('下')?'<=':'>=')+n+' ')
+      .replace(/(^|[^a-z0-9])(震级|mww|mw|m)\s*([≥≤<>=]{0,2})\s*(\d(?:\.\d+)?)\s*级?/g,
+        (_,prefix,unit,op,n)=>prefix+' '+(unit==='震级'?'m':unit)+op+n+' ')
+      .replace(/(\d(?:\.\d+)?)级/g,' m$1 ')
+      .replace(/(\d{4})年/g,' $1 ')
+      .replace(/地震(?!动)/g,' ').trim();
+    const utc=/\butc\b/.test(text),cst=/(北京时间|\bcst\b)/.test(text);
+    text=text.replace(/北京时间|\bcst\b|\butc\b/g,' ');
+    const localTime = r => utc?r.utc:cst?dateOf(r.time+28800000):r.shown;
+    return text.split(/[\s,，;；]+/).filter(Boolean).map(t=>{
+      // Compare complete identifiers as-is before interpreting embedded digits.
+      if(lookup.has(t))return r=>r.id===t;
+      if(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(t))return r=>localTime(r).startsWith(t);
+      if(/^\d\d-\d\d$/.test(t))return r=>localTime(r).slice(5,10)===t;
+      if(/^\d\d?:\d\d(:\d\d)?$/.test(t))return r=>localTime(r).slice(11,19).startsWith(t.replace(/^(\d):/,'0$1:'));
+      const m=t.match(/^(mww|mw|m)?(>=|<=|≥|≤|=|<|>)?(\d(?:\.\d{1,2})?)$/);
+      if(m){
+        const n=+m[3],op=m[2]||'=';
+        return r=>{
+          const v=m[1]==='mw'?r.mw:r.magnitude;
+          if(v===null)return false;
+          const k=+v.toFixed(m[1]==='mw'?2:1);
+          if(op==='>='||op==='≥')return k>=n;
+          if(op==='<='||op==='≤')return k<=n;
+          if(op==='>')return k>n;
+          if(op==='<')return k<n;
+          return k===n;
+        };
+      }
+      const plain=flatten(t), place=foldPlace(t);
+      return r=>r.terms.includes(t)||(plain&&r.plain.includes(plain))||(place&&r.place.includes(place));
+    });
+  }
+
+  function syncAddress(){
+    const url=new URL(location.href);
+    function put(key,value){
+      if(value)url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    }
+    for(const [key,el] of Object.entries(filters))put(key,el.value!==defaults[key]?el.value:'');
+    put('tz',zone==='utc'?zone:''); put('kind',kind!=='all'?kind:'');
+    put('from',lo);put('to',hi);put('page',page>1?page:'');
+    put('event',arrival);put('pin','');
+    // Local preview tabs can keep history state even where the browser forbids rewriting file URLs.
+    if(location.protocol==='file:'){
+      try{history.replaceState({catalogue66:url.search},'');}catch{}
+    }else if(url.href!==location.href)history.replaceState(null,'',url);
+  }
+  function showFilters(){
+    removeQ.hidden=!query.value;$('kbd').hidden=!!query.value;
+    const month=lo&&hi&&lo.endsWith('-01')&&hi===monthEnd(lo.slice(0,7))?lo.slice(0,7):'';
+    const period=(lo||hi)?month||(lo===hi?lo:(lo||'起始')+' 至 '+(hi||'至今')):'';
+    $('[data-period]').textContent=month||(period?'日期范围':'发震日期');
+    $('.dates66 summary').classList.toggle('active66',!!period);
+    for(const b of $$('[data-month]'))b.setAttribute('aria-pressed',String(b.dataset.month===month));
+    chips.replaceChildren();
+    function chip(label,reset){
+      const b=document.createElement('button'),span=document.createElement('span');
+      span.textContent=label;b.type='button';b.append(span);b.setAttribute('aria-label','移除 '+label);
+      b.addEventListener('click',()=>{reset();update();query.focus({preventScroll:true});});
+      chips.append(b);
+    }
+    if(period)chip(period,()=>{lo='';hi='';});
+    for(const f of [mag,mech,product]){
+      const filtered=f.value!=='all';f.classList.toggle('active66',filtered);
+      if(filtered)chip(f.options[f.selectedIndex].textContent,()=>{f.value='all';});
+    }
+    for(const b of $$('[data-kind-choice]'))b.setAttribute('aria-pressed',String(b.dataset.kindChoice===kind));
+    $('.selected66').hidden=!chips.childElementCount;
+  }
+  let lastOrder='';
+  function update(keep=false){
+    if(!keep){arrival='';page=1;}
+    highlight=-1;
+    const tests=termsFor(query.value);
+    $('[data-active-name]').textContent='';
+    const dateOrder=sort.value==='old'?1:-1;
+    if(lastOrder!==sort.value){
+      rows.sort((a,b)=>(sort.value==='size'?b.magnitude-a.magnitude:0)||dateOrder*(a.time-b.time)||a.i-b.i);
+      if(lastOrder||sort.value!=='date'){
+        const fragment=document.createDocumentFragment();
+        for(const r of rows)fragment.append(r.el);
+        list.insertBefore(fragment,empty);
+      }
+      lastOrder=sort.value;
+    }
+    matches=rows.filter(r=>
+      (kind==='all'||kind===r.kind)&&(!lo||r.day>=lo)&&(!hi||r.day<=hi)&&
+      (mag.value==='all'||r.magnitude>=+mag.value)&&
+      (mech.value==='all'||r.mech===mech.value)&&
+      (product.value==='all'||r.tags.includes(product.value))&&tests.every(test=>test(r)));
+    const idx=matches.indexOf(lookup.get(arrival));
+    if(idx>=0)page=Math.floor(idx/pageSize)+1;
+    else arrival='';
+    const pages=Math.ceil(matches.length/pageSize);
+    page=Math.max(1,Math.min(page,pages));
+    shown=matches.slice((page-1)*pageSize,page*pageSize);
+    const visible=new Set(shown);
+    for(const r of rows){
+      const hide=!visible.has(r);
+      if(r.el.hidden!==hide)r.el.hidden=hide;
+      if(!hide&&r.el.hasAttribute('data-lazy-dc')){
+        const pic=$('image[data-dc]',r.el);
+        if(pic){pic.setAttribute('href',pic.dataset.dc);pic.removeAttribute('data-dc');}
+        r.el.removeAttribute('data-lazy-dc');
+      }
+      r.el.classList.toggle('arrival66',arrival===r.id);
+      r.el.classList.remove('key66');
+    }
+    empty.hidden=!!matches.length;
+    $('.fields66').hidden=!matches.length;
+    const tally=$('[data-count]');
+    tally.textContent=matches.length+' 场';
+    tally.title='匹配 '+matches.length+' 场，共 '+rows.length+' 场';
+    $('.paging66').hidden=pages<=1;
+    back.disabled=page<=1;more.disabled=page>=pages;
+    $('[data-pages]').textContent=page+' / '+pages;
+    showFilters();syncAddress();
+  }
+  function closeDates(focus=false){
+    dateBox.open=false;
+    if(focus)$('summary',dateBox).focus({preventScroll:true});
+  }
+  function applyDates(){
+    if(after.value&&before.value&&after.value>before.value){
+      $('[data-error]').hidden=false;before.focus();return;
+    }
+    lo=after.value;hi=before.value;
+    closeDates(true);update();
+  }
+  dateBox.addEventListener('toggle',()=>{
+    if(!dateBox.open)return;
+    after.value=lo;before.value=hi;$('[data-error]').hidden=true;
+  });
+  $('[data-done]').addEventListener('click',applyDates);
+  $('[data-period-reset]').addEventListener('click',()=>{
+    lo='';hi='';closeDates(true);update();
+  });
+  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+    if(dateBox.open&&!dateBox.contains(e.target))closeDates();
+  });
+  dateBox.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&dateBox.open){e.preventDefault();closeDates(true);}
+    else if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();applyDates();}
+  });
+  for(const b of $$('[data-zone-choice]'))b.addEventListener('click',()=>{
+    zone=b.dataset.zoneChoice;updateClocks();update(true);
+  });
+  for(const b of $$('[data-kind-choice]'))b.addEventListener('click',()=>{kind=b.dataset.kindChoice;update();});
+  for(const b of $$('[data-reset]'))b.addEventListener('click',()=>{
+    for(const [k,el] of Object.entries(filters))el.value=defaults[k];
+    lo='';hi='';kind='all';closeDates();update();query.focus({preventScroll:true});
+  });
+  for(const b of [back,more])b.addEventListener('click',()=>{
+    page+=b===back?-1:1;arrival='';update(true);
+    list.scrollIntoView({block:'start'});shown[0]?.link.focus({preventScroll:true});
+  });
+  for(const f of [mag,mech,product,sort])f.addEventListener('change',()=>update());
+  function clearQuery(){
+    query.value='';update();query.focus({preventScroll:true});
+  }
+  removeQ.addEventListener('click',clearQuery);
+  query.addEventListener('input',e=>{if(!e.isComposing)update();});
+  query.addEventListener('compositionend',()=>update());
+  query.addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
+    if(e.key==='Escape'){e.preventDefault();if(query.value)clearQuery();else query.blur();return;}
+    if(!shown.length)return;
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(highlight>=0||query.value.trim()||shown.length===1)shown[Math.max(0,highlight)].link.click();
+    }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if(highlight>=0)shown[highlight].el.classList.remove('key66');
+      highlight=highlight<0?(e.key==='ArrowUp'?shown.length-1:0):(highlight+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length;
+      const r=shown[highlight];r.el.classList.add('key66');r.el.scrollIntoView({block:'nearest'});
+      $('[data-active-name]').textContent=r.link.getAttribute('aria-label');
+    }
+  });
+  query.addEventListener('blur',()=>{
+    if(highlight>=0)shown[highlight].el.classList.remove('key66');
+    highlight=-1;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='/'||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+    e.preventDefault();closeDates();query.focus();query.select();
+  });
+  // The location and report are native anchors. Empty space shares the report
+  // destination without intercepting product links, downloads or text selection.
+  list.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.target.closest('a,button,input,select,summary')||getSelection()?.toString())return;
+    const row=e.target.closest('[data-entry]');
+    if(!row)return;
+    const link=lookup.get(row.dataset.entry).link;
+    if(e.ctrlKey||e.metaKey||e.shiftKey)window.open(link.href,'_blank','noopener');
+    else if(!e.altKey)link.click();
+  });
+  function init(){
+    const thin=matchMedia('(max-width:400px)');
+    const hint=()=>{
+      query.placeholder=document.activeElement===query?
+        (thin.matches?'例如　西藏 2026 或 M≥7':'例如　西藏 2026-10　或　M≥7 GNSS'):
+        (thin.matches?'地名、日期、震级或事件号':'搜索地名、日期、震级或事件号');
+    };
+    const responsive=()=>{
+      hint();
+      for(const [i,opt] of [...sort.options].entries()){
+        opt.label=thin.matches?['最新','最早','震级'][i]:opt.textContent;
+      }
+    };
+    responsive();thin.addEventListener?.('change',responsive);
+    query.addEventListener('focus',hint);query.addEventListener('blur',hint);
+    const p=location.protocol==='file:'&&history.state?.catalogue66!==undefined?
+      new URLSearchParams(history.state.catalogue66):new URLSearchParams(location.search);
+    for(const [k,el] of Object.entries(filters)){
+      el.value=p.get(k)||defaults[k];
+      if(!el.value)el.value=defaults[k];
+    }
+    lo=parseDate(p.get('from')||'');hi=parseDate(p.get('to')||'');
+    if(lo&&hi&&lo>hi){lo='';hi='';}
+    zone=p.get('tz')==='utc'?'utc':'cst';
+    kind=$$('[data-kind-choice]').some(b=>b.dataset.kindChoice===p.get('kind'))?p.get('kind'):'all';
+    arrival=lookup.has(p.get('event'))?p.get('event'):'';
+    page=Math.max(1,Math.trunc(Number(p.get('page')))||1);
+    bar.hidden=false;updateClocks();update(true);
+    if(arrival)requestAnimationFrame(()=>lookup.get(arrival)?.el.scrollIntoView({block:'nearest'}));
+  }
+  init();
+  window.addEventListener('pageshow',e=>{if(e.persisted)update(true);});
 })();
