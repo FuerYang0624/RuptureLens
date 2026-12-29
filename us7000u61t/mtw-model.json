@@ -1,0 +1,274 @@
+{
+  "schema": "RL-mtw-1",
+  "id": "us7000u61t",
+  "origin_utc": "2026-12-13T21:13:20.863000Z",
+  "cut_s": 900,
+  "source_digest": "c22ef02cf02974d513f3ac8d0e7305646e9f71e5a853dbb36c4cf56059b01f6d",
+  "sample_count": 850,
+  "stations": 17,
+  "unambiguous": false,
+  "selected_plane": null,
+  "flags": [
+    "moment_sensitivity",
+    "point_competitive",
+    "regional_only",
+    "sparse_P"
+  ],
+  "coverage": false,
+  "label": "conditional waveform experiment",
+  "trials": {
+    "point": {
+      "cost": 4.163336342344337e-17,
+      "duration_s": 13.466281226214948,
+      "moment_Nm": 1.6975565244320618e+17,
+      "relative_moment": 1.0339542207210282,
+      "vr_hold": 3.593191265777518,
+      "vr_fit": 7.768926944919774,
+      "nx": null,
+      "nz": null,
+      "turnover": 0.23508304576192018
+    },
+    "NP1-single": {
+      "cost": 9.71445146547012e-17,
+      "duration_s": 2.4804826479216806,
+      "moment_Nm": 1.642934539535177e+17,
+      "relative_moment": 1.0006848532416808,
+      "vr_hold": 4.897152275129491,
+      "vr_fit": 12.987022624157063,
+      "nx": 18,
+      "nz": 11,
+      "turnover": 0.3116816848723263
+    },
+    "NP1-multi": {
+      "cost": 1.6653345369377348e-16,
+      "duration_s": 3.293800307791763,
+      "moment_Nm": 2.23998549016523e+17,
+      "relative_moment": 1.364338929853933,
+      "vr_hold": 4.166421228361528,
+      "vr_fit": 11.881699819197689,
+      "nx": 18,
+      "nz": 11,
+      "turnover": 0.38137982940344795
+    },
+    "NP1-fine": {
+      "cost": 3.608224830031759e-16,
+      "duration_s": 2.4306765581628587,
+      "moment_Nm": 1.642607434393672e+17,
+      "relative_moment": 1.00048561879098,
+      "vr_hold": 4.872282448356524,
+      "vr_fit": 13.065064813954608,
+      "nx": 36,
+      "nz": 22,
+      "turnover": 0.3064950345894313
+    },
+    "NP2-single": {
+      "cost": 1.6653345369377348e-16,
+      "duration_s": 2.2089778748016085,
+      "moment_Nm": 1.6776373662712736e+17,
+      "relative_moment": 1.0218217836815917,
+      "vr_hold": 4.407406994733865,
+      "vr_fit": 19.085785479618778,
+      "nx": 18,
+      "nz": 11,
+      "turnover": 0.32131721168422406
+    },
+    "NP2-multi": {
+      "cost": 2.220446049250313e-16,
+      "duration_s": 3.4497023191501595,
+      "moment_Nm": 2.2695739585501712e+17,
+      "relative_moment": 1.3823607873479071,
+      "vr_hold": 4.021525788479286,
+      "vr_fit": 19.28771482660625,
+      "nx": 18,
+      "nz": 11,
+      "turnover": 0.3053605460496191
+    },
+    "NP2-fine": {
+      "cost": 8.326672684688674e-16,
+      "duration_s": 2.1188972746968675,
+      "moment_Nm": 1.6692793449453728e+17,
+      "relative_moment": 1.016731048084624,
+      "vr_hold": 4.265982933808166,
+      "vr_fit": 19.1664114901442,
+      "nx": 36,
+      "nz": 22,
+      "turnover": 0.3215849909763612
+    }
+  },
+  "operator": "FaultWave 3.3 · local 1-D layered P-wave kernels",
+  "radius_scale": {
+    "reference_mpa": 3.0,
+    "radius_km": 2.8822163587007967,
+    "length": 13.5,
+    "width": 8.25,
+    "step": 0.75,
+    "nx": 18,
+    "nz": 11
+  },
+  "choices": [
+    "seed",
+    "extent"
+  ],
+  "validation": "Conditional on the input mechanism. Refit slip to three or fewer occupied 90-degree sectors and predict the remaining one. Median VR across stations. Scores are not probabilities.",
+  "geometry": "Local ENU kilometres from the independent waveform origin. WGS84 geodesic forward projection. Depth positive below z=0. Index from zero, dip then strike.",
+  "timing": "Subfault rupture onset relative to trial seed; common positive triangles. No delay or gain fitted per station.",
+  "weights": "Observed and modeled traces are sensitivity-scaled velocity after instrument-matched band-pass filtering, integration and the same cosine-free linear edge taper. Units m. Only nonzero weight samples. Hold predictions exclude the entire station sector.",
+  "m0_reference_Nm": 1.641810140538205e+17,
+  "point": {
+    "time": "2026-12-13T21:13:23.244Z",
+    "lat": 35.944880031907665,
+    "lon": 105.28903191517747
+  },
+  "model": "cn105_36",
+  "band_hz": [
+    0.25,
+    0.62
+  ],
+  "half_duration_s": 1.0,
+  "onset": "strict",
+  "nominal_seed_depth_km": 8.0,
+  "shear_modulus_pa": 32000000000.0,
+  "trials_against_point": {
+    "NP1": {
+      "convergence": {
+        "mass_moved": 0.03721949098079695,
+        "peak_change_pct": 1.094751942044958,
+        "centroid_dist_km": 0.041700759175025984,
+        "duration_change_s": -0.04980608975882195,
+        "peak_dist_km": 0.26516504294495535,
+        "median_hold_change_pp": -0.02486982677296723
+      },
+      "single_v_point": {
+        "mean": 1.0333720587981186,
+        "median": 7.715385309601341,
+        "sector_means": [
+          6.167496711201898,
+          -27.52904985554872,
+          3.6816184665315204
+        ]
+      },
+      "multi_v_point": {
+        "mean": 0.725201892509727,
+        "median": 7.010989497885067,
+        "sector_means": [
+          7.3283900861366,
+          -26.29022701233396,
+          1.701269449297134
+        ]
+      },
+      "multi_v_single": {
+        "mean": -0.308170166288392,
+        "median": -0.17554098246788108,
+        "sector_means": [
+          1.160893374934702,
+          1.2388228432147592,
+          -1.980349017234387
+        ]
+      }
+    },
+    "NP2": {
+      "convergence": {
+        "mass_moved": 0.025721514620452617,
+        "peak_change_pct": 4.282036860406291,
+        "centroid_dist_km": 0.04131854606918479,
+        "duration_change_s": -0.09008060010474095,
+        "peak_dist_km": 0.2651650429449557,
+        "median_hold_change_pp": -0.14142406092569892
+      },
+      "single_v_point": {
+        "mean": 2.152442190380331,
+        "median": 6.554872082211405,
+        "sector_means": [
+          13.44391985238097,
+          -30.55166079488286,
+          0.4484249824455684
+        ]
+      },
+      "multi_v_point": {
+        "mean": 3.5032428138656693,
+        "median": 6.476832414286493,
+        "sector_means": [
+          14.076525999503932,
+          -25.988883662274816,
+          1.6246516454673094
+        ]
+      },
+      "multi_v_single": {
+        "mean": 1.3508006234853385,
+        "median": 1.5605950797931882,
+        "sector_means": [
+          0.6326061471229621,
+          4.562777132608044,
+          1.1762266630217413
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "NP1": [
+      {
+        "index": 99,
+        "moment_ratio": 1.0350916602633946,
+        "r80_km": 5.999999999999999,
+        "fraction_injected_cell": 0.06896695651300219,
+        "peak_error_km": 0.7499999999999999
+      },
+      {
+        "index": 13,
+        "moment_ratio": 1.231764092165822,
+        "r80_km": 7.499999999999999,
+        "fraction_injected_cell": 0.05054830605378912,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 94,
+        "moment_ratio": 1.202264754377309,
+        "r80_km": 5.303300858899107,
+        "fraction_injected_cell": 0.029896226719372216,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 103,
+        "moment_ratio": 1.2436313688995302,
+        "r80_km": 6.046693311223912,
+        "fraction_injected_cell": 0.02855853207336398,
+        "peak_error_km": 0.0
+      }
+    ],
+    "NP2": [
+      {
+        "index": 99,
+        "moment_ratio": 1.0666325723794063,
+        "r80_km": 6.046693311223912,
+        "fraction_injected_cell": 0.06914947678692174,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 0,
+        "moment_ratio": 1.167433326667465,
+        "r80_km": 6.45174395028197,
+        "fraction_injected_cell": 0.17724443299488107,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 94,
+        "moment_ratio": 1.2452473126862877,
+        "r80_km": 6.18465843842649,
+        "fraction_injected_cell": 0.03948807541120361,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 103,
+        "moment_ratio": 1.2345805530337317,
+        "r80_km": 6.0,
+        "fraction_injected_cell": 0.041216854507920446,
+        "peak_error_km": 0.0
+      }
+    ]
+  },
+  "grid_spacing_is_resolution": false,
+  "point_depth_is_hypocenter": false,
+  "context_flags": [
+    "regional_only"
+  ]
+}

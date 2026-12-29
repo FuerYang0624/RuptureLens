@@ -1,0 +1,375 @@
+{
+  "schema": "RL-offshore/65.2",
+  "protocol": "fba8170f96ce42a588f8ced6e460f2699d250b49ffc1ab44b78609a4e67e8d65",
+  "id": "us6000uee5",
+  "origin_utc": "2026-11-30T03:07:41.209000Z",
+  "point": "79bf4739e7116c9dc805f57785adab5f4201f7e97ce3d4e69d27d85b5b683ddd",
+  "mtw": "01176c0a8e18d124725dd6d9da4f04e4d17fa9629de129c4aec07e63a39fdb7f",
+  "stations": 10,
+  "metrics": {
+    "21414": {
+      "distance_km": 324.4224566116341,
+      "kind": "DART",
+      "depth_m": 5473.965277777777,
+      "NP1": {
+        "maximum_m": 0.0045656088028937355,
+        "minimum_m": -0.007959130166272178,
+        "peak_abs_m": 0.007959130166272178,
+        "peak_time_s": 1593.0,
+        "one_mm_s": 1065.0
+      },
+      "NP2": {
+        "maximum_m": 0.0069444339241477296,
+        "minimum_m": -0.01689410678046592,
+        "peak_abs_m": 0.01689410678046592,
+        "peak_time_s": 1611.0,
+        "one_mm_s": 1059.0
+      }
+    },
+    "21415": {
+      "distance_km": 398.41236030104466,
+      "kind": "DART",
+      "depth_m": 4801.408365885417,
+      "NP1": {
+        "maximum_m": 0.004226012238551667,
+        "minimum_m": -0.0045044617040393845,
+        "peak_abs_m": 0.0045044617040393845,
+        "peak_time_s": 2112.0,
+        "one_mm_s": 1359.0
+      },
+      "NP2": {
+        "maximum_m": 0.007312438502397951,
+        "minimum_m": -0.012561504550179915,
+        "peak_abs_m": 0.012561504550179915,
+        "peak_time_s": 1881.0,
+        "one_mm_s": 1380.0
+      }
+    },
+    "V000": {
+      "distance_km": 259.9999999999999,
+      "kind": "virtual",
+      "depth_m": 3901.8243272569443,
+      "NP1": {
+        "maximum_m": 0.005195147343962759,
+        "minimum_m": -0.008097536305988775,
+        "peak_abs_m": 0.008097536305988775,
+        "peak_time_s": 1584.0,
+        "one_mm_s": 216.0
+      },
+      "NP2": {
+        "maximum_m": 0.006154424072708244,
+        "minimum_m": -0.00895336734341695,
+        "peak_abs_m": 0.00895336734341695,
+        "peak_time_s": 1602.0,
+        "one_mm_s": 198.0
+      }
+    },
+    "V045": {
+      "distance_km": 260.00000000000085,
+      "kind": "virtual",
+      "depth_m": 2544.8734537760415,
+      "NP1": {
+        "maximum_m": 0.005394766058430733,
+        "minimum_m": -0.007968354059038318,
+        "peak_abs_m": 0.007968354059038318,
+        "peak_time_s": 1683.0,
+        "one_mm_s": 396.0
+      },
+      "NP2": {
+        "maximum_m": 0.005982536962191903,
+        "minimum_m": -0.010992786099381513,
+        "peak_abs_m": 0.010992786099381513,
+        "peak_time_s": 1464.0,
+        "one_mm_s": 438.0
+      }
+    },
+    "V090": {
+      "distance_km": 260.0000000000005,
+      "kind": "virtual",
+      "depth_m": 629.2879096137153,
+      "NP1": {
+        "maximum_m": 0.011844632258765904,
+        "minimum_m": -0.015127536773294172,
+        "peak_abs_m": 0.015127536773294172,
+        "peak_time_s": 2328.0,
+        "one_mm_s": 375.0
+      },
+      "NP2": {
+        "maximum_m": 0.015137561501864348,
+        "minimum_m": -0.01568307542615276,
+        "peak_abs_m": 0.01568307542615276,
+        "peak_time_s": 2331.0,
+        "one_mm_s": 387.0
+      }
+    },
+    "V135": {
+      "distance_km": 259.99999999999915,
+      "kind": "virtual",
+      "depth_m": 5950.013454861111,
+      "NP1": {
+        "maximum_m": 0.006826558138236719,
+        "minimum_m": -0.007403909856466208,
+        "peak_abs_m": 0.007403909856466208,
+        "peak_time_s": 1323.0,
+        "one_mm_s": 840.0
+      },
+      "NP2": {
+        "maximum_m": 0.007060395777760392,
+        "minimum_m": -0.014265573819201492,
+        "peak_abs_m": 0.014265573819201492,
+        "peak_time_s": 1341.0,
+        "one_mm_s": 774.0
+      }
+    },
+    "V180": {
+      "distance_km": 259.9999999999991,
+      "kind": "virtual",
+      "depth_m": 4932.903374565973,
+      "NP1": {
+        "maximum_m": 0.007355082247227537,
+        "minimum_m": -0.009527382989346633,
+        "peak_abs_m": 0.009527382989346633,
+        "peak_time_s": 1317.0,
+        "one_mm_s": 183.0
+      },
+      "NP2": {
+        "maximum_m": 0.010773725047107859,
+        "minimum_m": -0.020690561331207197,
+        "peak_abs_m": 0.020690561331207197,
+        "peak_time_s": 1296.0,
+        "one_mm_s": 180.0
+      }
+    },
+    "V225": {
+      "distance_km": 259.99999999999915,
+      "kind": "virtual",
+      "depth_m": 4422.503960503473,
+      "NP1": {
+        "maximum_m": 0.009091607808556269,
+        "minimum_m": -0.0077126175616919765,
+        "peak_abs_m": 0.009091607808556269,
+        "peak_time_s": 3351.0,
+        "one_mm_s": 450.0
+      },
+      "NP2": {
+        "maximum_m": 0.01402651281109758,
+        "minimum_m": -0.01609600610544476,
+        "peak_abs_m": 0.01609600610544476,
+        "peak_time_s": 1242.0,
+        "one_mm_s": 450.0
+      }
+    },
+    "V270": {
+      "distance_km": 260.0000000000005,
+      "kind": "virtual",
+      "depth_m": 5775.849229600694,
+      "NP1": {
+        "maximum_m": 0.003591561023586921,
+        "minimum_m": -0.0032462115489550786,
+        "peak_abs_m": 0.003591561023586921,
+        "peak_time_s": 2169.0,
+        "one_mm_s": 213.0
+      },
+      "NP2": {
+        "maximum_m": 0.006858032962178843,
+        "minimum_m": -0.004708799953757055,
+        "peak_abs_m": 0.006858032962178843,
+        "peak_time_s": 1248.0,
+        "one_mm_s": 213.0
+      }
+    },
+    "V315": {
+      "distance_km": 260.00000000000085,
+      "kind": "virtual",
+      "depth_m": 3924.4673936631943,
+      "NP1": {
+        "maximum_m": 0.006498125303296434,
+        "minimum_m": -0.00695457016307943,
+        "peak_abs_m": 0.00695457016307943,
+        "peak_time_s": 1740.0,
+        "one_mm_s": 921.0
+      },
+      "NP2": {
+        "maximum_m": 0.005673357641117903,
+        "minimum_m": -0.0051929467818508206,
+        "peak_abs_m": 0.005673357641117903,
+        "peak_time_s": 1923.0,
+        "one_mm_s": 882.0
+      }
+    }
+  },
+  "cut": 900,
+  "signal": "two-scenario-only",
+  "duration_s": 3600,
+  "depth_min_m": 600,
+  "official": false,
+  "coastal": false,
+  "method": "LSW",
+  "grid_count": 148946,
+  "maximum_radius_km": 700,
+  "step_y_km": 4,
+  "step_x": "dy cos(latitude)",
+  "dt_s": 3,
+  "model_origin": {
+    "lat": 51.772532377195475,
+    "lon": 176.8983770403985,
+    "time": "2026-11-30T03:07:44.681Z"
+  },
+  "point_markers": [
+    {
+      "name": "21414",
+      "lon": 178.199,
+      "lat": 48.977,
+      "kind": "DART",
+      "nearest_m": 1221.9597232358992
+    },
+    {
+      "name": "21415",
+      "lon": 171.86699999999996,
+      "lat": 50.12,
+      "kind": "DART",
+      "nearest_m": 424.227869566084
+    },
+    {
+      "name": "V000",
+      "lon": 176.8983770403985,
+      "lat": 54.108873657065196,
+      "kind": "virtual",
+      "nearest_m": 210.91522681494442
+    },
+    {
+      "name": "V045",
+      "lon": 179.6622413784729,
+      "lat": 53.39313306291224,
+      "kind": "virtual",
+      "nearest_m": 450.448936112432
+    },
+    {
+      "name": "V090",
+      "lon": -179.33824479054198,
+      "lat": 51.71223952731128,
+      "kind": "virtual",
+      "nearest_m": 1608.5272024905012
+    },
+    {
+      "name": "V135",
+      "lon": 179.46765978891182,
+      "lat": 50.09103465410546,
+      "kind": "virtual",
+      "nearest_m": 1496.0405145058676
+    },
+    {
+      "name": "V180",
+      "lon": 176.8983770403985,
+      "lat": 49.43525734484794,
+      "kind": "virtual",
+      "nearest_m": 106.89655368146738
+    },
+    {
+      "name": "V225",
+      "lon": 174.32909429188516,
+      "lat": 50.09103465410546,
+      "kind": "virtual",
+      "nearest_m": 1496.0405145058676
+    },
+    {
+      "name": "V270",
+      "lon": 173.13499887133895,
+      "lat": 51.71223952731128,
+      "kind": "virtual",
+      "nearest_m": 1608.5272024905012
+    },
+    {
+      "name": "V315",
+      "lon": 174.13451270232406,
+      "lat": 53.39313306291224,
+      "kind": "virtual",
+      "nearest_m": 450.448936112432
+    }
+  ],
+  "bathymetry": "SRTM15_V2.7.nc",
+  "time_basis": "seconds from independent waveform origin; no shifts, rescaling or pressure data",
+  "thresholds": "1 mm for at least 20 s of the same sign, blank if unresolved. Numerical marker only; not a warning threshold or coastal arrival.",
+  "formation": "Elastic dislocation at a free surface, depth gradient, equivalent-depth Kajiura filter, 3 s source bins, linear shallow-water propagation, 110 km sponge",
+  "scenario": "Waveform-only time windows; both planes conditional; no choice of real fault or preferred wave; masked depths <600 m and no inundation or run-up.",
+  "source_quality": [
+    "alternate_depth_edge",
+    "point_competitive",
+    "unstable"
+  ],
+  "model_parameters": {
+    "NP1": {
+      "clearance_km": 0.6250288085937497,
+      "moment_nm": 9.47055431318505e+19,
+      "independent": {
+        "samples": 81,
+        "max_abs_error_m": 1.171215902040501e-13,
+        "peak_m": 0.3399093690792697
+      },
+      "forcing": {
+        "depth_for_filter_m": 1438.1619174766138,
+        "horizontal_rms_m": 0.0036925876982100234,
+        "vertical_rms_m": 0.01633980833938935,
+        "minmax_vertical_m": [
+          -0.5612874658513851,
+          0.2264965887512265
+        ],
+        "minmax_effective_m": [
+          -0.5487264773388998,
+          0.20617366372089874
+        ],
+        "minmax_eta_equiv_m": [
+          -0.5205368845558037,
+          0.19408883801741622
+        ],
+        "domain_n": [
+          551,
+          891
+        ],
+        "bed_min_m": 30,
+        "grid_km": 4.0,
+        "slope": true,
+        "filter_approx": true
+      },
+      "source_hash": "9d8a1f8575a8da6f5a59e7d9a3fb84c8e7dc16b74899ce5f56523dd5cac3b16e",
+      "cfl": 0.4871544747031465
+    },
+    "NP2": {
+      "clearance_km": 0.720609619140625,
+      "moment_nm": 9.433904835805874e+19,
+      "independent": {
+        "samples": 81,
+        "max_abs_error_m": 2.3098536972021577e-13,
+        "peak_m": 0.35324232819529666
+      },
+      "forcing": {
+        "depth_for_filter_m": 1352.7709566304745,
+        "horizontal_rms_m": 0.005018099452899139,
+        "vertical_rms_m": 0.01995647936666048,
+        "minmax_vertical_m": [
+          -0.6491509090382203,
+          0.3464987690123445
+        ],
+        "minmax_effective_m": [
+          -0.6965635347342091,
+          0.3829039646471028
+        ],
+        "minmax_eta_equiv_m": [
+          -0.6407333496273895,
+          0.35543295287161103
+        ],
+        "domain_n": [
+          551,
+          891
+        ],
+        "bed_min_m": 30,
+        "grid_km": 4.0,
+        "slope": true,
+        "filter_approx": true
+      },
+      "source_hash": "ed8f93a40b0ec6bd672dbd1ae4f463abda909b2e381333c4aa8be8b19c645dd8",
+      "cfl": 0.4871544747031465
+    }
+  },
+  "local_elapsed_s": 53.602945966646075
+}

@@ -1,0 +1,4 @@
+﻿event,window_s,initial_fit_wall_s,total_wall_s,concurrent_screen,concurrent_screen_wall_s,postfit_model_trials,postfit_model_wall_s,matched_model,scope,includes_transport,includes_page,includes_finite
+us6000u43g,600,1.697,4.478,strict,2.971,0,0.0,base,cached-raw-archive,0,0,0
+us6000u43g,900,2.224,32.4,strict,2.862,2,7.821,test_regional,cached-raw-archive,0,0,0
+us6000u43g,1440,2.4,34.337,strict,0.519,2,7.83,test_regional,cached-raw-archive,0,0,0

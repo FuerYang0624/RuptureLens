@@ -1,0 +1,56 @@
+{
+  "event": "us6000uee5",
+  "edition": "0.6.5",
+  "model": "79bf4739e7116c9dc805f57785adab5f4201f7e97ce3d4e69d27d85b5b683ddd",
+  "reference_url": "https://earthquake.usgs.gov/product/phase-data/us6000uee5/us/1797823978040/quakeml.xml",
+  "reference_sha256": "cd194819fe5cbc1bcd61e710fe7bc618e81cccb6b92b54e4b8c115f97fb2708c",
+  "reference_update_ms": 1797823978040,
+  "zero_utc": "2026-11-30T03:07:44.681Z",
+  "file_sha256": "e066de69fd98dcb36dbfc0400cca7460928cda226b9977ac2ab05fb8898e03e0",
+  "considered": 92,
+  "agency_matches": 39,
+  "paired": 39,
+  "paired_manual": 39,
+  "signed_median_s": 1.0795379767734106,
+  "median_abs_s": 1.0795379767734106,
+  "correct_and_tested": [
+    22,
+    23
+  ],
+  "common_with_legacy": [
+    21,
+    21,
+    22
+  ],
+  "meaning_common": "current_agree,legacy_agree,both_testable",
+  "rule": {
+    "version": "sign/0.1",
+    "distance_deg": [
+      30.2,
+      90.0
+    ],
+    "minimum_rate": 20,
+    "angle_limit": 20,
+    "delta_t0": [
+      -0.8,
+      1.5
+    ],
+    "rms_ratio": 5.0,
+    "differences_s": [
+      0.25,
+      0.45
+    ],
+    "trigger_sigma": [
+      4.0,
+      6.0
+    ],
+    "sustain_s": 0.12,
+    "nodal_margin": 0.12,
+    "reference": "positive up velocity, ray down NED",
+    "meaning": "first stable signed velocity excursion (diagnostic only)",
+    "trained": false
+  },
+  "notes": "0.6.5。逐台核对同名台网、站号、位置码和通道。震后 15 分钟内的远震垂直记录，倾角偏差不超过 0.5°，采样率至少 20 Hz。采用冻结的波形定位计算理论到时。频带 0.45–3 Hz，先在近理论到时处触发，再用双方差变点细化。USGS 使用其 phase-data 产品的 P 到时，要求时权重大于 0 且同通道恰有一条。时间差均为本站减 USGS，单位秒。无法判读时留空。没有按事后错时调整任何早期输入。\n初动列独立于机构拾取。+1 表示向上，-1 表示向下。仪器记录需满足特定频率的幅相检查。以本地拾取为基准，比较两档相邻窗均值差、两档持续越阈的首次一致符号。该读数可能包含后续波列、噪声、场地或仪器误差。所用波形与震源估计部分重合。它仅检验初始速度变化的方向，机构本次未给出可用的人工极性标签。\n预测采用最佳双力偶与 ak135 下行 P 射线，NED 坐标。对本次试验深度、波形初始深度及 8、16、32 km 检查出射角。深度集合上限超过 48 km 时只取大于 30 km 的深度。P 辐射系数绝对值在所有选定深度均大于 0.12 且符号一致时才保留预测。空白不参与评分，0 为结节附近或符号不稳。实际破裂初动与整场地震的平均机制也可能不同。共同记录应只在两个候选均可判别的台站间比较。所有检验都在先前模型冻结后进行。",
+  "times_sha256": "29ba7dd632199f0ffb37889bc282947a14a922b2fd9a435b5ea18241b97f7508",
+  "timing": "波形锁定在服务器本地。total_wall_s 包含基准拟合、前一分钟窗口的解算与筛查。15、24 分钟另含两轮模型复算与方法复核。部分步骤并发，不能相加。未计传输、有限断层及网页发布。"
+}

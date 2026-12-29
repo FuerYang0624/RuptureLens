@@ -1,0 +1,713 @@
+{
+  "version": "0.6.5",
+  "event": "us7000u727",
+  "origin_utc": "2026-12-18T12:54:45.853000Z",
+  "scope": "historical-replay",
+  "selected_fault": null,
+  "plate_windows": [
+    {
+      "channel": "IU.ADK.00.LHZ",
+      "group_index": 0
+    },
+    {
+      "channel": "PS.PATS..LHZ",
+      "group_index": 0
+    },
+    {
+      "channel": "IU.MAJO.00.LHZ",
+      "group_index": 0
+    },
+    {
+      "channel": "IU.ULN.00.LH2",
+      "group_index": 0
+    },
+    {
+      "channel": "US.WRAK.00.LHZ",
+      "group_index": 1
+    },
+    {
+      "channel": "IU.HNR.00.BHZ",
+      "group_index": 1
+    },
+    {
+      "channel": "II.PALK.00.BHZ",
+      "group_index": 1
+    },
+    {
+      "channel": "II.UOSS.00.BHZ",
+      "group_index": 1
+    }
+  ],
+  "record_count": 14682,
+  "source_figure_digests": {
+    "mtw-cells.csv": "6eab0a7d15459a306888c61be4f5d2765108d390cf8fa28955193cf348de440e",
+    "mtw-fit.csv": "ea201551e28a0aba33a6940beabbecf65082b888048e5d3854c32735f62cb8d2",
+    "mtw-history.csv": "672353c985c0f64d356b2dc0b38e4f29b953137c393a6016f8805f91de8d4eba",
+    "mtw-model.json": "efacf5a29a86b4c1f07c2ffdc2bee9ba58f177c97105b73b9f1213868d02a0fb",
+    "mtw-stations.csv": "ff1f81d2c081f462293ec1ca21a767fa1f4249169c1145e79889719e2b8cbdbf",
+    "mtw-variants.csv": "530e792f3596f09a0cc672e71fc4b7435070d2d5ba94d77118b8940e04ab714d",
+    "mtw.pdf": "ab6d6640bf759ce16482d8851b6aaeed8bee3fb7318ffc7b1faff767946fe7e3",
+    "mtw.png": "4982fff4a13ff655683272ef400ff87eeb8257355ff493f45030fae2485df077",
+    "rapid-channels.csv": "dced7e4a4b2a31e6f70e7c5f0dfe30b16dc77d091aaf37c1396f55eb6e29909c",
+    "rapid-dc.png": "9f3458dbc0098e6e41a264aaeecd35dab1ddbfbb60a7884bc3012173c50712e8",
+    "rapid-globe.png": "c3dd5d580dd822b0408c3fdcf9b4929b030f29c73d730f077d21a1cc9d1b6485",
+    "rapid-location.png": "4c853199eb7b3613c4f26282ef44f43f55752d16fa732e8171878ea615f0c893",
+    "rapid-mechanism.pdf": "f8cf982887f4fbaee2c0b12b688900046f5d5c7d471cab1acbaf0021fd88fed3",
+    "rapid-mechanism.png": "297994f7da2814f11877a5dbaf42d7688dca9063f29191140b40c30c8cfb1398",
+    "rapid-samples.md": "656d1d2d0bcd110366f4bb6918a87842d1aefcc7da4172a28d5608ee82dc0357",
+    "rapid-waveform-samples.csv": "983233c914079d18d957bcb1edfbc773a181b285597a6709c4329b01b628b4a1",
+    "rapid-waveform-windows.csv": "0eace55996e85620ed69e1e692f6b38d98eedb53bc15ce879064afc69365a910",
+    "rapid-waves.pdf": "1d1920e50f6aa53535445b0325c208223e16dba1c455c2bcbddde7dbf7e1fd67",
+    "rapid-waves.png": "5ad7a8d2f041ad8adaf33bd3a959e2d20419b2a58e6b6ed85fed9e4e9be43a91",
+    "mtw.kml": "49aa0ff012138bbba485726597e64ae9b147877ba68dbb341f5c6499b58fdf15",
+    "mtw.geojson": "1972501c8b73cf29a5c95bc5e72bf059c62f3bf06485fd6646c370e44f81a6c8"
+  },
+  "solution": {
+    "mw": 7.130394946224754,
+    "m0_nm": 6.245862502093544e+19,
+    "best_dc_ned_nm": [
+      [
+        3.281320561264754e+19,
+        1.99736052350489e+19,
+        4.605778736143829e+19
+      ],
+      [
+        1.99736052350489e+19,
+        -2.2681087352864395e+19,
+        -2.3006355249275904e+19
+      ],
+      [
+        4.605778736143829e+19,
+        -2.3006355249275904e+19,
+        -1.0132118259783152e+19
+      ]
+    ],
+    "full_tensor_ned_nm": [
+      [
+        3.376841722971498e+19,
+        1.915420713894251e+19,
+        4.661707420143205e+19
+      ],
+      [
+        1.915420713894251e+19,
+        -2.378506205913446e+19,
+        -2.1405450272606093e+19
+      ],
+      [
+        4.661707420143205e+19,
+        -2.1405450272606093e+19,
+        -9.983355170580519e+18
+      ]
+    ],
+    "dc_percent": 92.19972426982221,
+    "depth": 72,
+    "delay": 6,
+    "vr": 76.07182075679326,
+    "robust_vr": 88.40878340914703,
+    "condition": 2.630581611277872,
+    "origin": {
+      "lat": 44.022407418895995,
+      "lon": 147.67406924538545,
+      "time": "2026-12-18T12:54:41.343Z",
+      "depth": 12.0
+    },
+    "cut_s": 900,
+    "station_count": 102,
+    "channel_count": 130,
+    "z_count": 111,
+    "az_gap": 37.14543151401806,
+    "max_sample_ns": "1797599381340000000",
+    "source": "waveforms_only",
+    "depth_resolved": false,
+    "axes": {
+      "P": {
+        "azimuth_deg": 126.35574162057635,
+        "plunge_deg": 41.2341928684734,
+        "eigenvalue_nm": -6.1180125557772485e+19,
+        "unit_ned": [
+          -0.445796172200399,
+          0.6056421263882629,
+          0.6591383675643343
+        ]
+      },
+      "B": {
+        "azimuth_deg": 250.74279759898894,
+        "plunge_deg": 32.796410249765465,
+        "eigenvalue_nm": -2.48294762321078e+18,
+        "unit_ned": [
+          -0.2772378929277001,
+          -0.7935668976484224,
+          0.5416555452330086
+        ]
+      },
+      "T": {
+        "azimuth_deg": 3.947324773096421,
+        "plunge_deg": 31.444743725609364,
+        "eigenvalue_nm": 6.366307318098325e+19,
+        "unit_ned": [
+          0.8511198056539871,
+          0.05872983654465541,
+          0.5216760323447464
+        ]
+      }
+    },
+    "bootstrap": {
+      "n": 180,
+      "p05_p50_p95": {
+        "mw": [
+          7.12368885012898,
+          7.1310633939714885,
+          7.139637698941947
+        ],
+        "angle": [
+          0.418269252610384,
+          1.0164852418971508,
+          2.4612613896991036
+        ],
+        "cosine": [
+          0.9984476277309029,
+          0.9995632684668863,
+          0.9999223201206417
+        ],
+        "dc": [
+          87.40540656706644,
+          92.8028958675734,
+          98.22822107019105
+        ],
+        "depth": [
+          72.0,
+          72.0,
+          76.0
+        ],
+        "delay": [
+          6.0,
+          6.0,
+          6.0
+        ]
+      }
+    },
+    "style": "oblique",
+    "planes": [
+      {
+        "strike": 148.61324305077827,
+        "dip": 33.38813200567652,
+        "rake": -10.173494411525349,
+        "label": "NP1"
+      },
+      {
+        "strike": 247.13474133227106,
+        "dip": 84.42201170335657,
+        "rake": -122.97223689372152,
+        "label": "NP2"
+      }
+    ],
+    "cut_utc": "2026-12-18T13:09:41.343Z",
+    "held_station_median_vr_pct": 82.97390315412301,
+    "held_window_median_vr_pct": 83.52892750891633,
+    "checks": {
+      "USGS Mww": {
+        "cosine": 0.9972302167462193,
+        "kagan_deg": 3.1879322768821856,
+        "delta_mw": 0.030394946224753916
+      },
+      "USGS Mwc": {
+        "cosine": 0.9971873524218717,
+        "kagan_deg": 3.2009585010173143,
+        "delta_mw": 0.030394946224753916
+      },
+      "USGS Mwb": {
+        "cosine": 0.9958093447228161,
+        "kagan_deg": 3.7271214856419563,
+        "delta_mw": 0.030394946224753916
+      },
+      "GEOFON": {
+        "cosine": 0.9766117768599893,
+        "kagan_deg": 8.816561237970882,
+        "delta_mw": 0.030394946224753916
+      }
+    },
+    "source_digest": "f9d48e69ba2b960f0c20d0da3ecc6d5791c4b8470b54ae0bbba59297778a59d3",
+    "audit": {
+      "flags": [],
+      "sensitive": false,
+      "max_angle": 1.4953332456292023,
+      "max_mw": 0.005790887823849289
+    },
+    "decision": {
+      "trials": 2,
+      "selected": "base",
+      "inference_s": 8.1374,
+      "trained": false,
+      "reason": "no_better_supported_candidate",
+      "decision_digest": "f4fc728506145371f9d116b21610af9031c930a1e5e7618b22affd9c58c7becf",
+      "trials_executed": 9
+    },
+    "family": [
+      {
+        "name": "W",
+        "stations": 41,
+        "channels": 55,
+        "weight": 0.4,
+        "cv_median": 83.01900985187478
+      },
+      {
+        "name": "P",
+        "stations": 75,
+        "channels": 75,
+        "weight": 0.6,
+        "cv_median": 85.87286237893127
+      }
+    ],
+    "sector_refits": [
+      {
+        "fold": 0,
+        "train_count": 80,
+        "vr": 77.74688531482703,
+        "angle": 1.3860083079898933,
+        "mw": 7.127636451012901,
+        "cosine": 0.9983266599058729,
+        "depth": 72,
+        "delay": 6
+      },
+      {
+        "fold": 1,
+        "train_count": 75,
+        "vr": 88.00998277751592,
+        "angle": 1.934138527037382,
+        "mw": 7.139963085206414,
+        "cosine": 0.9992688827625283,
+        "depth": 76,
+        "delay": 6
+      },
+      {
+        "fold": 2,
+        "train_count": 69,
+        "vr": 85.70986583161087,
+        "angle": 1.0457875811510724,
+        "mw": 7.132450725363849,
+        "cosine": 0.9996741385201126,
+        "depth": 76,
+        "delay": 6
+      },
+      {
+        "fold": 3,
+        "train_count": 82,
+        "vr": 82.75478629556122,
+        "angle": 3.911144839596405,
+        "mw": 7.13465289118167,
+        "cosine": 0.995531327809803,
+        "depth": 68,
+        "delay": 6
+      }
+    ]
+  },
+  "later": {
+    "mw": 7.131263297538234,
+    "m0_nm": 6.264623082008941e+19,
+    "best_dc_ned_nm": [
+      [
+        3.2934208686778466e+19,
+        2.038465670251841e+19,
+        4.603253855414107e+19
+      ],
+      [
+        2.038465670251841e+19,
+        -2.309324285171374e+19,
+        -2.2976907834488566e+19
+      ],
+      [
+        4.603253855414107e+19,
+        -2.2976907834488566e+19,
+        -9.840965835064734e+18
+      ]
+    ],
+    "full_tensor_ned_nm": [
+      [
+        3.389587428142181e+19,
+        1.9565302476843573e+19,
+        4.660102719761024e+19
+      ],
+      [
+        1.9565302476843573e+19,
+        -2.4179694032004588e+19,
+        -2.135643723493911e+19
+      ],
+      [
+        4.660102719761024e+19,
+        -2.135643723493911e+19,
+        -9.716180249417222e+18
+      ]
+    ],
+    "dc_percent": 92.17570492676475,
+    "depth": 72,
+    "delay": 6,
+    "vr": 75.58206915862775,
+    "robust_vr": 87.96614055082705,
+    "condition": 2.5597715209486975,
+    "origin": {
+      "lat": 44.022407418895995,
+      "lon": 147.67406924538545,
+      "time": "2026-12-18T12:54:41.343Z",
+      "depth": 12.0
+    },
+    "cut_s": 1440,
+    "station_count": 102,
+    "channel_count": 133,
+    "z_count": 113,
+    "az_gap": 37.14543151401806,
+    "max_sample_ns": "1797599921340000000",
+    "source": "waveforms_only",
+    "depth_resolved": false,
+    "axes": {
+      "P": {
+        "azimuth_deg": 126.12732171499633,
+        "plunge_deg": 40.89355041213671,
+        "eigenvalue_nm": -6.135975153365151e+19,
+        "unit_ned": [
+          -0.4456807356845477,
+          0.6105690481620184,
+          0.6546557257568342
+        ]
+      },
+      "B": {
+        "azimuth_deg": 250.66826198111113,
+        "plunge_deg": 33.21300126999527,
+        "eigenvalue_nm": -2.498217981313751e+18,
+        "unit_ned": [
+          -0.2769589302729716,
+          -0.7894683718767466,
+          0.5477530837415072
+        ]
+      },
+      "T": {
+        "azimuth_deg": 4.219869358275768,
+        "plunge_deg": 31.396225114480792,
+        "eigenvalue_nm": 6.385796951496527e+19,
+        "unit_ned": [
+          0.8512710689209,
+          0.06281024783270595,
+          0.5209533952144494
+        ]
+      }
+    },
+    "bootstrap": {
+      "n": 180,
+      "p05_p50_p95": {
+        "mw": [
+          7.124718446615655,
+          7.131849344718404,
+          7.139682622181948
+        ],
+        "angle": [
+          0.3802835254491466,
+          1.0358516360538639,
+          2.300550831809419
+        ],
+        "cosine": [
+          0.9987464492264329,
+          0.9996280060087943,
+          0.9999290612493145
+        ],
+        "dc": [
+          87.59152975548884,
+          92.6672427109728,
+          97.91715757804373
+        ],
+        "depth": [
+          72.0,
+          72.0,
+          76.0
+        ],
+        "delay": [
+          6.0,
+          6.0,
+          6.0
+        ]
+      }
+    },
+    "style": "oblique",
+    "planes": [
+      {
+        "strike": 148.93857144414,
+        "dip": 33.76942788268405,
+        "rake": -9.792731255024387,
+        "label": "NP1"
+      },
+      {
+        "strike": 247.10356488136546,
+        "dip": 84.57505039471603,
+        "rake": -123.38194035569272,
+        "label": "NP2"
+      }
+    ],
+    "cut_utc": "2026-12-18T13:18:41.343Z",
+    "held_station_median_vr_pct": 83.2514053634197,
+    "held_window_median_vr_pct": 83.61939848468967,
+    "checks": {
+      "USGS Mww": {
+        "cosine": 0.9977220358742137,
+        "kagan_deg": 2.804359062020304,
+        "delta_mw": 0.03126329753823409
+      },
+      "USGS Mwc": {
+        "cosine": 0.9968668220555121,
+        "kagan_deg": 3.4757671797040235,
+        "delta_mw": 0.03126329753823409
+      },
+      "USGS Mwb": {
+        "cosine": 0.9964077977444578,
+        "kagan_deg": 3.3088057681151324,
+        "delta_mw": 0.03126329753823409
+      },
+      "GEOFON": {
+        "cosine": 0.9765771409748454,
+        "kagan_deg": 8.718252718301864,
+        "delta_mw": 0.03126329753823409
+      }
+    },
+    "source_digest": "ee06a82d4ab0b8f38e27f7c89e892c2d56aae7547df665f11f733685b97da947",
+    "audit": {
+      "flags": [],
+      "sensitive": false,
+      "max_angle": 1.5528858318893883,
+      "max_mw": 0.005921004027742427
+    },
+    "decision": {
+      "trials": 2,
+      "selected": "base",
+      "inference_s": 9.4393,
+      "trained": false,
+      "reason": "no_better_supported_candidate",
+      "decision_digest": "3f74346ca1dbcad6eecd831d0e08de053464867799d829b740f29b04cd2e00bc",
+      "trials_executed": 9
+    },
+    "family": [
+      {
+        "name": "W",
+        "stations": 43,
+        "channels": 58,
+        "weight": 0.4,
+        "cv_median": 82.21846625061823
+      },
+      {
+        "name": "P",
+        "stations": 75,
+        "channels": 75,
+        "weight": 0.6,
+        "cv_median": 85.59166413471895
+      }
+    ],
+    "sector_refits": [
+      {
+        "fold": 0,
+        "train_count": 80,
+        "vr": 78.956525840511,
+        "angle": 1.406653430182605,
+        "mw": 7.1290078282460305,
+        "cosine": 0.9984733102549191,
+        "depth": 72,
+        "delay": 6
+      },
+      {
+        "fold": 1,
+        "train_count": 75,
+        "vr": 87.36043499532343,
+        "angle": 2.1394075981784746,
+        "mw": 7.139815488321013,
+        "cosine": 0.9991271990458883,
+        "depth": 76,
+        "delay": 6
+      },
+      {
+        "fold": 2,
+        "train_count": 69,
+        "vr": 85.21261947031998,
+        "angle": 0.9333504063490832,
+        "mw": 7.133196995552226,
+        "cosine": 0.9997475547638467,
+        "depth": 76,
+        "delay": 6
+      },
+      {
+        "fold": 3,
+        "train_count": 82,
+        "vr": 82.52441772636492,
+        "angle": 3.761420509407863,
+        "mw": 7.1349355531569705,
+        "cosine": 0.9958068766557577,
+        "depth": 68,
+        "delay": 6
+      }
+    ]
+  },
+  "geometry": {
+    "facts": {
+      "矩震级": 7.13,
+      "质心试验深度": 72,
+      "深度边界": 0,
+      "双节面倾角": [
+        33.4,
+        84.4
+      ],
+      "投影": [
+        {
+          "可投影": 0,
+          "近线距离与走向差": [],
+          "相容段数": 0,
+          "相容段最大转角": null
+        },
+        {
+          "可投影": 0,
+          "近线距离与走向差": [],
+          "相容段数": 0,
+          "相容段最大转角": null
+        }
+      ],
+      "板片": [
+        {
+          "深差": 34,
+          "法向差": [
+            38,
+            59
+          ],
+          "符合逆冲及深度角度门槛": 0
+        }
+      ],
+      "台站覆盖合格": 1,
+      "最大方位空区": 40,
+      "长宽格距": [
+        100.75,
+        39.0,
+        3.25
+      ],
+      "单窗基准": [
+        {
+          "台站留出": 60.1,
+          "边缘矩比例": 0.0,
+          "留出后矩变动": 0.2,
+          "回收矩比": 0.64,
+          "峰值米": 7.45
+        },
+        {
+          "台站留出": 59.4,
+          "边缘矩比例": 0.01,
+          "留出后矩变动": 0.18,
+          "回收矩比": 0.64,
+          "峰值米": 7.36
+        }
+      ],
+      "恢复八成矩半径千米": [
+        16.6,
+        16.3
+      ]
+    },
+    "actions": [
+      "extent",
+      "mu"
+    ],
+    "mandatory": [
+      "mu",
+      "seed"
+    ],
+    "errors": [],
+    "trial_count": 4
+  },
+  "rupture": {
+    "flags": [
+      "moment_sensitivity",
+      "point_competitive"
+    ],
+    "coverage": true,
+    "sample_count": 15130,
+    "stations": 67,
+    "band_hz": [
+      0.012,
+      0.07
+    ],
+    "unambiguous": false
+  },
+  "references": {
+    "USGS Mww": {
+      "method": "Mww",
+      "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/moment-tensor",
+      "mw": 7.1,
+      "depth_km": 80.5,
+      "planes": [
+        {
+          "strike": 248.37,
+          "dip": 85.45,
+          "rake": -125.62
+        },
+        {
+          "strike": 152.05,
+          "dip": 35.87,
+          "rake": -7.78
+        }
+      ],
+      "updated": "2026-12-18T13:12:06.040Z"
+    },
+    "USGS Mwc": {
+      "method": "mwc",
+      "source": "https://earthquake.usgs.gov/product/moment-tensor/us_7000u727_mwc/us/1797605529040/quakeml.xml",
+      "mw": 7.1,
+      "depth_km": 68.4,
+      "planes": [
+        {
+          "strike": 146.05563043706744,
+          "dip": 32.74704658333994,
+          "rake": -15.125644116049836,
+          "label": "NP1"
+        },
+        {
+          "strike": 248.86362479123812,
+          "dip": 81.88567634448316,
+          "rake": -121.83480014929445,
+          "label": "NP2"
+        }
+      ],
+      "updated": "2026-12-18T14:52:09.040Z"
+    },
+    "USGS Mwb": {
+      "method": "mwb",
+      "source": "https://earthquake.usgs.gov/product/moment-tensor/us_7000u727_mwb/us/1797605532040/quakeml.xml",
+      "mw": 7.1,
+      "depth_km": 63.0,
+      "planes": [
+        {
+          "strike": 152.54793132993132,
+          "dip": 36.31916537717031,
+          "rake": -6.439568273541292,
+          "label": "NP1"
+        },
+        {
+          "strike": 247.74415093281465,
+          "dip": 86.19117496901163,
+          "rake": -126.14627001322621,
+          "label": "NP2"
+        }
+      ],
+      "updated": "2026-12-18T14:52:12.040Z"
+    },
+    "GEOFON": {
+      "method": "rounded tensor, body and surface waves",
+      "source": "https://geofon.gfz.de/data/alerts/2026/gfz2026yzhn/mt.txt",
+      "mw": 7.1,
+      "depth_km": 78.0,
+      "planes": [
+        {
+          "strike": 143.20226397418924,
+          "dip": 39.54430642478258,
+          "rake": -19.972724247454693,
+          "label": "NP1"
+        },
+        {
+          "strike": 248.8579839619162,
+          "dip": 77.43947911375189,
+          "rake": -127.8106897925021,
+          "label": "NP2"
+        }
+      ],
+      "updated": "2026-12-18 13:22:51 UTC"
+    }
+  }
+}

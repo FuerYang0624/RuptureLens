@@ -1,0 +1,280 @@
+{
+  "schema": "RL-mtw-1",
+  "id": "us6000uee5",
+  "origin_utc": "2026-11-30T03:07:41.209000Z",
+  "cut_s": 900,
+  "source_digest": "79bf4739e7116c9dc805f57785adab5f4201f7e97ce3d4e69d27d85b5b683ddd",
+  "sample_count": 18124,
+  "stations": 81,
+  "unambiguous": false,
+  "selected_plane": null,
+  "flags": [
+    "alternate_depth_edge",
+    "point_competitive",
+    "unstable"
+  ],
+  "coverage": true,
+  "label": "conditional waveform experiment",
+  "trials": {
+    "point": {
+      "cost": 4.996003610813204e-16,
+      "duration_s": 46.36120494641354,
+      "moment_Nm": 1.2118258112237663e+20,
+      "relative_moment": 1.0396902713069476,
+      "vr_hold": 43.021813113978226,
+      "vr_fit": 48.209424954324255,
+      "nx": null,
+      "nz": null,
+      "turnover": 0.08509698081318734
+    },
+    "NP1-single": {
+      "cost": 6.661338147750939e-16,
+      "duration_s": 25.7857313522065,
+      "moment_Nm": 8.650506055957081e+19,
+      "relative_moment": 0.742173248412488,
+      "vr_hold": 39.39777627677237,
+      "vr_fit": 47.258181121099916,
+      "nx": 31,
+      "nz": 10,
+      "turnover": 0.21385206214614555
+    },
+    "NP1-multi": {
+      "cost": 7.771561172376096e-16,
+      "duration_s": 28.252626585436914,
+      "moment_Nm": 9.47055431318505e+19,
+      "relative_moment": 0.8125295807455268,
+      "vr_hold": 37.27735590891417,
+      "vr_fit": 51.03299275175672,
+      "nx": 31,
+      "nz": 10,
+      "turnover": 0.16982171361482035
+    },
+    "NP1-fine": {
+      "cost": 2.220446049250313e-15,
+      "duration_s": 25.759443042347407,
+      "moment_Nm": 8.633111843356698e+19,
+      "relative_moment": 0.7406809057465564,
+      "vr_hold": 39.36113063563778,
+      "vr_fit": 47.26565614885201,
+      "nx": 62,
+      "nz": 20,
+      "turnover": 0.2131923686273578
+    },
+    "NP2-single": {
+      "cost": 1.1102230246251565e-15,
+      "duration_s": 24.692756120856632,
+      "moment_Nm": 8.73271420422855e+19,
+      "relative_moment": 0.7492263257762795,
+      "vr_hold": 36.98104536345149,
+      "vr_fit": 46.04937559549619,
+      "nx": 31,
+      "nz": 10,
+      "turnover": 0.2621584824652994
+    },
+    "NP2-multi": {
+      "cost": 1.1102230246251565e-15,
+      "duration_s": 29.465066415260658,
+      "moment_Nm": 9.433904835805874e+19,
+      "relative_moment": 0.8093852257791035,
+      "vr_hold": 40.17345431250919,
+      "vr_fit": 48.293535974672466,
+      "nx": 31,
+      "nz": 10,
+      "turnover": 0.22602595318615318
+    },
+    "NP2-fine": {
+      "cost": 2.886579864025407e-15,
+      "duration_s": 24.685212376042365,
+      "moment_Nm": 8.719732150956114e+19,
+      "relative_moment": 0.7481125258915163,
+      "vr_hold": 36.60362160793272,
+      "vr_fit": 46.019121276226386,
+      "nx": 62,
+      "nz": 20,
+      "turnover": 0.2623542038173887
+    }
+  },
+  "operator": "FaultWave 3.3 · local 1-D layered P-wave kernels",
+  "radius_scale": {
+    "reference_mpa": 3.0,
+    "radius_km": 25.71171271793132,
+    "length": 124.0,
+    "width": 48.0,
+    "step": 4.0,
+    "nx": 31,
+    "nz": 12
+  },
+  "choices": [
+    "seed",
+    "extent"
+  ],
+  "validation": "Conditional on the input mechanism. Refit slip to three or fewer occupied 90-degree sectors and predict the remaining one. Median VR across stations. Scores are not probabilities.",
+  "geometry": "Local ENU kilometres from the independent waveform origin. WGS84 geodesic forward projection. Depth positive below z=0. Index from zero, dip then strike.",
+  "timing": "Subfault rupture onset relative to trial seed; common positive triangles. No delay or gain fitted per station.",
+  "weights": "Observed and modeled traces are sensitivity-scaled velocity after instrument-matched band-pass filtering, integration and the same cosine-free linear edge taper. Units m. Only nonzero weight samples. Hold predictions exclude the entire station sector.",
+  "m0_reference_Nm": 1.1655642499188099e+20,
+  "point": {
+    "time": "2026-11-30T03:07:44.681Z",
+    "lat": 51.772532377195475,
+    "lon": 176.8983770403985
+  },
+  "model": "ak135",
+  "band_hz": [
+    0.012,
+    0.07
+  ],
+  "half_duration_s": 3.0,
+  "onset": "pick",
+  "nominal_seed_depth_km": 8.0,
+  "shear_modulus_pa": 32000000000.0,
+  "trials_against_point": {
+    "NP1": {
+      "convergence": {
+        "mass_moved": 0.021477557572824043,
+        "peak_change_pct": -1.4694214480060919,
+        "centroid_dist_km": 0.024306111836613378,
+        "duration_change_s": -0.026288309859094028,
+        "peak_dist_km": 1.3462598015702605,
+        "median_hold_change_pp": -0.03664564113459079
+      },
+      "single_v_point": {
+        "mean": -3.704555281099967,
+        "median": -2.2502629709750153,
+        "sector_means": [
+          -3.6029859407262523,
+          -2.5651683306004895,
+          -9.047157842063676,
+          2.6891820752995814
+        ]
+      },
+      "multi_v_point": {
+        "mean": -4.222532890230966,
+        "median": -3.0354538018140573,
+        "sector_means": [
+          -6.097369850053887,
+          -0.3278467504316289,
+          -9.271019127675666,
+          2.136371066384696
+        ]
+      },
+      "multi_v_single": {
+        "mean": -0.5179776091309987,
+        "median": -0.4807747942884433,
+        "sector_means": [
+          -2.4943839093276345,
+          2.2373215801688606,
+          -0.22386128561199026,
+          -0.5528110089148853
+        ]
+      }
+    },
+    "NP2": {
+      "convergence": {
+        "mass_moved": 0.020439923952906922,
+        "peak_change_pct": 3.360653456093532,
+        "centroid_dist_km": 0.22260247678709827,
+        "duration_change_s": -0.007543744814267228,
+        "peak_dist_km": 1.3520466855511477,
+        "median_hold_change_pp": -0.3774237555187696
+      },
+      "single_v_point": {
+        "mean": -5.096600600432664,
+        "median": -3.2679784360708837,
+        "sector_means": [
+          0.27573854989434504,
+          -9.05585457448015,
+          -12.131039488702589,
+          1.5957299075102254
+        ]
+      },
+      "multi_v_point": {
+        "mean": -3.2573909677845463,
+        "median": -2.3335588173096227,
+        "sector_means": [
+          -0.2832517428420507,
+          -6.826312699766191,
+          -7.918870602146919,
+          2.0469177409860055
+        ]
+      },
+      "multi_v_single": {
+        "mean": 1.8392096326481175,
+        "median": 1.7622864917920396,
+        "sector_means": [
+          -0.5589902927363958,
+          2.22954187471396,
+          4.21216888655567,
+          0.4511878334757807
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "NP1": [
+      {
+        "index": 170,
+        "moment_ratio": 1.1455259578003953,
+        "r80_km": 16.401178227590357,
+        "fraction_injected_cell": 0.0432500341513732,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 15,
+        "moment_ratio": 0.8978708936683377,
+        "r80_km": 5.385039206281044,
+        "fraction_injected_cell": 0.21475473718939098,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 162,
+        "moment_ratio": 1.1780238172635298,
+        "r80_km": 14.421454713410284,
+        "fraction_injected_cell": 0.046244406522714984,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 178,
+        "moment_ratio": 1.140790161760307,
+        "r80_km": 14.965906456040132,
+        "fraction_injected_cell": 0.04300895118517326,
+        "peak_error_km": 0.0
+      }
+    ],
+    "NP2": [
+      {
+        "index": 170,
+        "moment_ratio": 1.160709284013587,
+        "r80_km": 16.408792881822766,
+        "fraction_injected_cell": 0.043254147370812644,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 21,
+        "moment_ratio": 1.0932626695479553,
+        "r80_km": 11.629116670969367,
+        "fraction_injected_cell": 0.10427901559834951,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 162,
+        "moment_ratio": 1.1324726588400278,
+        "r80_km": 14.559386711565855,
+        "fraction_injected_cell": 0.04482573841277157,
+        "peak_error_km": 0.0
+      },
+      {
+        "index": 178,
+        "moment_ratio": 1.1644703545057784,
+        "r80_km": 14.035452801895282,
+        "fraction_injected_cell": 0.04775404800901401,
+        "peak_error_km": 0.0
+      }
+    ]
+  },
+  "grid_spacing_is_resolution": false,
+  "point_depth_is_hypocenter": false,
+  "context_flags": [
+    "alternate_depth_edge",
+    "unstable"
+  ]
+}

@@ -1,0 +1,4 @@
+﻿event,window_s,initial_fit_wall_s,total_wall_s,concurrent_screen,concurrent_screen_wall_s,postfit_model_trials,postfit_model_wall_s,matched_model,scope,includes_transport,includes_page,includes_finite
+us6000uee5,600,3.065,5.553,density,2.711,0,0.0,base,cached-raw-archive,0,0,0
+us6000uee5,900,4.015,44.481,density,2.7,2,7.888,test_speed,cached-raw-archive,0,0,0
+us6000uee5,1440,3.681,44.197,density,2.805,2,7.671,test_speed,cached-raw-archive,0,0,0

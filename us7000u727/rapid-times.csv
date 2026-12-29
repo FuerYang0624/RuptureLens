@@ -1,0 +1,4 @@
+﻿event,window_s,initial_fit_wall_s,total_wall_s,concurrent_screen,concurrent_screen_wall_s,postfit_model_trials,postfit_model_wall_s,matched_model,scope,includes_transport,includes_page,includes_finite
+us7000u727,600,1.942,4.692,snr,2.952,0,0.0,base,cached-raw-archive,0,0,0
+us7000u727,900,2.83,41.28,density,2.684,2,6.389,base,cached-raw-archive,0,0,0
+us7000u727,1440,3.6,42.53,density,0.386,2,6.448,base,cached-raw-archive,0,0,0
