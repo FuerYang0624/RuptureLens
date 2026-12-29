@@ -1,0 +1,6 @@
+case_id,origin_utc,trigger_after_s,trigger_stations,cutoff_s,stage,passed,compute_wall_s,model_s,model_rounds,test,sites,channels,mw,trial_depth_km,kagan_usgs_mww_deg,kagan_pku_pw_deg,note
+us6000uee5,2026-11-30T03:07:44.380Z,383.52,11,600,initial,1,3.9141,0.0,0,base,70,113,7.34686,24,18.0019,,
+us6000uee5,2026-11-30T03:07:44.380Z,383.52,11,900,initial,1,6.8273,0.0,0,base,141,211,7.30964,8,4.8604,,
+us6000uee5,2026-11-30T03:07:44.380Z,383.52,11,900,review,1,43.1398,16.6298,2,speed,141,211,7.31086,8,6.5455,,
+us6000uee5,2026-11-30T03:07:44.380Z,383.52,11,1440,initial,1,8.2675,0.0,0,base,141,214,7.31128,8,4.9462,,
+us6000uee5,2026-11-30T03:07:44.380Z,383.52,11,1440,review,1,45.8149,17.2132,2,speed,141,214,7.31333,8,6.6645,,

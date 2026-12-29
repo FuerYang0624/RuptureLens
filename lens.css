@@ -635,3 +635,44 @@ footer{color:var(--mute)}
 .world .auto-locator .auto-caption path{stroke:#243f44;stroke-width:.8px;fill:none}
 .world .auto-locator .auto-caption.active text{fill:var(--code,#173133)}
 
+
+/* Planning windows and measured acquisitions carry distinct key marks. */
+.planner61{border-top:1px solid var(--line);margin:1.9rem 0 .6rem;padding:.1rem 0 0;min-width:0}
+.planner61 .plancards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.15rem 0}
+.planner61 .plan-NISAR{--band:#966126;--shade:#fbf7ef;color:#80501d}
+.planner61 .plan-S1{--band:#007867;--shade:#eef7f5;color:#006357}
+.planner61 .plancards>div{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:2px solid var(--band);background:var(--shade);padding:1rem 1.1rem;align-items:center;column-gap:.6rem;row-gap:.3rem}
+.plancards span{font:650 .8rem var(--num);letter-spacing:.02em}
+.plancards b{font:620 clamp(1.13rem,2.2vw,1.6rem)/1.2 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.planner61 .plancards small{font-size:.8rem;line-height:1.6;color:var(--mute);grid-column:1/-1}
+.planner61 table svg{display:block;width:62px;height:44px;overflow:visible}
+.planner61 td small{display:block;margin-top:.15rem;color:var(--mute);font-size:.75rem}
+.planner61 .smallnote a{white-space:normal}
+@media(max-width:730px){.planner61 .plancards{grid-template-columns:1fr;gap:.45rem}.planner61 .plancards>div{padding:.8rem .9rem}.planner61 .plancards small{font-size:.75rem}}
+@media(max-width:345px){.planner61 .plancards>div{grid-template-columns:1fr}}
+
+
+/* Narrow layouts keep each datatake's time, fraction and footprint together. */
+.site60 .planner61 .plancards small+small{border-top:1px solid #123f3918;padding-top:.35rem}
+@media screen and (max-width:730px){
+ .site60 .planner61 .scroll table,.site60 .planner61 .scroll tbody{display:block;min-width:0;width:100%}
+ .site60 .planner61 .scroll thead{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap}
+ .site60 .planner61 .scroll table tbody tr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px .6rem;padding:12px 2px;align-items:center;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+ .site60 .planner61 .scroll table tbody td{border:0!important;text-align:left!important;white-space:normal;line-height:1.5;padding:0;min-width:0;font-size:.77rem;background:none}
+ .site60 .planner61 .scroll table td:first-child{grid-area:1/1/3/2}
+ .site60 .planner61 table svg{width:53px;height:42px}
+ .site60 .planner61 .scroll table td:nth-child(2){grid-area:1/2;font:650 .88rem var(--num)}
+ .site60 .planner61 .scroll table td:nth-child(3){grid-area:2/2}
+ .site60 .planner61 .scroll table td:nth-child(4){grid-area:2/3;align-self:start}
+ .site60 .planner61 .scroll table td:nth-child(5){grid-area:1/3;font:650 .9rem var(--num)}
+ .site60 .planner61 .scroll table td:is(:nth-child(4),:nth-child(5)){text-align:right!important}
+ .site60 .planner61 .scroll table td small{font-size:.7rem}
+ .site60 .planner61 .scroll table td:nth-child(4)::before{content:'轨道 ';font-size:.69rem;color:var(--mute)}
+ .site60 .planner61 .scroll table td:nth-child(5)::before{content:'覆盖 ';font-size:.69rem;font-weight:400;color:var(--mute)}
+}
+@media screen and (max-width:365px){
+ .site60 .planner61 .scroll table tbody tr{grid-template-columns:48px minmax(0,1fr) auto;gap:3px .32rem}
+ .site60 .planner61 table svg{width:46px}
+ .site60 .planner61 .scroll table td:nth-child(4)::before{content:''}
+}
+

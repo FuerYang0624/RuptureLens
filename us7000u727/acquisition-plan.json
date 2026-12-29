@@ -1,0 +1,69 @@
+{
+  "agency_id": "us7000u727",
+  "origin_utc": "2026-12-18T12:54:45.853000Z",
+  "checked": "2026-12-29T03:53:00.000Z",
+  "day": "2026-12-29",
+  "start": "2026-11-18",
+  "end": "2027-01-28",
+  "extent": [
+    [
+      144.918,
+      43.0123,
+      149.0664,
+      45.0324
+    ]
+  ],
+  "partial": [],
+  "sources": {
+    "NISAR0": {
+      "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/nisar_merged_observation_plans/FeatureServer/0/query?geometry=144.59255%2C42.7823%2C149.39185%2C45.2624&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=fid%2Ctrack%2Cframe%2Cdates%2Cacquisition_time%2Cdate_mode_popup%2Cproducerslc%2Cproducegunw%2Cpassdirection%2Cunique_radar_mode_mnemonic_list%2Cmode_change&orderByFields=fid+ASC&returnGeometry=true&f=geojson&resultRecordCount=2000",
+      "sha256": "fc23b335c470065258e38edb39fcd801fe85b80a6c4fc6f439581c393bbef064",
+      "received": "2026-12-29T03:52:13.727Z",
+      "through_utc_date": "2026-12-29"
+    },
+    "S1D": {
+      "url": "https://sentinels.copernicus.eu/documents/d/sentinel/s1d_mp_user_20261222t174635_20270111t194300",
+      "sha256": "bc00bfdf7154b0feeb5d5d4a367dfa0cfa243ea423b583f79ea99e5e3dd13aa3",
+      "received": "2026-12-29T03:48:25.583Z",
+      "start_utc": "2026-12-22T17:46:35Z",
+      "stop_utc": "2027-01-11T19:43:00Z",
+      "through_utc_date": "2027-01-11"
+    },
+    "S1C": {
+      "url": "https://sentinels.copernicus.eu/documents/d/sentinel/s1c_mp_user_20261223t181000_20270114t202600",
+      "sha256": "421835c70c77226ee26d695af26c03079db402cdc503d959140df93b3c4c3e74",
+      "received": "2026-12-29T03:48:19.019Z",
+      "start_utc": "2026-12-23T18:10:00Z",
+      "stop_utc": "2027-01-14T20:26:00Z",
+      "through_utc_date": "2027-01-14"
+    }
+  },
+  "interpretation": "reference acquisition schedule",
+  "reference_plan_only": true,
+  "providers": {
+    "NISAR": {
+      "source": "https://www.arcgis.com/sharing/rest/content/items/d3e9863472214c26adc933f3b75212be?f=json",
+      "map": "https://experience.arcgis.com/experience/6052a864cd01459393884a7f751558e3",
+      "credit": "© 2026 California Institute of Technology. Government sponsorship acknowledged."
+    },
+    "Sentinel-1": {
+      "source": "https://sentinels.copernicus.eu/copernicus/sentinel-1/acquisition-plans",
+      "credit": "Copernicus Sentinel-1 acquisition plans, European Space Agency"
+    }
+  },
+  "fields": {
+    "rectangle_pct": "Ellipsoidal area of the intersection with all ASF query rectangles, divided by total rectangle area (%). Not the scene-pair coverage. Never sum overlapping frames.",
+    "nearby": "Adjacent NISAR reference footprint within about 20 km of a rectangle, no nominal overlap. For indexing only.",
+    "time": "NISAR UTC planning date only. Sentinel-1 UTC start and stop refer to the entire planned datatake, not to a scene over the epicenter.",
+    "mode": "IW + polarization code (Sentinel-1), L + listed mode IDs (NISAR). Multiple modes do not mean continuous scene coverage.",
+    "geometry": "Clipped to exported boxes. Reference polygons are not observed scene outlines. Each geometry matches footprint_id in the schedule.",
+    "status": "No acquisition, level-1 processing, phase coherence or data access is asserted. Check ASF against the actual scene IDs."
+  },
+  "records": 67,
+  "clipped_geometries": 27,
+  "sha256": {
+    "acquisition-plan.csv": "ef55c49283fa5ae0719b58ff968ce1be04933cff688f0833650e3cf65ec5d774",
+    "acquisition-plan.geojson": "ac4506a42ef30bf407d318b514564a291cebc42fbe022403bb509bc459758834",
+    "acquisition-plan.kml": "c43aa6fa3f7041f04f23c497913ea889eadfad2a3440f84cfc307ec5a2e45865"
+  }
+}
