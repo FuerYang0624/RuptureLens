@@ -1,0 +1,270 @@
+{
+  "catalog_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
+  "component": "greater_of_two_horizontal",
+  "conditional": false,
+  "conditioning": {},
+  "counts": {
+    "land": 17545,
+    "nodes": 17545,
+    "unsupported": 0,
+    "usable": 17545,
+    "water": 0
+  },
+  "dx_km": 0.75,
+  "dy_km": 0.75,
+  "engine": {
+    "esi-shakelib": "1.2.10",
+    "esi-utils-colors": "1.0.6",
+    "openquake.engine": "3.25.1",
+    "usgs-strec": "2.3.16"
+  },
+  "id": "us7000u61t",
+  "measured_intensity": false,
+  "method": {
+    "cartography": "WGS84 azimuthal equidistant centered at the catalog epicenter. Pixel centers, row from north. KML and GeoJSON are footprints of MMI classes rounded at half steps. Land cells only.",
+    "conversion": "WGRW12 using PGV only; M capped at 7.3 in residual term, MMI clipped to 1-10. Conditional sigma includes conversion scatter.",
+    "filter": "Same-IMT MVN. Loth and Baker erratum coefficients at 0.01s / 1s. Correlation at zero lag exactly 1. Median ratio is exp(median(log(estimate/observed))).",
+    "geometry": "FFSimmer.compute_points, mean of log medians; unknown strike, no trial plane, no slip input",
+    "imc": "Boore and Kishida 2017, in log space. g = 980.665 cm/s2.",
+    "legend": "USGS mmi preset at classes I through X. PGA and PGV cuts from WGRW12 inverse without residual terms for color only. Display values rounded. Use full precision thresholds in style.",
+    "observations": "Two unflagged horizontal components required for both PGA and PGV. Max by IMT, station distance <=300 km. No DYFI. No imported model grids.",
+    "raster": "Bands MMI, PGA cm/s2, PGV cm/s, sigma MMI, sigma ln PGA, sigma ln PGV, Vs30 m/s. Nodata -9999. USGS site mosaic, GMT GSHHG 2.3.7 coast and SRTM15+ v2.7 relief.",
+    "scope": "Native LOO outliers at 3 sigma for Mw <=7.0. Bias uses Rrup <=120 km for Mw <=7.7. The block score excludes the target and stations closer than 20 km, including QC.",
+    "seismology": "These are model estimates, not survey boundaries, Chinese instrument intensity or a dynamic 3-D wave propagation simulation.",
+    "site_credit": "GeoNames cities500 CC BY 4.0 https://www.geonames.org/ , point samples can lie outside the displayed frame."
+  },
+  "mmi_classes": [
+    0,
+    0,
+    208,
+    14729,
+    1886,
+    669,
+    53,
+    0,
+    0,
+    0
+  ],
+  "model": {
+    "choice_probability": 1.0,
+    "gmpe": "BooreEtAl2014",
+    "magnitude_scaling": "WC94",
+    "mode": "shallow",
+    "regional": {
+      "ActiveShallow": 1.0,
+      "Stable": 0.0,
+      "SubductionCrustal": 0.0,
+      "SubductionInterface": 0.0,
+      "SubductionIntraslab": 0.0,
+      "Volcanic": 0.0
+    },
+    "slab_depth_km": null,
+    "source_mechanism": "unspecified",
+    "tectonic": "Active",
+    "vs30measured": false
+  },
+  "nx": 121,
+  "ny": 145,
+  "origin": {
+    "depth_km": 10,
+    "id": "us7000u61t",
+    "lat": 35.8327,
+    "lon": 105.3882,
+    "mag": 5.4,
+    "mag_type": "mww",
+    "origin_utc": "2026-12-13T21:13:20.863Z"
+  },
+  "origin_agency": "USGS ComCat",
+  "origin_utc": "2026-12-13T21:13:20.863Z",
+  "peaks": {
+    "mmi": {
+      "col": 58,
+      "lat": 35.81242049326023,
+      "lon": 105.37160280681223,
+      "row": 75,
+      "sigma": 1.0412861637763247,
+      "value": 6.831482051218027,
+      "vs30": 224.9603271484375
+    },
+    "pga": {
+      "col": 60,
+      "lat": 35.8327,
+      "lon": 105.3882,
+      "row": 72,
+      "sigma": 0.6314770721095908,
+      "value": 441.37696252649613,
+      "vs30": 402.341064453125
+    },
+    "pgv": {
+      "col": 58,
+      "lat": 35.81242049326023,
+      "lon": 105.37160280681223,
+      "row": 75,
+      "sigma": 0.604123965846619,
+      "value": 18.624698743382186,
+      "vs30": 224.9603271484375
+    }
+  },
+  "policy": "RL-FFS/69.1",
+  "realizations": 32,
+  "references": [
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/source/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/gmm/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/intensity/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/observations/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/interpolation/index.html"
+  ],
+  "resources": {
+    "geonames": "91954fd823dcda6a595ce063abe35f235b759e8c542866ec1841650372584f55",
+    "gshhg": "3b0c146b7ac3af37daebc44bc66cce5bc2703ca7f42e84e680f3efd5dcc08dc3",
+    "strec_slab2_and_code": "b9dc25e3caa72f4e8d5abaa512c74a94ed54c9ca3005456eddef3fab1f85d491"
+  },
+  "scale": "MMI",
+  "seed": "1dba392d21c1c817ed05246a275f37eb",
+  "sha256": {
+    "ground-grid.csv": "5673846e6b22b423d22625a7735b444bb4df5feeb2a149dfd4d8b9898ecc9afc",
+    "ground-sites.csv": "c2ec0ed6984f0101a3df1d6e8084d558835c2b8513c7ac4b469b8c03139f82cb",
+    "ground.geojson": "c93f89d23cb6fcaea4f3a6229e341c7b52608b9baf1803a2b0f1bc7b809b8f20",
+    "ground.kml": "5eecc696e347b424a6aed7a24fda6c95b59ce1a4650f5e6f7626f63f4bf23424",
+    "ground.pdf": "7461981352d5f4dc4aa9d78930256a500c157d78399251411ed9d0605fa09bbc",
+    "ground.png": "7c533ce321d3cd49e2d3177780a66699933384f508abad0dcf43354c9acdacea",
+    "ground.tif": "adc88af2cb86e983f3d6dc8baad6b526c75ad33d298a32cc051ae1bf719da916"
+  },
+  "site_count": 32,
+  "station_checks": {
+    "inputs": 0,
+    "outside_site_mask": 0,
+    "paired": 0,
+    "screened_out": {
+      "beyond_cap": 0,
+      "duplicate": 0,
+      "macroseismic_or_unknown": 6
+    },
+    "station_source": {
+      "bytes": 16662,
+      "product": "urn:usgs-product:us:shakemap:us7000u61t:1797808010520",
+      "sha256": "a14a89211455e262a53aa6b9614d801797f2a090aba7df459609d15d2b1426ea",
+      "update_utc": "2026-12-20T23:06:50.520Z",
+      "url": "https://earthquake.usgs.gov/product/shakemap/us7000u61t/us/1797808010520/download/stationlist.json"
+    },
+    "used": 0
+  },
+  "style": {
+    "mmi": [
+      1.5,
+      2.5,
+      3.5,
+      4.5,
+      5.5,
+      6.5,
+      7.5,
+      8.5,
+      9.5
+    ],
+    "palette": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.7490196078431373,
+        0.8,
+        1.0
+      ],
+      [
+        0.6298346789696271,
+        0.8999615532487505,
+        1.0
+      ],
+      [
+        0.5019607843137255,
+        1.0,
+        1.0
+      ],
+      [
+        0.4886582083813918,
+        1.0,
+        0.5651672433679353
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.780084582852749,
+        0.0
+      ],
+      [
+        1.0,
+        0.5686274509803921,
+        0.0
+      ],
+      [
+        0.9957708573625529,
+        0.0,
+        0.0
+      ],
+      [
+        0.7843137254901961,
+        0.0,
+        0.0
+      ]
+    ],
+    "pga": [
+      0.7923008643886712,
+      2.9131832031364255,
+      12.868534391651318,
+      44.51437876812346,
+      82.94125206763056,
+      154.5399820219986,
+      287.94605154845846,
+      536.51441858292,
+      999.658511722731
+    ],
+    "pgv": [
+      0.036493202882602445,
+      0.13466405899655828,
+      0.6449466771037625,
+      3.0888435964774823,
+      6.698065144087429,
+      13.880498492723493,
+      28.764760309411557,
+      59.60963405540862,
+      123.52991764917034
+    ]
+  },
+  "type": "ground_motion_estimate",
+  "units": {
+    "mmi": "MMI",
+    "mmi_sigma": "MMI",
+    "pga": "cm/s²",
+    "pga_sigma": "ln",
+    "pgv": "cm/s",
+    "pgv_sigma": "ln"
+  },
+  "view": {
+    "crop": [
+      -45.0,
+      45.0,
+      -54.0,
+      54.0
+    ],
+    "names": [
+      "会师",
+      "静宁",
+      "青江驿",
+      "平峰",
+      "大沟",
+      "韩家集"
+    ]
+  },
+  "vs30": {
+    "arcsec": 30,
+    "sha256": "b07944c5be332c5a261777d23b3390fe8d5638f25b388b82f5dc1e98c6356011",
+    "source": "https://apps.usgs.gov/shakemap_geodata/vs30/global_vs30.grd",
+    "time": "2022-09-28"
+  }
+}

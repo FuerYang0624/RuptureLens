@@ -1,0 +1,311 @@
+{
+  "catalog_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+  "component": "greater_of_two_horizontal",
+  "conditional": true,
+  "conditioning": {
+    "pga": {
+      "applied": false,
+      "eta": 0.0,
+      "max_abs_dln": 0.060124372786625815,
+      "median_abs_dln": 0.0010646813172920766,
+      "n_bias": 0,
+      "n_used": 2,
+      "nodes_20km": 412,
+      "var": 1.0
+    },
+    "pgv": {
+      "applied": false,
+      "eta": 0.0,
+      "max_abs_dln": 0.10436980144365651,
+      "median_abs_dln": 0.0017041187397594916,
+      "n_bias": 0,
+      "n_used": 2,
+      "nodes_20km": 412,
+      "var": 1.0
+    }
+  },
+  "counts": {
+    "land": 2536,
+    "nodes": 490113,
+    "unsupported": 193,
+    "usable": 2343,
+    "water": 487577
+  },
+  "dx_km": 0.5485893416928036,
+  "dy_km": 0.5483028720626635,
+  "engine": {
+    "esi-shakelib": "1.2.10",
+    "esi-utils-colors": "1.0.6",
+    "openquake.engine": "3.25.1",
+    "usgs-strec": "2.3.16"
+  },
+  "id": "us6000uee5",
+  "measured_intensity": false,
+  "method": {
+    "cartography": "WGS84 azimuthal equidistant centered at the catalog epicenter. Pixel centers, row from north. KML and GeoJSON are footprints of MMI classes rounded at half steps. Land cells only.",
+    "conversion": "WGRW12 using PGV only; M capped at 7.3 in residual term, MMI clipped to 1-10. Conditional sigma includes conversion scatter.",
+    "filter": "Same-IMT MVN. Loth and Baker erratum coefficients at 0.01s / 1s. Correlation at zero lag exactly 1. Median ratio is exp(median(log(estimate/observed))).",
+    "geometry": "FFSimmer.compute_points, mean of log medians; unknown strike, no trial plane, no slip input",
+    "imc": "Boore and Kishida 2017, in log space. g = 980.665 cm/s2.",
+    "legend": "USGS mmi preset at classes I through X. PGA and PGV cuts from WGRW12 inverse without residual terms for color only. Display values rounded. Use full precision thresholds in style.",
+    "observations": "Two unflagged horizontal components required for both PGA and PGV. Max by IMT, station distance <=300 km. No DYFI. No imported model grids.",
+    "raster": "Bands MMI, PGA cm/s2, PGV cm/s, sigma MMI, sigma ln PGA, sigma ln PGV, Vs30 m/s. Nodata -9999. USGS site mosaic, GMT GSHHG 2.3.7 coast and SRTM15+ v2.7 relief.",
+    "scope": "Native LOO outliers at 3 sigma for Mw <=7.0. Bias uses Rrup <=120 km for Mw <=7.7. The block score excludes the target and stations closer than 20 km, including QC.",
+    "seismology": "These are model estimates, not survey boundaries, Chinese instrument intensity or a dynamic 3-D wave propagation simulation.",
+    "site_credit": "GeoNames cities500 CC BY 4.0 https://www.geonames.org/ , point samples can lie outside the displayed frame."
+  },
+  "mmi_classes": [
+    0,
+    0,
+    0,
+    565,
+    824,
+    407,
+    518,
+    29,
+    0,
+    0
+  ],
+  "model": {
+    "choice_probability": 0.76428809689053,
+    "gmpe": "BooreEtAl2014",
+    "magnitude_scaling": "WC94",
+    "mode": "shallow",
+    "regional": {
+      "ActiveShallow": 0.11608036333949022,
+      "Stable": 0.0,
+      "SubductionCrustal": 0.6482077335510398,
+      "SubductionInterface": 0.23571190310947002,
+      "SubductionIntraslab": 0.0,
+      "Volcanic": 0.0
+    },
+    "slab_depth_km": null,
+    "source_mechanism": "unspecified",
+    "tectonic": "Subduction",
+    "vs30measured": false
+  },
+  "nx": 639,
+  "ny": 767,
+  "origin": {
+    "depth_km": 10,
+    "id": "us6000uee5",
+    "lat": 51.8675,
+    "lon": 176.8881,
+    "mag": 7.4,
+    "mag_type": "mww",
+    "origin_utc": "2026-11-30T03:07:41.209Z"
+  },
+  "origin_agency": "USGS ComCat",
+  "origin_utc": "2026-11-30T03:07:41.209Z",
+  "peaks": {
+    "mmi": {
+      "col": 371,
+      "lat": 51.87169896520118,
+      "lon": 177.30228712925867,
+      "row": 382,
+      "sigma": 1.2650669300092494,
+      "value": 7.678611598154379,
+      "vs30": 345.9573059082031
+    },
+    "pga": {
+      "col": 359,
+      "lat": 51.881852264841086,
+      "lon": 177.20677654970092,
+      "row": 380,
+      "sigma": 0.7110933469153765,
+      "value": 360.4362853001509,
+      "vs30": 508.70184326171875
+    },
+    "pgv": {
+      "col": 371,
+      "lat": 51.87169896520118,
+      "lon": 177.30228712925867,
+      "row": 382,
+      "sigma": 0.7993751285869414,
+      "value": 44.29921958480374,
+      "vs30": 345.9573059082031
+    }
+  },
+  "policy": "RL-FFS/69.1",
+  "realizations": 64,
+  "references": [
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/source/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/gmm/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/intensity/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/observations/index.html",
+    "https://ghsc.code-pages.usgs.gov/esi/shakemap/science-guide/interpolation/index.html"
+  ],
+  "resources": {
+    "geonames": "91954fd823dcda6a595ce063abe35f235b759e8c542866ec1841650372584f55",
+    "gshhg": "3b0c146b7ac3af37daebc44bc66cce5bc2703ca7f42e84e680f3efd5dcc08dc3",
+    "strec_slab2_and_code": "b9dc25e3caa72f4e8d5abaa512c74a94ed54c9ca3005456eddef3fab1f85d491"
+  },
+  "scale": "MMI",
+  "seed": "ef47d2abb1f24aaf6548c4bdb0c52c61",
+  "sha256": {
+    "ground-grid.csv": "cf2ce25837509bc51b321a742d6e83f4d84e6b8383c3121076d439371b8c71f7",
+    "ground-instruments.csv": "9c2c5309b6999856219ccbf67cf9b8455447590654ecb121d9ad91a7a92bf0ca",
+    "ground.geojson": "642297f964bdc03d304ee6a2253e9c1e24db3121335b9920d94721455301a5ce",
+    "ground.kml": "af4f37c04bf6671df928f5692b4f5013b8290ece62135afc67da02271d34b46b",
+    "ground.pdf": "6afd9ae0c08b21a98959ba23ddf7bb1c891d75d3e6aa004ab38e55293947616e",
+    "ground.png": "834d3eeb3dc596b9add2cf6c667ae42b470e3f5cab30fe756e4569ff95aed61a",
+    "ground.tif": "73046e43ff46a5e0a7c8d6b9ef70bd4e17bcf7ccdda486fdf217008427d78237"
+  },
+  "site_count": 0,
+  "station_checks": {
+    "azimuth_gap_deg": 347.9091891764482,
+    "inputs": 2,
+    "nearest_epicentral_km": 175.677812895963,
+    "nearest_rrup_km": 147.70742954145408,
+    "outside_site_mask": 0,
+    "paired": 2,
+    "pga": {
+      "before": {
+        "median_absolute_log": 0.2772683872968805,
+        "n": 2,
+        "ratio": 1.3195204660465927
+      },
+      "block20": {
+        "median_absolute_log": 0.27685078065011937,
+        "n": 2,
+        "ratio": 1.3189695405725106
+      }
+    },
+    "pgv": {
+      "before": {
+        "median_absolute_log": 0.21005326672364907,
+        "n": 2,
+        "ratio": 0.9236807981698743
+      },
+      "block20": {
+        "median_absolute_log": 0.21038726167775462,
+        "n": 2,
+        "ratio": 0.9237823333514077
+      }
+    },
+    "screened_out": {
+      "beyond_cap": 0,
+      "duplicate": 0,
+      "macroseismic_or_unknown": 1
+    },
+    "station_source": {
+      "bytes": 11376,
+      "product": "urn:usgs-product:us:shakemap:us6000uee5:1797861299835",
+      "sha256": "17f9c1961e940801626467729665de0715ad43376f43b46486e8a194e4336788",
+      "update_utc": "2026-12-21T13:54:59.835Z",
+      "url": "https://earthquake.usgs.gov/product/shakemap/us6000uee5/us/1797861299835/download/stationlist.json"
+    },
+    "used": 2
+  },
+  "style": {
+    "mmi": [
+      1.5,
+      2.5,
+      3.5,
+      4.5,
+      5.5,
+      6.5,
+      7.5,
+      8.5,
+      9.5
+    ],
+    "palette": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.7490196078431373,
+        0.8,
+        1.0
+      ],
+      [
+        0.6298346789696271,
+        0.8999615532487505,
+        1.0
+      ],
+      [
+        0.5019607843137255,
+        1.0,
+        1.0
+      ],
+      [
+        0.4886582083813918,
+        1.0,
+        0.5651672433679353
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.780084582852749,
+        0.0
+      ],
+      [
+        1.0,
+        0.5686274509803921,
+        0.0
+      ],
+      [
+        0.9957708573625529,
+        0.0,
+        0.0
+      ],
+      [
+        0.7843137254901961,
+        0.0,
+        0.0
+      ]
+    ],
+    "pga": [
+      0.7923008643886712,
+      2.9131832031364255,
+      12.868534391651318,
+      44.51437876812346,
+      82.94125206763056,
+      154.5399820219986,
+      287.94605154845846,
+      536.51441858292,
+      999.658511722731
+    ],
+    "pgv": [
+      0.036493202882602445,
+      0.13466405899655828,
+      0.6449466771037625,
+      3.0888435964774823,
+      6.698065144087429,
+      13.880498492723493,
+      28.764760309411557,
+      59.60963405540862,
+      123.52991764917034
+    ]
+  },
+  "type": "ground_motion_estimate",
+  "units": {
+    "mmi": "MMI",
+    "mmi_sigma": "MMI",
+    "pga": "cm/s²",
+    "pga_sigma": "ln",
+    "pgv": "cm/s",
+    "pgv_sigma": "ln"
+  },
+  "view": {
+    "crop": [
+      14.30721003134797,
+      61.39811912225705,
+      -15.643579397104201,
+      40.865511511986696
+    ],
+    "names": []
+  },
+  "vs30": {
+    "arcsec": 30,
+    "sha256": "b07944c5be332c5a261777d23b3390fe8d5638f25b388b82f5dc1e98c6356011",
+    "source": "https://apps.usgs.gov/shakemap_geodata/vs30/global_vs30.grd",
+    "time": "2022-09-28"
+  }
+}

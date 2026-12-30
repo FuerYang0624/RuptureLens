@@ -1588,3 +1588,11 @@ html{scrollbar-gutter:stable}
  .site60 #arrivals :is(th,td):first-child{min-width:0}
 }
 
+
+.caption69{display:flex;gap:.55rem 1rem;align-items:center;flex-wrap:wrap;margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line,#cdd4d8);font-size:.9rem;font-variant-numeric:tabular-nums;color:#465769}
+.caption69 span:first-child{font-weight:680;letter-spacing:.02em;color:#182737}
+.caption69 b{color:#943e25;font-weight:620}
+.caption69 span:last-child{margin-inline-start:auto}
+#motion69,#local69{scroll-margin-top:6rem}
+.ground69 strong,.ground69 b{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.caption69 span:last-child{margin-inline-start:0;width:100%}.stats60.ground69 b{font-size:1.06rem}}
