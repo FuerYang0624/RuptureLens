@@ -1,10 +1,10 @@
 # RuptureLens
 
-[地震目录](https://fueryang0624.github.io/RuptureLens/) · [InSAR 数据](https://fueryang0624.github.io/RuptureLens/data.html) · [海啸预警](https://fueryang0624.github.io/RuptureLens/tsunami.html) · [程序下载](https://fueryang0624.github.io/RuptureLens/software.html) · [平台介绍](https://fueryang0624.github.io/RuptureLens/methods.html) · [回放检验](https://fueryang0624.github.io/RuptureLens/evaluation.html)
+[震源速报](https://fueryang0624.github.io/RuptureLens/) · [InSAR 数据共享](https://fueryang0624.github.io/RuptureLens/data.html) · [海啸预警](https://fueryang0624.github.io/RuptureLens/tsunami.html) · [程序下载](https://fueryang0624.github.io/RuptureLens/software.html) · [平台介绍](https://fueryang0624.github.io/RuptureLens/methods.html) · [方法检验](https://fueryang0624.github.io/RuptureLens/evaluation.html)
 
-RuptureLens 公开震后科研试算与历史波形回放。本仓库存放网站和获准公开的研究成果。观测、机构估计和独立反演分开标注。请核对版本与数据时间。自动结果可能修订或撤回。请查阅相应区域主管部门的最新公报。
+RuptureLens 汇集震后速报、波形反演和多源观测。本仓库存放网站和获准公开的研究成果。观测、机构估计和独立反演分开标注。请核对版本与数据时间。自动结果可能修订或撤回。请查阅相应区域主管部门的最新公报。
 
-0.7.7 新增[2025–2026 波形回放](https://fueryang0624.github.io/RuptureLens/history.html)，提供[目录 CSV](https://fueryang0624.github.io/RuptureLens/replay/catalogue.csv)、[目录震中 KML](https://fueryang0624.github.io/RuptureLens/replay/epicentres.kml)和[数值诊断](https://fueryang0624.github.io/RuptureLens/replay/summary.json)。
+0.7.9 [震源速报](https://fueryang0624.github.io/RuptureLens/)以时间排列，提供地球定位和[2025–2026 完整目录](https://fueryang0624.github.io/RuptureLens/history.html)，提供[目录 CSV](https://fueryang0624.github.io/RuptureLens/replay/catalogue.csv)、[目录震中 KML](https://fueryang0624.github.io/RuptureLens/replay/epicentres.kml)和[数值诊断](https://fueryang0624.github.io/RuptureLens/replay/summary.json)。
 
 0.7.7 增加[双模型复核说明](https://fueryang0624.github.io/RuptureLens/methods.html#ai77)，分开展示波形解、有限断层分辨能力与地震动估计。可分别查看 MMI、PGA、PGV、居民点估计与地震动分区 KML。
 

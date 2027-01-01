@@ -1,0 +1,5 @@
+﻿event,cut_s,plane,point_mechanism_admitted,slip_released,P_stations,point_median_vr_pct,finite_median_vr_pct,paired_median_gain_pp,gain_of_medians_pp,NE_n,SE_n,SW_n,NW_n,NE_gain_pp,SE_gain_pp,SW_gain_pp,NW_gain_pp,nx,nz,edge_moment_pct,peak_on_edge,shared_limits,plane_limits,USGS_preferred_product,USGS_version_utc,USGS_strike_deg,USGS_dip_deg,unsigned_normal_angle_deg
+us7000srb1,900,NP1,1,0,31,56.197,57.473,1.391,1.276,4,6,8,13,-3.561,11.02,0.266,1.203,32,9,28.848,0,,moment_sensitivity|point_competitive,us7000srb1_2,2026-06-08T18:57:14.025Z,357.0,51.0,88.363
+us7000srb1,900,NP2,1,0,31,56.197,55.556,-1.056,-0.641,4,6,8,13,-4.075,5.521,12.9,-7.365,32,9,31.734,0,,moment_sensitivity|point_competitive,us7000srb1_2,2026-06-08T18:57:14.025Z,357.0,51.0,1.64
+us7000srb1,1440,NP1,1,0,31,56.449,57.683,1.451,1.233,4,6,8,13,-3.672,11.103,0.357,1.253,32,9,28.913,0,,moment_sensitivity|point_competitive,us7000srb1_2,2026-06-08T18:57:14.025Z,357.0,51.0,88.342
+us7000srb1,1440,NP2,1,0,31,56.449,55.552,-1.048,-0.897,4,6,8,13,-4.144,5.532,12.947,-7.316,32,9,31.757,0,,moment_sensitivity|point_competitive,us7000srb1_2,2026-06-08T18:57:14.025Z,357.0,51.0,1.681

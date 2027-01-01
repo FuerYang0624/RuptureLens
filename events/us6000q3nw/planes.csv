@@ -1,0 +1,5 @@
+﻿event,cut_s,plane,point_mechanism_admitted,slip_released,P_stations,point_median_vr_pct,finite_median_vr_pct,paired_median_gain_pp,gain_of_medians_pp,NE_n,SE_n,SW_n,NW_n,NE_gain_pp,SE_gain_pp,SW_gain_pp,NW_gain_pp,nx,nz,edge_moment_pct,peak_on_edge,shared_limits,plane_limits,USGS_preferred_product,USGS_version_utc,USGS_strike_deg,USGS_dip_deg,unsigned_normal_angle_deg
+us6000q3nw,900,NP1,0,0,20,-1.132,4.5,-9.805,5.632,9,4,6,1,27.024,-50.003,-12.742,-1.874,29,11,79.452,1,,edge_sensitive|moment_sensitivity|point_competitive|weak_prediction,,,,,
+us6000q3nw,900,NP2,0,0,20,-1.132,18.273,3.834,19.405,9,4,6,1,30.99,-28.614,-1.242,0.271,29,11,72.403,1,,edge_sensitive|moment_sensitivity|point_competitive|weak_prediction,,,,,
+us6000q3nw,1440,NP1,0,0,20,-1.187,4.519,-9.844,5.705,9,4,6,1,27.116,-49.962,-12.701,-1.878,29,11,79.395,1,,edge_sensitive|moment_sensitivity|point_competitive|weak_prediction,,,,,
+us6000q3nw,1440,NP2,0,0,20,-1.187,18.298,3.824,19.484,9,4,6,1,31.013,-28.557,-1.321,0.277,29,11,72.337,1,,edge_sensitive|moment_sensitivity|point_competitive|weak_prediction,,,,,

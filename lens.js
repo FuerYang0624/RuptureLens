@@ -705,196 +705,507 @@ const lookup77=(()=>{
   return {termsFor,record};
 })();
 
-(() => {
-  const root = document.querySelector('.route-index .catalogue66');
-  if (!root) return;
-  const $ = (sel,where=root) => where.querySelector(sel);
-  const $$ = (sel,where=root) => [...where.querySelectorAll(sel)];
-  const bar = $('.tools66'), query = $('[name=q]'), list = $('#results66');
-  const refine = $('.refine66'), criteria = $('.criteria66');
-  refine.addEventListener('click',()=>{
-    const expand=refine.getAttribute('aria-expanded')!=='true';
-    refine.setAttribute('aria-expanded',String(expand));
-    criteria.classList.toggle('show66',expand);
-    if(!expand)closeDates();
-  });
-  const dateBox = $('.dates66'), after = $('[data-from]'), before = $('[data-to]');
-  const mag = $('[data-level]'), mech = $('[data-mechanism]'), product = $('[data-filter]'), sort = $('[data-sort]');
-  const empty = $('[data-empty]'), filters = {q:query,level:mag,mechanism:mech,product,sort};
-  const chips = $('[data-chips]'), more = $('[data-more]'), back = $('[data-back]');
-  const removeQ = $('[data-clear-q]'), pageSize = 30;
-  const defaults = Object.fromEntries(Object.entries(filters).map(([k,el])=>[k,el.value]));
-
-  let kind='all', zone='cst', lo='', hi='', page=1, matches=[], shown=[], highlight=-1, arrival='';
-  const norm = text => String(text).normalize('NFKC').toLowerCase().trim();
-  const flatten = text => norm(text).replace(/[\s·,，、。_.()'’\-\/]+/g,'');
-  const foldPlace = s => flatten(s).replace(/自治区|自治州|自治县|特别行政区|[省市县区]|地震$/g,'');
-  const dateOf = ms => new Date(ms).toISOString();
-  const clock = t => dateOf(t+(zone==='cst'?28800000:0));
-  const rows = $$('[data-entry]').map((el,i)=>{
-    const d=el.dataset, time=Date.parse(d.origin);
-    return {el,id:d.entry,i,time,magnitude:+d.magnitude,mw:d.mw?+d.mw:null,
-      terms:norm(d.search),plain:flatten(d.search),place:foldPlace(d.search),
-      kind:d.kind,mech:d.mech,tags:d.product.split(/\s+/),utc:dateOf(time),
-      link:$('.event-id',el),stamp:$('time',el)};
-  });
-  const lookup=new Map(rows.map(r=>[r.id,r]));
-  const zero = n => String(n).padStart(2,'0');
-  function parseDate(s){
-    if(!/^\d{4}-\d\d-\d\d$/.test(s))return '';
-    const n=Date.parse(s+'T00:00:00Z');
-    return Number.isFinite(n)&&dateOf(n).slice(0,10)===s?s:'';
-  }
-  function updateClocks(){
-    const name=zone==='utc'?'UTC':'北京时间';
-    for(const b of $$('[data-zone-choice]'))b.setAttribute('aria-pressed',String(b.dataset.zoneChoice===zone));
-    const options=new Set();
-    for(const r of rows){
-      r.shown=clock(r.time);r.day=r.shown.slice(0,10);
-      options.add(r.day.slice(0,7));
-      $('span',r.stamp).textContent=r.day;
-      $('b',r.stamp).textContent=r.shown.slice(11,19);
-      $('[data-zone]',r.el).textContent=name;
-      r.stamp.title=zone==='utc'?dateOf(r.time+28800000).slice(0,19).replace('T',' ')+' 北京时间':r.utc.slice(0,19).replace('T',' ')+' UTC';
-      r.link.setAttribute('aria-label',$('h2',r.link).textContent+'，'+r.shown.slice(0,19).replace('T',' ')+' '+name+'，查看报告');
+// One georeferenced colour field, projected in the browser. No tile requests,
+// external libraries, animation timers or event-specific image generation.
+function locator80(root, choose) {
+  const figure=root.querySelector('[data-atlas]');
+  if(!figure)return null;
+  const base=figure.querySelector('canvas'), points=figure.querySelector('[data-points]');
+  const ground=base.getContext('2d'), plot=points.getContext('2d');
+  const link=figure.querySelector('[data-open80]'), name=figure.querySelector('[data-title80]');
+  const english=figure.querySelector('[data-en80]'), coords=figure.querySelector('[data-coord80]');
+  const previous=figure.querySelector('[data-prev80]'), next=figure.querySelector('[data-next80]');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const image=new Image(), rad=Math.PI/180, tau=2*Math.PI;
+  let failed=false, ready=false, camera=null, current=null, frame=0, shown=[], texture=null, pixelSize=0;
+  const wrap=x=>x-tau*Math.floor((x+Math.PI)/tau);
+  const disable=()=>{failed=true;ready=false;figure.hidden=true;root.classList.add('no-globe80');cancelAnimationFrame(frame);};
+  if(!ground||!plot){disable();return null;}
+  const coord=(value,positive,negative)=>Math.abs(value).toFixed(2)+'°'+(value<0?negative:positive);
+  const tag=figure.querySelector('[data-pin80]'),leader=figure.querySelector('.leader80');
+  const glow=figure.querySelector('.pulse80'),badge=figure.querySelector('[data-beach80]');
+  const go=figure.querySelector('[data-go80]');
+  const setText=(s,v)=>{figure.querySelector(s).textContent=v;};
+  let zoom=1;
+  badge.addEventListener('error',()=>{badge.hidden=true;});
+  function describe(row){
+    const data=row.el.dataset, date=row.shown.slice(0,10), time=row.shown.slice(11,19);
+    const locale=row.el.querySelector('[data-zone]').textContent;
+    const agency=data.agency.replace('USGS ComCat','USGS');
+    name.textContent=row.name;english.textContent=row.en;
+    coords.textContent=coord(row.lat,'N','S')+'　'+coord(row.lon,'E','W');
+    for(const a of [link,tag,go]){
+      a.href=row.link.getAttribute('href');a.title='查看'+row.name+'地震详情';
+      a.setAttribute('aria-label',row.link.getAttribute('aria-label'));
     }
-    timeline();
-    const group=$('.months66');
-    group.replaceChildren();
-    for(const month of [...options].sort().reverse()){
-      const b=document.createElement('button');
-      b.type='button';b.dataset.month=month;b.textContent=month;
-      b.addEventListener('click',()=>{
-        lo=month+'-01';hi=monthEnd(month);
-        closeDates(true);update();
-      });
+    tag.querySelector('span').textContent=row.name;
+    tag.querySelector('small').textContent=data.unit+' '+data.magnitude+'  ·  '+date;
+    const unit=figure.querySelector('[data-mag80]');
+    unit.replaceChildren(...[...row.el.querySelector('.size80').childNodes].map(n=>n.cloneNode(true)));
+    setText('[data-depth80]',data.depth?'深度 '+data.depth+' km':'深度待定');
+    setText('[data-time80]',date+'  '+time);setText('[data-zone80]',locale);
+    setText('[data-agency80]',(agency?agency+' ':'')+'目录震中');
+    const found=!!(data.mw&&data.solution80);
+    setText('[data-mechanism80]',found?data.solution80+'　Mw '+Number(data.mw).toFixed(2):data.note80);
+    setText('[data-analysis80]',found?'本站波形解'+(data.note80&&data.note80!=='震源机制'?' · '+data.note80:''):'');
+    if(found&&data.dc80){
+      if(badge.getAttribute('src')!==data.dc80)badge.src=data.dc80;
+      badge.hidden=false;
+    }else{badge.hidden=true;badge.removeAttribute('src');}
+  }
+  function target(row){
+    // Retain some geographical context around the selected epicentre. Longitude
+    // is continuous at the antimeridian. A pole can never approach the limb.
+    const lon=row.lon*rad;
+    if(!shell.open){
+      // Keep the chosen epicentre on the fully illuminated part of the
+      // hemisphere. The desktop composition has type below and to the right.
+      const narrow=matchMedia('(max-width:860px)').matches;
+      const a=narrow ? .25 : .34, b=narrow ? .22 : .18;
+      return [lon-a*Math.sin(lon-120*rad)+b,clamp((row.lat*(narrow ? .82 : .96)-(narrow ? 4 : 20))*rad)];
+    }
+    return [lon-.58*Math.sin(lon-120*rad)/(zoom*zoom),row.lat*(1-.48/(zoom*zoom))*rad];
+  }
+  function project(lon,lat){
+    const delta=lon-camera[0], c=Math.cos(lat), s=Math.sin(lat);
+    const y=c*Math.cos(delta), cs=Math.cos(camera[1]), sn=Math.sin(camera[1]);
+    return [c*Math.sin(delta), y*sn-s*cs, y*cs+s*sn];
+  }
+  // Static file previews in some browsers may draw a local PNG but are not
+  // allowed to read its pixels. Project small tangent patches on the same
+  // orthographic sphere, using drawImage only. Never request a weaker policy.
+  function patches(n,moving) {
+    const half=n/2, step=moving?5:2, w=image.naturalWidth*step/360;
+    const a=step*rad, D=a*half*zoom, u=Math.sin(camera[1]),v=Math.cos(camera[1]);
+    ground.setTransform(1,0,0,1,0,0);
+    ground.fillStyle='#cad5dc'; ground.fillRect(0,0,n,n);
+    for(let j=0;j<180/step;j++){
+      const lat=(90-(j+.5)*step)*rad,s=Math.sin(lat),c=Math.cos(lat);
+      for(let i=0;i<360/step;i++){
+        const d=wrap((-180+(i+.5)*step)*rad-camera[0]), lo=Math.cos(d),hi=Math.sin(d);
+        if(c*lo*v+s*u < -a*.6)continue;
+        const x=half*(1+zoom*c*hi), y=half*(1+zoom*(c*lo*u-s*v));
+        ground.setTransform(c*lo*D, -c*hi*u*D, s*hi*D, (s*lo*u+c*v)*D, x,y);
+        const extra=.5+Math.min(.12,1/(D*Math.max(.2,c)));
+        ground.drawImage(image,i*w,j*w,w,w,-extra,-extra,extra*2,extra*2);
+      }
+    }
+    ground.setTransform(1,0,0,1,0,0);
+  }
+  let field=null;
+  function paint(n){
+    // Invert the orthographic projection at actual pixel centres. The source is
+    // north-up, cell-registered at 180°W / 90°N. Wrap neighbours at ±180°.
+    if(!field||field.width!==n)field=ground.createImageData(n,n);
+    const data=field.data, W=image.naturalWidth,H=image.naturalHeight;
+    const cs=Math.cos(camera[1]), sn=Math.sin(camera[1]), step=2/(n*zoom), offset=camera[0]*W/tau;
+    for(let j=0;j<n;j++){
+      const y=(n*.5-j-.5)*step;
+      const k=1-y*y, rim=Math.sqrt(k);
+      const lo=Math.max(0,Math.ceil((1-rim*zoom)*n/2-.5)), end=n-lo;
+      for(let i=lo, dst=4*(n*j+lo);i<end;i++,dst+=4){
+        const x=(i+.5-n*.5)*step, z=Math.sqrt(Math.max(0,k-x*x));
+        let u=(W-1)*.5+offset+Math.atan2(x,z*cs-y*sn)*W/tau;
+        u-=W*Math.floor(u/W);
+        const sinLat=Math.max(-1,Math.min(1,y*cs+z*sn));
+        const v=Math.max(0,Math.min(H-1,(H-1)*.5-Math.asin(sinLat)*H/Math.PI));
+        const a=u|0,b=v|0, dx=u-a,dy=v-b, L=4*(W*b+a),R=a===W-1?L-4*a:L+4,D=b===H-1?0:W*4;
+        const bl=(1-dx)*(1-dy),br=dx*(1-dy),tl=(1-dx)*dy,tr=dx*dy;
+        for(let c=0;c<3;c++){
+          data[dst+c]=texture[L+c]*bl+texture[R+c]*br+texture[L+D+c]*tl+texture[R+D+c]*tr;
+        }
+        data[dst+3]=255;
+      }
+    }
+    ground.putImageData(field,0,0);
+  }
+  // Camera-fixed solar illumination. A separate field leaves the geographical
+  // texture untouched. The term at the limb models a thin scattering layer.
+  const light=document.createElement('canvas'), lighting=light.getContext('2d');
+  let litScale=0;
+  function illuminate(r){
+    const n=Math.min(520,Math.round(r*2)), factor=2/(n*zoom);
+    if(light.width!==n||litScale!==zoom){
+      light.width=light.height=n;litScale=zoom;
+      const field=lighting.createImageData(n,n), data=field.data;
+      for(let j=0;j<n;j++){
+        const y=(n*.5-j-.5)*factor;
+        for(let i=0,k=4*n*j;i<n;i++,k+=4){
+          const x=(i+.5-n*.5)*factor, z=Math.sqrt(Math.max(0,1-x*x-y*y));
+          const direct=-.48*x+.44*y+.759*z;
+          const dark=.47*(1-Math.min(1,Math.max(0,direct+.10)))**1.8;
+          const rim=(1-z)**2.8*(.53+.18*Math.max(0,direct));
+          const sheen=.065*Math.max(0,-.254*x+.232*y+.939*z)**14;
+          const haze=rim+sheen, opacity=dark*(1-haze)+haze;
+          if(opacity<.002)continue;
+          const a=haze/opacity;
+          data[k]=37+191*a;data[k+1]=47+189*a;data[k+2]=57+184*a;
+          data[k+3]=255*opacity;
+        }
+      }
+      lighting.putImageData(field,0,0);
+    }
+    plot.drawImage(light,-r,-r,2*r,2*r);
+  }
+  const stage=figure.querySelector('.stage80');
+  let stageHeight=0, stageWidth=0;
+  function annotation(x,y,z,d){
+    const w0=stage.offsetWidth,h0=stage.offsetHeight;
+    if(!shell.open&&(stageWidth!==w0||stageHeight!==h0)){
+      stageWidth=w0;stageHeight=h0;
+      stage.style.setProperty('--right80',w0+'px');
+      stage.style.setProperty('--base80',h0+'px');
+    }
+    const width=Math.min(w0,d),height=Math.min(h0,d);
+    const u=(1+x*zoom)*d/2,v=(1+y*zoom)*d/2;
+    const edge=zoom*Math.hypot(x,y), hide=z<=0||edge>.988||u>width-6||v>height-6;
+    glow.hidden=hide;
+    if(!hide){glow.style.left=u+'px';glow.style.top=v+'px';}
+    if(hide||width<(shell.open?165:238)){
+      tag.hidden=true;leader.setAttribute('visibility','hidden');
+      return;
+    }
+    tag.hidden=false;
+    const w=tag.offsetWidth,h=tag.offsetHeight;
+    const gap=Math.min(66,width*.105);
+    const right=u+w+gap<width-2||(u-w-gap<2&&u<width*.5);
+    const dx=right?1:-1;
+    const horiz=right?Math.min(width-w-2,u+gap):Math.max(2,u-w-gap);
+    const above=v>h+gap*.84+5;
+    const vert=Math.min(height-h-1,above?v-h-gap*.84:v+gap*.84);
+    tag.style.transform='translate('+Math.round(horiz)+'px,'+Math.round(vert)+'px)';
+    const endX=right?horiz:horiz+w,endY=vert+h/2,elbow=endX-dx*gap*.34;
+    const sx=elbow-u,sy=endY-v,len=Math.hypot(sx,sy)||1;
+    const line='M'+(u+sx*10/len)+' '+(v+sy*10/len)+'L'+elbow+' '+endY+'H'+endX;
+    leader.removeAttribute('visibility');
+    for(const path of leader.children)path.setAttribute('d',line);
+  }
+  function draw(moving=false){
+    if(!camera||!ready||!current||figure.hidden)return;
+    const d=base.offsetWidth;
+    if(!d)return;
+    const full=Math.round(Math.min(1360,d*Math.min(3,Math.max(1.65,devicePixelRatio))));
+    const n=moving?Math.min(448,Math.round(d)):full;
+    if(base.width!==n)base.width=base.height=n;
+    if(points.width!==full)points.width=points.height=full;
+    if(texture)paint(n);else patches(n,moving);
+    plot.setTransform(1,0,0,1,0,0);plot.clearRect(0,0,full,full);
+    const r=full/2,px=full/d;
+    plot.save();plot.translate(r,r);
+    illuminate(r);
+    const radius=r*zoom;
+    plot.beginPath();
+    function line(meridian,angle){
+      let pen=false;
+      for(let a=meridian?-90:-180;a<=(meridian?90:180);a+=1.5){
+        const [x,y,z]=project((meridian?angle:a)*rad,(meridian?a:angle)*rad);
+        if(z<0){pen=false;continue;}
+        if(pen)plot.lineTo(x*radius,y*radius);else plot.moveTo(x*radius,y*radius);
+        pen=true;
+      }
+    }
+    for(let a=-180;a<180;a+=30)line(true,a);
+    for(let a=-60;a<=60;a+=30)line(false,a);
+    plot.strokeStyle='rgba(255,255,255,.56)';plot.lineWidth=.76*px;plot.stroke();
+    function circle(x,y,size,fill,stroke,width=1){
+      plot.beginPath();plot.arc(x*radius,y*radius,size*px,0,tau);
+      if(fill){plot.fillStyle=fill;plot.fill();}
+      if(stroke){plot.lineWidth=width*px;plot.strokeStyle=stroke;plot.stroke();}
+    }
+    const scale=Math.min(1,Math.max(.68,d/360));
+    for(const row of shown){
+      if(row===current)continue;
+      const [x,y,z]=project(row.lon*rad,row.lat*rad);
+      if(z>.035)circle(x,y,3.1*scale,'rgba(167,49,33,.82)','rgba(255,255,255,.88)',.8);
+    }
+    const [x,y,z]=project(current.lon*rad,current.lat*rad);
+    if(z>0){
+      circle(x,y,11.5*scale,'rgba(208,48,25,.14)','rgba(182,37,22,.8)',1.15);
+      circle(x,y,6.6*scale,'#d63320','#fff',2.15*scale);
+    }
+    plot.restore();
+    annotation(x,y,z,d);pixelSize=d;
+  }
+  function select(row,instant=false){
+    if(!row)return;
+    const changed=current!==row;
+    if(changed)current?.el.classList.remove('aim80');
+    current=row;row.el.classList.add('aim80');
+    figure.dataset.selected=row.id;
+    describe(row);
+    if(!changed&&!instant)return;
+    clear();
+    const goal=target(row);
+    if(instant||!ready||!camera||reduced.matches){
+      camera=goal;draw();return;
+    }
+    const start=camera, lon=wrap(goal[0]-start[0]), lat=goal[1]-start[1];
+    const distance=Math.hypot(lon,lat), duration=285+Math.min(distance*185,435);
+    if(distance<.003){camera=goal;draw();return;}
+    const when=performance.now();
+    function advance(time){
+      const t=Math.max(0,Math.min(1,(time-when)/duration));
+      const s=t*t*(3-2*t);
+      if(t>=1||reduced.matches){camera=goal;draw();return;}
+      camera=[start[0]+lon*s,start[1]+lat*s];draw(true);
+      frame=requestAnimationFrame(advance);
+    }
+    frame=requestAnimationFrame(advance);
+  }
+  function reset(rows, preferred){
+    shown=rows;figure.hidden=failed||!rows.length;
+    previous.disabled=next.disabled=rows.length<2;
+    if(!rows.length){
+      cancelAnimationFrame(frame);current?.el.classList.remove('aim80');
+      current=null;return;
+    }
+    select(preferred||rows[0],true);
+  }
+  function step(direction){
+    const row=shown[(shown.indexOf(current)+direction+shown.length)%shown.length];
+    if(row){choose(row);figure.querySelector('[data-step80]').textContent=row.link.getAttribute('aria-label');}
+  }
+  previous.addEventListener('click',()=>step(-1));
+  next.addEventListener('click',()=>step(1));
+  const trigger=figure.querySelector('[data-view80]'), enlarge=figure.querySelector('[data-full80]');
+  const host=figure.parentNode, anchor=figure.nextSibling;
+  const shell=root.querySelector('#dialog80').content.firstElementChild.cloneNode(true);
+  const viewer=shell.querySelector('.viewerbody80'), exit=shell.querySelector('[data-exit80]');
+  const resetView=shell.querySelector('[data-home80]'), smaller=shell.querySelector('[data-out80]');
+  const larger=shell.querySelector('[data-in80]'), sizeButton=shell.querySelector('[data-font80]');
+  const output=shell.querySelector('[data-scale80]');
+  let origin=null,scrollTop=0,dragged=false,finish=0,redraw=0;
+  const contacts=new Map();
+  const clear=()=>{cancelAnimationFrame(frame);cancelAnimationFrame(redraw);clearTimeout(finish);redraw=0;};
+  function quick(){
+    if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;draw(true);});
+    clearTimeout(finish);
+    finish=setTimeout(()=>{cancelAnimationFrame(redraw);redraw=0;draw();},125);
+  }
+  function zoomUI(){
+    output.value=Math.round(zoom*100)+'%';smaller.disabled=zoom<=1;larger.disabled=zoom>=4;
+  }
+  function changeZoom(value){
+    if(!shell.open)return;
+    const next=Math.max(1,Math.min(4,value));
+    if(next===zoom)return;
+    cancelAnimationFrame(frame);
+    const [a,b]=target(current);
+    zoom=next;zoomUI();
+    const [c,d]=target(current);
+    camera=[wrap(camera[0]+wrap(c-a)),clamp(camera[1]+d-b)];
+    quick();
+  }
+  function recenter(){
+    clear();zoom=1;zoomUI();select(current,true);
+  }
+  function open(button){
+    if(!ready||!current||shell.open||typeof shell.showModal!=='function')return;
+    clear();origin=button;scrollTop=window.scrollY;
+    if(!shell.isConnected)root.append(shell);
+    host.style.minHeight=host.offsetHeight+'px';
+    viewer.append(figure);
+    document.documentElement.classList.add('viewer80-open');
+    shell.showModal();zoomUI();select(current,true);
+    exit.focus({preventScroll:true});
+  }
+  function close(){
+    clear();contacts.clear();zoom=1;dragged=false;
+    host.insertBefore(figure,anchor);host.style.removeProperty('min-height');
+    document.documentElement.classList.remove('viewer80-open');
+    figure.classList.remove('moving80');
+    select(current,true);origin?.focus({preventScroll:true});origin=null;
+    if(Math.abs(scrollY-scrollTop)>1)window.scrollTo({top:scrollTop,behavior:'instant'});
+  }
+  trigger.addEventListener('click',e=>{
+    if(dragged&&e.detail){dragged=false;return;}
+    if(!shell.open)open(trigger);
+  });
+  trigger.addEventListener('dblclick',e=>{
+    if(!shell.open||dragged)return;
+    e.preventDefault();changeZoom(zoom<1.98?2:1);
+  });
+  enlarge.addEventListener('click',()=>open(enlarge));
+  exit.addEventListener('click',()=>shell.close());
+  shell.addEventListener('close',close);
+  sizeButton.addEventListener('click',()=>{
+    const large=shell.classList.toggle('large80');
+    sizeButton.setAttribute('aria-pressed',String(large));
+    sizeButton.title=large?'恢复文字大小':'放大地震信息文字';
+    sizeButton.setAttribute('aria-label',sizeButton.title);
+    sizeButton.querySelector('sup').textContent=large?'−':'+';
+  });
+  resetView.addEventListener('click',recenter);
+  smaller.addEventListener('click',()=>changeZoom(zoom/1.25));
+  larger.addEventListener('click',()=>changeZoom(zoom*1.25));
+  shell.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp')step(-1);
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown')step(1);
+    else if(e.key==='+'||e.key==='=')changeZoom(zoom*1.25);
+    else if(e.key==='-'||e.key==='_')changeZoom(zoom/1.25);
+    else if(e.key==='0'||e.key==='Home')recenter();
+    else return;
+    e.preventDefault();e.stopPropagation();
+  });
+  // The document always owns ordinary scrolling. The map receives wheel input
+  // only inside its own modal and never consumes browser zoom shortcuts.
+  stage.addEventListener('wheel',e=>{
+    if(!shell.open||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();changeZoom(zoom*Math.exp(-Math.sign(e.deltaY)*.15));
+  },{passive:false});
+  const clamp=p=>Math.min(Math.PI*.5,Math.max(-Math.PI*.5,p));
+  const span=()=>{
+    if(contacts.size!==2)return 0;
+    const [a,b]=contacts.values();return Math.hypot(a.x-b.x,a.y-b.y);
+  };
+  // Two-finger zoom may begin with a finger on the moving annotation.
+  // Preserve native links for taps. Suppress navigation only after a drag.
+  tag.addEventListener('click',e=>{
+    if(dragged&&e.detail){dragged=false;e.preventDefault();}
+  });
+  stage.addEventListener('pointerdown',e=>{
+    const onLabel=tag.contains(e.target);
+    if(!shell.open&&onLabel){dragged=false;return;}
+    if(!trigger.contains(e.target)&&!onLabel)return;
+    if(!ready||e.button!==0||(!shell.open&&e.pointerType==='touch'))return;
+    if(!contacts.size)dragged=false;
+    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    (onLabel?tag:trigger).setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',e=>{
+    const before=contacts.get(e.pointerId);
+    if(!before)return;
+    const dx=e.clientX-before.x,dy=e.clientY-before.y,old=span();
+    if(!dragged&&Math.hypot(dx,dy)<4&&!old)return;
+    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});dragged=true;
+    figure.classList.add('moving80');
+    cancelAnimationFrame(frame);
+    if(old){changeZoom(zoom*span()/old);return;}
+    const factor=2.5/(trigger.offsetWidth*zoom);
+    camera=[wrap(camera[0]-dx*factor),clamp(camera[1]+dy*factor)];
+    quick();
+  });
+  function end(e){
+    if(!contacts.delete(e.pointerId)||contacts.size)return;
+    figure.classList.remove('moving80');
+    if(dragged){clear();draw();}
+  }
+  for(const ev of ['pointercancel','lostpointercapture','pointerup'])stage.addEventListener(ev,end);
+  image.decoding='async';
+  image.onload=()=>{
+    if(image.naturalWidth!==image.naturalHeight*2||image.naturalWidth>4096){disable();return;}
+    if(location.protocol!=='file:'){
+      const source=document.createElement('canvas');
+      source.width=image.naturalWidth;source.height=image.naturalHeight;
+      try{
+        const ctx=source.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(image,0,0);
+        texture=ctx.getImageData(0,0,source.width,source.height).data;
+      }catch{texture=null;}
+      source.width=source.height=0;
+    }
+    ready=true;figure.hidden=!current;draw();figure.dataset.loaded='true';
+  };
+  image.onerror=disable;
+  image.src=root.dataset.texture;
+  function resize(){
+    if(!current||shell.open&&pixelSize===base.offsetWidth)return;
+    if(pixelSize!==base.offsetWidth||stageWidth!==stage.offsetWidth||stageHeight!==stage.offsetHeight){
+      if(!shell.open){clear();camera=target(current);}
+      draw();
+    }
+  }
+  if(window.ResizeObserver){
+    const observer=new ResizeObserver(resize);observer.observe(base);observer.observe(stage);
+  }
+  else window.addEventListener('resize',resize);
+  return {reset,select,link,current:()=>current};
+}
+(()=>{
+  const root=document.querySelector('.route-index .catalogue66, .route-history .directory80');
+  if(!root){
+    // Legacy reports have a root-level breadcrumb. Match it to an actual,
+    // recent visit in this tab, and only reuse local catalogue parameters.
+    const back=document.querySelector('.crumb a[href^="index.html?event="],body[class*="route-e-"] .crumb a[href="index.html"]');
+    if(!back)return;
+    try{
+      const id=new URL(back.href).searchParams.get('event')||location.pathname.split('/').pop().replace(/\.html$/,'');
+      const recent=JSON.parse(sessionStorage.getItem('rl-last-query')||'null');
+      if(recent?.id!==id||Date.now()-recent.at>3600000||recent.q.length>680)return;
+      const full=recent.route==='history',q=new URLSearchParams(recent.q);
+      const keys=full?['tz','q','sort','from','to','page','mag','year','kind']:['tz','q','sort','from','to','page','level','mechanism','product'];
+      for(const key of [...q.keys()])if(!keys.includes(key))q.delete(key);
+      q.set('event',id);
+      back.href=(full?'history.html?':'index.html?')+q.toString()+(full?'#case-':'#event-')+id;
+      if(full){
+        const text=[...back.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+        if(text)text.nodeValue='完整目录';
+      }
+    }catch{}
+    return;
+  }
+  const $=(s,scope=root)=>scope.querySelector(s);
+  const $$=(s,scope=root)=>[...scope.querySelectorAll(s)];
+  const shared=root.classList.contains('directory80'), full=root.dataset.scope==='full';
+  const list=$('#results66'), bar=$('.tools66'), results=$('[data-count]');
+  const refine=$('.refine66'), criteria=$('.criteria66'), dateBox=$('.dates66');
+  const after=$('[data-from]'), before=$('[data-to]'), error=$('[data-error]');
+  const query=$('[name=q]'), clearButton=$('[data-clear-q]'), chips=$('[data-chips]');
+  const sort=$('[data-sort]'), level=$('[data-level]'), mech=$('[data-mechanism]'), product=$('[data-filter]');
+  const year=$('[data-year80]'), status=$('[data-kind80]');
+  const filters=full?{q:query,mag:level,year,kind:status,sort}:{q:query,level,mechanism:mech,product,sort};
+  const defaults=Object.fromEntries(Object.entries(filters).map(([k,f])=>[k,f.value]));
+  const firstZone='cst', hint=query.placeholder;
+  const toHome=shared&&full?[...document.querySelectorAll('header .topnav a[href="index.html"]')]:[];
+  const more=$('[data-more]'), back=$('[data-back]'), pageSize=+list.dataset.pageSize||30;
+  const empty=$('[data-empty]'), updates=$('#updates79'), pagers=$('.paging80,.paging66');
+  const prefix=full?'case-':'event-';
+  const elsewhere=new Set(($('#other80')?.content.textContent||'').split(' ').filter(Boolean));
+  let zone=firstZone, lo='', hi='', kind='all', arrival='', page=1, lastOrder='';
+  let shown=[], selection=-1;
+  const iso=ms=>new Date(ms).toISOString();
+  const parseDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&iso(Date.parse(s)).slice(0,10)===s?s:'';
+  const monthEnd=m=>iso(Date.UTC(+m.slice(0,4),+m.slice(5),0)).slice(0,10);
+  const choice=f=>f&&f.value!=='all'?f.value:'';
+  function eventRow(el,i){
+    const d=el.dataset, link=$('.event-id',el);
+    return {...lookup77.record(d.entry,d.origin,d.magnitude,d.mw,d.search,zone),
+      el,link,i,stamp:$('time',el),kind:d.kind,mech:d.mech,tags:d.product.split(/\s+/),
+      lat:+d.lat,lon:+d.lon,name:$('h2',link).firstChild?.textContent||'',en:$('[lang=en]',link)?.textContent||''};
+  }
+  const rows=$$('[data-entry]',list).map(eventRow);
+  const active=updates?$$('[data-entry]',updates).map(eventRow):[];
+  const byId=new Map([...rows,...active].map(r=>[r.id,r]));
+  const atlas=shared?locator80(root,row=>atlas?.select(row)):null;
+  function updateTime(){
+    const label=zone==='utc'?'UTC':'北京时间', months=new Set();
+    if(shared){
+      const suffix=zone==='utc'?'?tz=utc':'';
+      $('.full80').href=(full?'index.html':'history.html')+suffix;
+      for(const a of toHome)a.href='index.html'+suffix;
+    }
+    for(const b of $$('[data-zone-choice]'))b.setAttribute('aria-pressed',String(b.dataset.zoneChoice===zone));
+    for(const r of [...rows,...active]){
+      const bj=iso(r.time+28800000);
+      r.shown=zone==='utc'?r.utc:bj;r.day=r.shown.slice(0,10);
+      if(r.kind!=='current'||!shared)months.add(r.day.slice(0,7));
+      $('span',r.stamp).textContent=r.day;$('b',r.stamp).textContent=r.shown.slice(11,19);
+      $('[data-zone]',r.el).textContent=label;
+      r.stamp.title=zone==='utc'?bj.slice(0,19).replace('T',' ')+' 北京时间':r.utc.slice(0,19).replace('T',' ')+' UTC';
+      const d=r.el.dataset;
+      const facts=shared?d.unit+' '+d.magnitude+(d.depth?'，深度 '+d.depth+' km':'')+'，':'';
+      r.link.setAttribute('aria-label',r.name+'，'+r.shown.slice(0,19).replace('T',' ')+' '+label+'，'+facts+'查看地震详情');
+    }
+    const group=$('.months66');group.replaceChildren();
+    for(const m of [...months].sort().reverse()){
+      const b=document.createElement('button');b.type='button';b.dataset.month=m;b.textContent=m;
+      b.addEventListener('click',()=>{lo=m+'-01';hi=monthEnd(m);closeDates(true);update();});
       group.append(b);
     }
   }
-  const timeline78=$('.timeline78'),tabs78=$('.tabs78');
-  if(tabs78){
-    tabs78.hidden=false;
-    $('.line78').append($('.utility66'));
-  }
-  function timeline(){
-    if(!timeline78)return;
-    const bins=new Map(),ns='http://www.w3.org/2000/svg';
-    for(const r of rows){
-      const key=r.day.slice(0,7);
-      if(!bins.has(key))bins.set(key,{total:0,big:0});
-      const b=bins.get(key);b.total++;if(r.magnitude>=7)b.big++;
-    }
-    if(!bins.size)return;
-    timeline78.hidden=false;
-    const keys=[...bins.keys()].sort(),from=keys[0].slice(0,4),to=keys.at(-1).slice(0,4);
-    const axis=$('.series78'),title=$('[data-period-view]');axis.replaceChildren();
-    const months=[],end=Date.parse(keys.at(-1)+'-01T00:00:00Z');
-    let t=new Date(keys[0]+'-01T00:00:00Z');
-    while(t.getTime()<=end&&months.length<240){months.push(t.toISOString().slice(0,7));t.setUTCMonth(t.getUTCMonth()+1);}
-    const max=Math.max(...[...bins.values()].map(b=>b.total),1);
-    axis.dataset.max78=String(max);
-    const selected=key=>lo===key+'-01'&&hi===monthEnd(key);
-    function show(msg){
-      const active=months.find(selected);
-      title.textContent=msg||(active?active+' · '+bins.get(active)?.total+' 场 · 再选清除':from+(to===from?'':' – '+to)+'  /  按月筛选');
-    }
-    for(const [i,key]of months.entries()){
-      const btn=document.createElement('button'),label=document.createElement('span');
-      const b=bins.get(key)||{total:0,big:0};btn.type='button';btn.dataset.bar78=key;
-      const msg=key+' · '+b.total+' 场 · 其中 '+b.big+' 场 M ≥ 7';
-      btn.setAttribute('aria-label',msg);btn.setAttribute('aria-pressed',String(selected(key)));
-      btn.disabled=!b.total;
-      const svg=document.createElementNS(ns,'svg');svg.setAttribute('aria-hidden','true');
-      svg.setAttribute('viewBox','0 0 24 64');svg.setAttribute('preserveAspectRatio','none');
-      function mark(n,start,cls){
-        if(!n)return;const rect=document.createElementNS(ns,'rect'),u=60/max;
-        for(const [k,v] of Object.entries({x:2.2,width:19.6,y:64-start*u,height:n*u,class:cls}))rect.setAttribute(k,String(v));
-        svg.append(rect);
-      }
-      mark(b.total-b.big,b.total-b.big,'regular78');mark(b.big,b.total,'major78');
-      btn.append(svg);
-      const mo=Number(key.slice(-2));
-      if(!i||mo===1||mo===7||i===months.length-1){
-        label.textContent=!i||mo===1?key.slice(0,4):mo+'月';
-        if(i===months.length-1&&mo!==1)label.className='last78';
-        if(!i||mo===1)label.classList.add('year78');
-        if(i===0||i===months.length-1||months.length-i>=3)btn.append(label);
-      }
-      btn.addEventListener('pointerenter',()=>show(msg));btn.addEventListener('pointerleave',()=>show());
-      btn.addEventListener('focus',()=>show(msg));btn.addEventListener('blur',()=>show());
-      btn.addEventListener('click',()=>{
-        if(selected(key))lo=hi='';
-        else{lo=key+'-01';hi=monthEnd(key);}
-        update();show();
-      });
-      axis.append(btn);
-    }
-    function refresh(){
-      for(const b of $$('[data-bar78]'))b.setAttribute('aria-pressed',String(selected(b.dataset.bar78)));
-      show();
-    }
-    timeline78.refresh=refresh;refresh();
-  }
-  // Persist just a same-site query in this tab. The event URL itself stays portable.
-  if(tabs78)list.addEventListener('click',event=>{
-    const item=event.target.closest('[data-entry]');if(!item||event.target.closest('[download]'))return;
-    try{sessionStorage.setItem('rl-last-query',JSON.stringify({id:item.dataset.entry,at:Date.now(),q:location.search,route:'index'}));}catch{}
-  },true);
-  const monthEnd = m => dateOf(Date.UTC(+m.slice(0,4),+m.slice(5),0)).slice(0,10);
-  // Parse numbers before removing punctuation. A magnitude is never matched by a date or event ID.
-  const index77=$('#search77');
-  let links77=[];
-  if(index77){
-    try{links77=JSON.parse(index77.content.textContent);}catch{}
-  }
-  function extra77(){
-    const card=$('.cross77');
-    if(!card)return;
-    card.replaceChildren();card.hidden=true;
-    if(!links77.length||(!query.value.trim()&&!lo&&!hi&&mag.value==='all')||
-       mech.value!=='all'||product.value!=='all'||kind!=='all')return;
-    const records=links77.map(([k,t,m,mw,words,label,done])=>({...lookup77.record(k,t,m,mw,words,zone),label,done}));
-    const tests=lookup77.termsFor(query.value,new Map(records.map(r=>[r.id,r])));
-    const more=records.filter(r=>(!lo||r.day>=lo)&&(!hi||r.day<=hi)&&(mag.value==='all'||r.magnitude>=+mag.value)&&tests.every(f=>f(r)));
-    if(!more.length)return;
-    more.sort((a,b)=>sort.value==='old'?a.time-b.time:sort.value==='size'?b.magnitude-a.magnitude||b.time-a.time:b.time-a.time);
-    const q=new URLSearchParams();if(query.value.trim())q.set('q',query.value.trim());
-    if(zone==='cst')q.set('tz','bj');
-    if(lo)q.set('from',lo);if(hi)q.set('to',hi);
-    if(mag.value!=='all')q.set('mag',String(Number(mag.value)));
-    if(sort.value==='old'||sort.value==='size')q.set('sort',sort.value);
-    const a=document.createElement('a');
-    a.href='history.html?'+q.toString();a.textContent='查看 2025–2026 年波形回放 · '+more.length+' 场 →';
-    card.append(a);
-    if(matches.length<5){
-      for(const r of more.slice(0,3)){
-        const x=document.createElement('a');x.href='events/'+r.id+'/index.html';
-        for(const [tag,t]of[['strong',r.label],['time',r.day],['span','M '+r.magnitude.toFixed(1)],['small',r.done+' ↗']]){
-          const el=document.createElement(tag);el.textContent=t;x.append(el);
-        }
-        card.append(x);
-      }
-    }
-    card.hidden=false;
-    if(!matches.length)empty.hidden=true;
-  }
-  function syncAddress(){
-    const url=new URL(location.href);
-    function put(key,value){
-      if(value)url.searchParams.set(key,value);
-      else url.searchParams.delete(key);
-    }
-    for(const [key,el] of Object.entries(filters))put(key,el.value!==defaults[key]?el.value:'');
-    put('tz',zone==='utc'?zone:''); put('kind',kind!=='all'?kind:'');
-    put('from',lo);put('to',hi);put('page',page>1?page:'');
-    put('event',arrival);put('pin','');
-    // Local preview tabs can keep history state even where the browser forbids rewriting file URLs.
-    if(location.protocol==='file:'){
-      try{history.replaceState({catalogue66:url.search},'');}catch{}
-    }else if(url.href!==location.href)history.replaceState(null,'',url);
-  }
-  function showFilters(){
-    removeQ.hidden=!query.value;$('kbd').hidden=!!query.value;
+  function updateChips(){
+    clearButton.hidden=!query.value;$('kbd').hidden=!!query.value;
     const month=lo&&hi&&lo.endsWith('-01')&&hi===monthEnd(lo.slice(0,7))?lo.slice(0,7):'';
     const period=(lo||hi)?month||(lo===hi?lo:(lo||'起始')+' 至 '+(hi||'至今')):'';
     $('[data-period]').textContent=month||(period?'日期范围':'发震日期');
@@ -904,26 +1215,64 @@ const lookup77=(()=>{
     function chip(label,reset){
       const b=document.createElement('button'),span=document.createElement('span');
       span.textContent=label;b.type='button';b.append(span);b.setAttribute('aria-label','移除 '+label);
-      b.addEventListener('click',()=>{reset();update();query.focus({preventScroll:true});});
-      chips.append(b);
+      b.addEventListener('click',()=>{reset();update();query.focus({preventScroll:true});});chips.append(b);
     }
     if(period)chip(period,()=>{lo='';hi='';});
-    for(const f of [mag,mech,product]){
-      const filtered=f.value!=='all';f.classList.toggle('active66',filtered);
-      if(filtered)chip(f.options[f.selectedIndex].textContent,()=>{f.value='all';});
+    for(const f of [level,mech,product,year,status]){
+      if(!f)continue;
+      f.classList.toggle('active66',!!choice(f));
+      if(choice(f))chip(f.options[f.selectedIndex].textContent,()=>{f.value='all';});
     }
-    for(const b of $$('[data-kind-choice]'))b.setAttribute('aria-pressed',String(b.dataset.kindChoice===kind));
     $('.selected66').hidden=!chips.childElementCount;
+    for(const b of $$('[data-kind-choice]'))b.setAttribute('aria-pressed',String(b.dataset.kindChoice===kind));
   }
-  let lastOrder='';
+  function save(){
+    const url=new URL(location.href);
+    const put=(k,v)=>v?url.searchParams.set(k,v):url.searchParams.delete(k);
+    for(const [k,f] of Object.entries(filters)){
+      const value=f.value===defaults[k]?'':f.value;
+      put(k,k==='mag'&&value?String(+value):value);
+    }
+    if(!full)put('kind',kind!=='all'?kind:'');
+    put('tz',zone==='utc'?'utc':url.searchParams.get('tz')==='bj'?'bj':'');
+    put('from',lo);put('to',hi);put('page',page>1?page:'');
+    put('event',arrival);put('pin','');
+    if(full&&arrival)url.hash='#case-'+arrival;
+    else if(url.hash.startsWith('#'+prefix)&&url.hash!=='#'+prefix+arrival)url.hash='';
+    if(location.protocol==='file:'){
+      try{history.replaceState({catalogue66:url.search},'');}catch{}
+    }else if(url.href!==location.href)history.replaceState(null,'',url);
+  }
+  function remember(row){
+    if(!row)return;
+    try{
+      const q=history.state?.catalogue66??location.search;
+      sessionStorage.setItem('rl-last-query',JSON.stringify({id:row.id,at:Date.now(),q,route:full?'history':'index'}));
+    }catch{}
+  }
+  function fullSearch(){
+    if(!shared||full)return;
+    const q=new URLSearchParams();
+    if(query.value.trim())q.set('q',query.value.trim());
+    if(lo)q.set('from',lo);
+    if(hi)q.set('to',hi);
+    if(choice(level))q.set('mag',String(+level.value));
+    if(sort.value!=='date')q.set('sort',sort.value);
+    if(zone==='utc')q.set('tz','utc');
+    $('[data-elsewhere]').href='history.html'+(q.toString()?'?'+q.toString():'');
+    $('.feedback80').hidden=!!shown.length;
+  }
+  function reset(){
+    for(const [k,f] of Object.entries(filters))f.value=defaults[k];
+    lo='';hi='';kind='all';
+  }
   function update(keep=false){
-    if(!keep){arrival='';page=1;}
-    highlight=-1;
-    const tests=lookup77.termsFor(query.value,lookup);
-    $('[data-active-name]').textContent='';
-    const dateOrder=sort.value==='old'?1:-1;
+    if(!keep){page=1;arrival='';}
+    selection=-1;$('[data-active-name]').textContent='';
+    const tests=lookup77.termsFor(query.value,byId);
+    const direction=sort.value==='old'?1:-1;
     if(lastOrder!==sort.value){
-      rows.sort((a,b)=>(sort.value==='size'?b.magnitude-a.magnitude:0)||dateOrder*(a.time-b.time)||a.i-b.i);
+      rows.sort((a,b)=>(sort.value==='size'?b.magnitude-a.magnitude:0)||direction*(a.time-b.time)||a.i-b.i);
       if(lastOrder||sort.value!=='date'){
         const fragment=document.createDocumentFragment();
         for(const r of rows)fragment.append(r.el);
@@ -931,19 +1280,24 @@ const lookup77=(()=>{
       }
       lastOrder=sort.value;
     }
-    matches=rows.filter(r=>
-      (kind==='all'||kind===r.kind||r.tags.includes(kind))&&(!lo||r.day>=lo)&&(!hi||r.day<=hi)&&
-      (mag.value==='all'||r.magnitude>=+mag.value)&&
-      (mech.value==='all'||r.mech===mech.value)&&
-      (product.value==='all'||r.tags.includes(product.value))&&tests.every(test=>test(r)));
-    const idx=matches.indexOf(lookup.get(arrival));
-    if(idx>=0)page=Math.floor(idx/pageSize)+1;
-    else arrival='';
+    let matches=rows.filter(r=>(kind==='all'||r.kind===kind)&&
+      (!lo||r.day>=lo)&&(!hi||r.day<=hi)&&(!choice(year)||r.day.startsWith(year.value))&&
+      (!choice(level)||r.magnitude>=+level.value)&&(!choice(mech)||r.mech===mech.value)&&
+      (!choice(product)||r.tags.includes(product.value))&&(!choice(status)||r.tags.includes(status.value))&&
+      tests.every(test=>test(r)));
+    const target=byId.get(arrival);
+    // A report link is authoritative even when its previous filters are stale.
+    if(target&&!matches.includes(target)&&!active.includes(target)){
+      const previous=sort.value;reset();sort.value=previous;
+      matches=rows.slice();
+    }
+    const index=matches.indexOf(target);
+    if(index>=0)page=Math.floor(index/pageSize)+1;
     const pages=Math.ceil(matches.length/pageSize);
     page=Math.max(1,Math.min(page,pages));
     shown=matches.slice((page-1)*pageSize,page*pageSize);
-    const visible=new Set(shown);
-    for(const r of rows){
+    const visible=new Set([...shown,...active]);
+    for(const r of [...rows,...active]){
       const hide=!visible.has(r);
       if(r.el.hidden!==hide)r.el.hidden=hide;
       if(!hide&&r.el.hasAttribute('data-lazy-dc')){
@@ -951,62 +1305,65 @@ const lookup77=(()=>{
         if(pic){pic.setAttribute('href',pic.dataset.dc);pic.removeAttribute('data-dc');}
         r.el.removeAttribute('data-lazy-dc');
       }
-      r.el.classList.toggle('arrival66',arrival===r.id);
+      r.el.classList.toggle('arrival66',r===target);
+      if(full)r.link.classList.toggle('marked77',r===target);
       r.el.classList.remove('key66');
     }
     empty.hidden=!!matches.length;
-    $('.fields66').hidden=!matches.length;
-    const tally=$('[data-count]');
-    tally.textContent=matches.length+' 场';
-    tally.title='匹配 '+matches.length+' 场，共 '+rows.length+' 场';
-    $('.paging66').hidden=pages<=1;
-    back.disabled=page<=1;more.disabled=page>=pages;
+    $('.fields80,.fields66').hidden=!shown.length&&!active.length;
+    results.textContent=matches.length+' 场';
+    results.title='匹配 '+matches.length+' 场，共 '+rows.length+' 场';
+    pagers.hidden=pages<=1;back.disabled=page<=1;more.disabled=page>=pages;
     $('[data-pages]').textContent=page+' / '+pages;
-    showFilters();syncAddress();extra77();timeline78?.refresh?.();
+    updateChips();save();fullSearch();
+    const selected=target||(keep&&visible.has(atlas?.current())?atlas?.current():null);
+    atlas?.reset([...active,...shown],selected);
   }
   function closeDates(focus=false){
     dateBox.open=false;
     if(focus)$('summary',dateBox).focus({preventScroll:true});
   }
   function applyDates(){
-    if(after.value&&before.value&&after.value>before.value){
-      $('[data-error]').hidden=false;before.focus();return;
-    }
-    lo=after.value;hi=before.value;
-    closeDates(true);update();
+    if(after.value&&before.value&&after.value>before.value){error.hidden=false;before.focus();return;}
+    lo=after.value;hi=before.value;closeDates(true);update();
   }
-  dateBox.addEventListener('toggle',()=>{
-    if(!dateBox.open)return;
-    after.value=lo;before.value=hi;$('[data-error]').hidden=true;
-  });
+  function expand(value){
+    refine.setAttribute('aria-expanded',String(value));criteria.classList.toggle('show66',value);
+    if(!value)closeDates();
+  }
+  if(shared){
+    $('.bar80').append(criteria,$('.selected66'));
+    root.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!e.defaultPrevented&&!dateBox.open&&criteria.classList.contains('show66')){
+        expand(false);refine.focus({preventScroll:true});
+      }
+    });
+  }
+  refine.addEventListener('click',()=>expand(refine.getAttribute('aria-expanded')!=='true'));
+  dateBox.addEventListener('toggle',()=>{if(dateBox.open){after.value=lo;before.value=hi;error.hidden=true;}});
   $('[data-done]').addEventListener('click',applyDates);
-  $('[data-period-reset]').addEventListener('click',()=>{
-    lo='';hi='';closeDates(true);update();
-  });
+  $('[data-period-reset]').addEventListener('click',()=>{lo='';hi='';closeDates(true);update();});
   for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
     if(dateBox.open&&!dateBox.contains(e.target))closeDates();
   });
   dateBox.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&dateBox.open){e.preventDefault();closeDates(true);}
+    if(e.key==='Escape'){e.preventDefault();closeDates(true);}
     else if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();applyDates();}
   });
   for(const b of $$('[data-zone-choice]'))b.addEventListener('click',()=>{
-    zone=b.dataset.zoneChoice;updateClocks();update(true);
+    zone=b.dataset.zoneChoice;updateTime();update(true);
   });
   for(const b of $$('[data-kind-choice]'))b.addEventListener('click',()=>{kind=b.dataset.kindChoice;update();});
   for(const b of $$('[data-reset]'))b.addEventListener('click',()=>{
-    for(const [k,el] of Object.entries(filters))el.value=defaults[k];
-    lo='';hi='';kind='all';closeDates();update();query.focus({preventScroll:true});
+    reset();closeDates();update();query.focus({preventScroll:true});
   });
   for(const b of [back,more])b.addEventListener('click',()=>{
     page+=b===back?-1:1;arrival='';update(true);
     list.scrollIntoView({block:'start'});shown[0]?.link.focus({preventScroll:true});
   });
-  for(const f of [mag,mech,product,sort])f.addEventListener('change',()=>update());
-  function clearQuery(){
-    query.value='';update();query.focus({preventScroll:true});
-  }
-  removeQ.addEventListener('click',clearQuery);
+  for(const f of Object.values(filters))if(f!==query)f.addEventListener('change',()=>update());
+  function clearQuery(){query.value='';update();query.focus({preventScroll:true});}
+  clearButton.addEventListener('click',clearQuery);
   query.addEventListener('input',e=>{if(!e.isComposing)update();});
   query.addEventListener('compositionend',()=>update());
   query.addEventListener('keydown',e=>{
@@ -1014,67 +1371,103 @@ const lookup77=(()=>{
     if(e.key==='Escape'){e.preventDefault();if(query.value)clearQuery();else query.blur();return;}
     if(!shown.length)return;
     if(e.key==='Enter'){
+      e.preventDefault();if(selection>=0||query.value.trim()||shown.length===1)shown[Math.max(0,selection)].link.click();
+    }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault();
-      if(highlight>=0||query.value.trim()||shown.length===1)shown[Math.max(0,highlight)].link.click();
-    }
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      e.preventDefault();
-      if(highlight>=0)shown[highlight].el.classList.remove('key66');
-      highlight=highlight<0?(e.key==='ArrowUp'?shown.length-1:0):(highlight+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length;
-      const r=shown[highlight];r.el.classList.add('key66');r.el.scrollIntoView({block:'nearest'});
-      $('[data-active-name]').textContent=r.link.getAttribute('aria-label');
+      if(selection>=0)shown[selection].el.classList.remove('key66');
+      selection=selection<0?(e.key==='ArrowUp'?shown.length-1:0):(selection+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length;
+      const r=shown[selection];r.el.classList.add('key66');r.el.scrollIntoView({block:'nearest'});
+      atlas?.select(r);$('[data-active-name]').textContent=r.link.getAttribute('aria-label');
     }
   });
   query.addEventListener('blur',()=>{
-    if(highlight>=0)shown[highlight].el.classList.remove('key66');
-    highlight=-1;
+    if(selection>=0)shown[selection].el.classList.remove('key66');
+    selection=-1;
   });
   document.addEventListener('keydown',e=>{
-    if(e.key!=='/'||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+    if(root.querySelector('.explorer80[open]')||e.key!=='/'||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
     e.preventDefault();closeDates();query.focus();query.select();
   });
-  // The location and report are native anchors. Empty space shares the report
-  // destination without intercepting product links, downloads or text selection.
-  list.addEventListener('click',e=>{
-    if(e.defaultPrevented||e.button||e.target.closest('a,button,input,select,summary')||getSelection()?.toString())return;
-    const row=e.target.closest('[data-entry]');
-    if(!row)return;
-    const link=lookup.get(row.dataset.entry).link;
-    if(e.ctrlKey||e.metaKey||e.shiftKey)window.open(link.href,'_blank','noopener');
-    else if(!e.altKey)link.click();
-  });
+  if(shared){
+    const pick=e=>byId.get(e.target.closest('[data-entry]')?.dataset.entry);
+    // Follow the row under a stationary pointer as the document scrolls.
+    // Neither a scroll listener nor the inline globe consumes wheel input.
+    let pointer=null,scrolled=0;
+    const hover=row=>{if(row&&row!==atlas?.current())atlas?.select(row);};
+    document.addEventListener('pointermove',e=>{
+      pointer=null;
+      if(e.pointerType==='touch'||e.buttons||!e.target.closest('.list80'))return;
+      pointer=[e.clientX,e.clientY];hover(pick(e));
+    },{passive:true});
+    document.addEventListener('keydown',()=>{pointer=null;},true);
+    document.addEventListener('pointerdown',()=>{pointer=null;},true);
+    document.addEventListener('pointerout',e=>{if(!e.relatedTarget)pointer=null;});
+    window.addEventListener('blur',()=>{pointer=null;});
+    window.addEventListener('scroll',()=>{
+      if(!pointer||scrolled)return;
+      scrolled=requestAnimationFrame(()=>{
+        scrolled=0;
+        if(!pointer||root.querySelector('.explorer80[open]'))return;
+        const target=document.elementFromPoint(...pointer);
+        if(target)hover(pick({target}));
+      });
+    },{passive:true});
+    root.addEventListener('focusin',e=>{const row=pick(e);if(row)atlas?.select(row);});
+    root.addEventListener('keydown',e=>{
+      if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||!['ArrowUp','ArrowDown'].includes(e.key))return;
+      const row=pick(e);if(!row)return;
+      const all=[...active,...shown],i=all.indexOf(row)+(e.key==='ArrowUp'?-1:1);
+      if(all[i]){e.preventDefault();all[i].link.focus();}
+    });
+    root.addEventListener('click',e=>{
+      const row=pick(e)||(e.target.closest('[data-open80],[data-go80],[data-pin80]')?atlas?.current():null);
+      if(!row||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      remember(row);
+    },true);
+  }else{
+    list.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button||e.target.closest('a,button,input,select,details')||getSelection()?.toString())return;
+      const row=e.target.closest('[data-entry]');if(!row)return;
+      const link=$('.event-id',row);
+      if(e.ctrlKey||e.metaKey||e.shiftKey)window.open(link.href,'_blank','noopener');else if(!e.altKey)link.click();
+    });
+  }
+  const thin=matchMedia('(max-width:480px)');
+  const responsive=()=>{
+    query.placeholder=thin.matches&&hint.startsWith('搜索地名')?'地名、日期或震级':hint;
+    for(const [i,opt]of [...sort.options].entries())opt.label=thin.matches?['最新','最早','震级'][i]:opt.textContent;
+  };
+  responsive();thin.addEventListener?.('change',responsive);
   function init(){
-    const thin=matchMedia('(max-width:400px)');
-    const hint=()=>{
-      query.placeholder=document.activeElement===query?
-        (thin.matches?'例如　西藏 2026 或 M≥7':'例如　西藏 2026-10　或　M≥7 GNSS'):
-        (thin.matches?'地名、日期、震级或事件号':'搜索地名、日期、震级或事件号');
-    };
-    const responsive=()=>{
-      hint();
-      for(const [i,opt] of [...sort.options].entries()){
-        opt.label=thin.matches?['最新','最早','震级'][i]:opt.textContent;
-      }
-    };
-    responsive();thin.addEventListener?.('change',responsive);
-    query.addEventListener('focus',hint);query.addEventListener('blur',hint);
     const p=location.protocol==='file:'&&history.state?.catalogue66!==undefined?
       new URLSearchParams(history.state.catalogue66):new URLSearchParams(location.search);
     for(const [k,el] of Object.entries(filters)){
-      el.value=p.get(k)||defaults[k];
-      if(!el.value)el.value=defaults[k];
+      let requested=p.get(k);
+      if(full&&k==='mag'&&requested)requested=Number(requested).toFixed(1);
+      el.value=requested||defaults[k];if(!el.value)el.value=defaults[k];
     }
     lo=parseDate(p.get('from')||'');hi=parseDate(p.get('to')||'');
     if(lo&&hi&&lo>hi){lo='';hi='';}
-    zone=p.get('tz')==='utc'?'utc':'cst';
+    zone=p.get('tz')==='utc'?'utc':p.get('tz')==='bj'?'cst':firstZone;
     kind=$$('[data-kind-choice]').some(b=>b.dataset.kindChoice===p.get('kind'))?p.get('kind'):'all';
-    arrival=lookup.has(p.get('event'))?p.get('event'):'';
+    const event=p.get('event')||p.get('pin')||(location.hash.startsWith('#'+prefix)?location.hash.slice(prefix.length+1):'');
+    if(!full&&elsewhere.has(event)){
+      const target=new URL('history.html',location.href);
+      target.searchParams.set('event',event);if(zone==='utc')target.searchParams.set('tz','utc');
+      target.hash='case-'+event;location.replace(target.href);return;
+    }
+    if(!full&&['grid','mechanism','ai'].includes(p.get('kind'))&&product.value==='all'){
+      product.value=p.get('kind');if(!product.value)product.value='all';
+    }
+    arrival=byId.has(event)||updates?.contains(document.getElementById(prefix+event))?event:'';
     page=Math.max(1,Math.trunc(Number(p.get('page')))||1);
-    bar.hidden=false;updateClocks();update(true); if(tabs78)root.classList.add('enhanced78');
-    if(arrival)requestAnimationFrame(()=>lookup.get(arrival)?.el.scrollIntoView({block:'nearest'}));
+    bar.hidden=false;updateTime();update(true);
+    if(arrival)requestAnimationFrame(()=>document.getElementById(prefix+arrival)?.scrollIntoView({block:'nearest'}));
+    else if(updates&&p.get('kind')==='current')updates.scrollIntoView({block:'start'});
   }
   init();
   window.addEventListener('pageshow',e=>{if(e.persisted)update(true);});
+  window.addEventListener('popstate',init);
 })();
 
 'use strict';
@@ -1248,7 +1641,7 @@ const lookup77=(()=>{
         for(const key of [...q.keys()])if(!keys.includes(key))q.delete(key);
         q.set('event',id);
         const back=report.querySelector('.crumb77 a[href="../../index.html"]');
-        if(back){back.href='../../index.html?'+q.toString()+'#event-'+id;back.textContent='返回地震目录';}
+        if(back){back.href='../../index.html?'+q.toString()+'#event-'+id;back.textContent='返回震源速报';}
         return;
       }
       for(const key of [...q.keys()])if(!['event','tz','q','sort','mag','from','to','page','year','kind'].includes(key))q.delete(key);
@@ -1264,4 +1657,89 @@ const lookup77=(()=>{
     const a=e.target.closest('.case77[data-key]');if(!a)return;
     try{sessionStorage.setItem('rl-last-query',JSON.stringify({id:a.dataset.key,at:Date.now(),q:location.search}));}catch{}
   });
+})();
+;(()=>{
+for(const host of document.querySelectorAll('.pred79')){
+  const sel=host.querySelector('[data-pick79]'), groups=[...host.querySelectorAll('[data-choice79]')];
+  if(!sel||groups.length<2||groups.length!==sel.options.length)continue;
+  const update=()=>groups.forEach(g=>{g.hidden=g.dataset.choice79!==sel.value;});
+  sel.addEventListener('change',update);sel.addEventListener('input',update);
+  sel.closest('label').hidden=false;update();
+  window.addEventListener('pageshow',update);
+}
+})();
+
+// Keep the document's native scrolling and normal browser zoom. No copy of a report or its figures.
+;(()=>{
+  const doc=document.documentElement, page=document.querySelector('main');
+  if(!page||!page.querySelector('.study77,.eventheader')||page.querySelector('.directory80'))return;
+  const crumb=page.querySelector('.crumb77,.crumb');
+  if(!crumb)return;
+  const tools=document.createElement('div');
+  tools.className='reading79';tools.setAttribute('role','group');tools.setAttribute('aria-label','阅读选项');
+  const make=(attr,label,icon,action)=>{
+     const btn=document.createElement('button');
+     btn.type='button';btn.dataset[attr]='';btn.title=label;btn.setAttribute('aria-label',label);
+     btn.textContent=icon;btn.addEventListener('click',action);tools.append(btn);return btn;
+  };
+  let level=0;
+  function scale(to){
+     level=Math.max(0,Math.min(3,to));
+     if(level)page.dataset.textScale=String(level);else delete page.dataset.textScale;
+     minus.disabled=!level;plus.disabled=level===3;
+     meter.textContent=['原字号','大一档','大两档','大三档'][level];
+  }
+  const minus=make('readerMinus','缩小正文字号','A−',()=>scale(level-1));
+  const plus=make('readerPlus','放大正文字号','A+',()=>scale(level+1));
+  const meter=document.createElement('span');meter.className='sr79';
+  meter.setAttribute('role','status');meter.setAttribute('aria-live','polite');tools.append(meter);
+  let focus=false,own=false;
+  function display(state){
+     focus=state;
+     doc.classList.toggle('focus79',state);
+     full.textContent=state?'退出全屏':'全屏';
+     full.setAttribute('aria-pressed',String(state));
+     full.setAttribute('aria-label',full.title=state?'退出全屏阅读':'全屏阅读本次地震');
+  }
+  async function leave(){
+     if(!focus)return;
+     display(false);
+     if(own&&document.fullscreenElement===doc)try{await document.exitFullscreen();}catch{}
+     own=false;
+  }
+  async function enter(){
+     if(focus){await leave();return;}
+     display(true);
+     if(!document.fullscreenElement && document.fullscreenEnabled&&doc.requestFullscreen){
+        try{await doc.requestFullscreen({navigationUI:'hide'});own=true;
+            if(!focus&&document.fullscreenElement===doc){await document.exitFullscreen();own=false;}
+        }catch{own=false;}
+     }
+  }
+  const full=make('readerFull','全屏阅读本次地震','全屏',enter);
+  full.setAttribute('aria-pressed','false');
+  const close=document.createElement('button');close.className='readerExit79';
+  close.type='button';close.textContent='退出全屏';close.setAttribute('aria-label','退出全屏阅读');
+  close.addEventListener('click',async()=>{await leave();full.focus({preventScroll:true});});
+  document.body.append(close);
+  document.addEventListener('fullscreenchange',()=>{if(own&&document.fullscreenElement!==doc){own=false;display(false);}});
+  document.addEventListener('keydown',e=>{
+     if(focus&&e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')){e.preventDefault();leave();}
+  });
+  window.addEventListener('pagehide',()=>{display(false);own=false;});
+  if('IntersectionObserver'in window){
+     const watcher=new IntersectionObserver(([x])=>close.classList.toggle('beyond79',!x.isIntersecting));
+     watcher.observe(full);
+  }else close.classList.add('beyond79');
+  crumb.classList.add('hasReader79');crumb.append(tools);scale(0);
+})();
+;(()=>{
+  const tech=document.querySelector('details#finite');
+  if(!tech)return;
+  const locate=()=>{
+    if(location.hash!=='#finite')return;
+    tech.open=true;
+    requestAnimationFrame(()=>tech.scrollIntoView({block:'start'}));
+  };
+  window.addEventListener('hashchange',locate);locate();
 })();

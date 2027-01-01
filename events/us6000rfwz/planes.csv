@@ -1,0 +1,5 @@
+﻿event,cut_s,plane,point_mechanism_admitted,slip_released,P_stations,point_median_vr_pct,finite_median_vr_pct,paired_median_gain_pp,gain_of_medians_pp,NE_n,SE_n,SW_n,NW_n,NE_gain_pp,SE_gain_pp,SW_gain_pp,NW_gain_pp,nx,nz,edge_moment_pct,peak_on_edge,shared_limits,plane_limits,USGS_preferred_product,USGS_version_utc,USGS_strike_deg,USGS_dip_deg,unsigned_normal_angle_deg
+us6000rfwz,900,NP1,1,0,25,71.548,77.704,4.704,6.157,5,4,5,11,7.718,4.21,2.715,4.231,31,11,15.054,0,,,us6000rfwz_1,2025-10-10T19:19:05.063Z,179.0,47.0,84.432
+us6000rfwz,900,NP2,1,0,25,71.548,77.206,3.968,5.658,5,4,5,11,5.42,3.206,-11.604,4.511,31,11,15.63,0,,point_competitive,us6000rfwz_1,2025-10-10T19:19:05.063Z,179.0,47.0,5.91
+us6000rfwz,1440,NP1,1,0,25,71.522,77.722,4.706,6.2,5,4,5,11,7.726,4.224,2.706,4.228,31,11,15.065,0,,,us6000rfwz_1,2025-10-10T19:19:05.063Z,179.0,47.0,84.407
+us6000rfwz,1440,NP2,1,0,25,71.522,77.203,3.974,5.681,5,4,5,11,5.426,3.224,-11.585,4.496,31,11,15.655,0,,point_competitive,us6000rfwz_1,2025-10-10T19:19:05.063Z,179.0,47.0,5.913

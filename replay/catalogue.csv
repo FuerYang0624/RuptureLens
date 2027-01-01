@@ -1,219 +1,219 @@
-﻿event,time_utc,agency_lat,agency_lon,agency_depth_km,magnitude,mag_type,region,place,route,status,wave_station_count,preferred_cut_s,wave_Mw,P_point_held_VR_pct,NP1_held_VR_pct,NP2_held_VR_pct,USGS_Mww_kagan_deg,waveforms,maximum_sector_turn_deg,station_set_review,P_comparison_status,P_usable,P_min_training
-us7000u8mq,2026-12-26T08:58:07.116Z,29.0843,105.6369,10,5.1,mb,印度至中国西南部,"0 km WNW of Yunjin, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000u727,2026-12-18T12:54:45.853Z,44.0264,147.6085,79.744,7.1,mww,日本至堪察加,"East of Hokkaido, Japan",priority,archive,,,,,,,,,,no_extra_network,unavailable,,
-us7000u61t,2026-12-13T21:13:20.863Z,35.8327,105.3882,10,5.4,mww,中国西北部,"75 km ENE of Dingxi, China",regional,archive,,,,,,,,,,no_extra_network,unavailable,,
-us6000uei4,2026-11-30T13:35:59.722Z,16.4652,-93.6344,127,6.8,mww,墨西哥及危地马拉,"3 km S of Nueva Palestina, Mexico",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000uee5,2026-11-30T03:07:41.209Z,51.8675,176.8881,10,7.4,mww,阿拉斯加及阿留申弧,"274 km ESE of Attu Station, Alaska",priority,archive,,,,,,,,,,no_extra_network,unavailable,,
-us6000uee1,2026-11-30T02:48:30.319Z,35.5373,76.5217,41.175,5.1,mww,印度至中国西南部,"72 km NNW of Thang, India",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000ue3p,2026-11-28T13:15:07.416Z,53.6813,157.9814,191,6.7,mww,日本至堪察加,"60 km NNW of Yelizovo, Russia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000ue1b,2026-11-28T01:17:42.716Z,22.257,101.7324,10,5.1,mww,缅甸及东南亚,"74 km NNW of Phôngsali, Laos",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000udef,2026-11-25T08:47:16.359Z,21.8308,121.4702,10,5.3,mww,中国台湾地区,"77 km ESE of Hengchun, Taiwan",margin_review,withheld,17,,,,,,33.974,,21.70769,no_extra_network,P_count,0,
-us6000ud3i,2026-11-24T01:32:41.994Z,27.8532,87.9299,10,5.3,mb,印度至中国西南部,"69 km WNW of Mangan, India",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000ucvm,2026-11-23T02:40:58.268Z,-13.6656,172.2494,598,6.5,mww,瓦努阿图群岛,Vanuatu region,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000ucrp,2026-11-22T09:08:27.855Z,43.4195,87.9841,10,5,mb,伊塞克湖至贝加尔湖,"52 km SE of Ürümqi, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000ucly,2026-11-21T10:45:33.233Z,37.2013,96.6192,10,5.7,mww,中国西北部,"239 km SW of Yanglong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000ucij,2026-11-21T09:42:08.666Z,-7.7539,127.5256,128.67,6.8,mww,巽他弧,"102 km NE of Lospalos, Timor Leste",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000ucfm,2026-11-21T00:09:21.792Z,-10.8742,-75.9785,125,6.7,mww,安第斯山系,"7 km NE of Carhuamayo, Peru",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000tymu,2026-11-16T21:11:20.406Z,-6.0351,131.5115,68,6.6,mww,巽他弧,"144 km WSW of Tual, Indonesia",global_trigger,solution,35,1440,6.649685178939794,,,,1.623,replay/us7000tymu.csv,4.42729,no_extra_network,P_count,8,5
-us7000tw8p,2026-11-05T16:56:26.175Z,35.6054,78.0343,85.287,5,mb,印度至中国西南部,"135 km ENE of Thang, India",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000tvtj,2026-11-03T21:34:08.404Z,39.2747,73.3699,10,5.2,mww,兴都库什及帕米尔,"99 km ESE of Kyzyl-Eshme, Kyrgyzstan",margin_review,withheld,19,,,,,,,,21.17109,no_extra_network,P_count,1,
-us7000ttis,2026-10-27T18:57:52.912Z,32.469,93.909,10,5.1,mww,印度至中国西南部,"206 km ENE of Nagqu, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u4ty,2026-10-25T11:25:57.039Z,32.4675,94.0105,7,5.9,mww,印度至中国西南部,"214 km ENE of Nagqu, China",regional,withheld,26,,,,,,16.4,,12.16457,no_extra_network,P_count,3,
-us6000u4tx,2026-10-25T11:24:13.959Z,32.3733,93.863,10,5,mb,印度至中国西南部,"197 km ENE of Nagqu, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u4r9,2026-10-25T02:09:22.321Z,27.8093,139.7102,475,6.5,mww,关岛至日本,"Bonin Islands, Japan region",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000u4lg,2026-10-24T08:39:53.065Z,32.539,94.0081,10,5.3,mb,印度至中国西南部,"218 km ENE of Nagqu, China",regional,withheld,14,,,,,,,,9.0727,no_extra_network,P_count,0,
-us6000u4j2,2026-10-24T02:31:28.777Z,-14.0046,165.5475,16,6.8,mww,瓦努阿图群岛,"200 km NW of Port-Olry, Vanuatu",global_trigger,withheld,35,,,,,,21.357,,11.80634,no_extra_network,P_sectors,11,0
-us6000u4gs,2026-10-23T20:58:01.497Z,23.7912,121.9786,10,5,mb,中国台湾地区,"43 km ESE of Hualien City, Taiwan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u45j,2026-10-22T18:06:43.845Z,32.3865,94.0527,10,5,mb,印度至中国西南部,"213 km ENE of Nagqu, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u44n,2026-10-22T15:12:04.407Z,32.4058,93.8437,10,5.2,mb,印度至中国西南部,"197 km ENE of Nagqu, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000u43g,2026-10-22T14:33:40.350Z,32.366,93.7792,18,7,mww,印度至中国西南部,"190 km ENE of Nagqu, China",priority,archive,,,,,,,,,,no_extra_network,unavailable,,
-us6000u3ka,2026-10-20T06:41:23.230Z,37.8278,95.6513,10,5.1,mb,中国西北部,"266 km WSW of Yanglong, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u3c7,2026-10-19T10:57:07.571Z,31.8166,104.5592,10,5,mb,印度至中国西南部,"15 km WNW of Jiangyou, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000u2mq,2026-10-16T03:35:32.092Z,52.0153,157.133,135,6.9,mww,日本至堪察加,"72 km NE of Ozernovskiy, Russia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000u214,2026-10-13T12:23:07.141Z,-0.346,-19.3913,10,6.8,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,29,,,43.984,39.668,30.879,12.564,,7.02895,no_extra_network,compared,17,
-us6000u1z5,2026-10-13T05:44:41.603Z,-0.5314,-19.122,10,6.7,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,19,,,,,,,,5.11342,no_extra_network,P_count,8,5
-us6000u19w,2026-10-09T20:25:38.424Z,7.676,-81.4515,10,6.6,mww,中美洲,"13 km WSW of Río Grande, Panama",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000u18k,2026-10-09T17:56:05.534Z,7.5803,-80.7906,10,7.7,mww,中美洲,"15 km WSW of Pitaloza Arriba, Panama",priority,withheld,66,,,,,,5.475,,16.47216,no_extra_network,P_training,19,7
-us6000u0hz,2026-10-06T16:53:12.828Z,30.0758,79.5747,19.552,5,mb,印度至中国西南部,"32 km NW of Bāgeshwar, India",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tzwg,2026-10-06T13:11:22.940Z,4.8423,118.7737,10,5,mww,婆罗洲及苏拉威西,"43 km NNE of Semporna, Malaysia",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000txql,2026-09-25T23:57:33.339Z,28.5296,104.61,10,5,mb,印度至中国西南部,"13 km NW of Xunchang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000txpi,2026-09-25T21:23:03.906Z,-21.3128,168.5544,10,6.7,mww,瓦努阿图群岛,"74 km ENE of Tadine, New Caledonia",global_trigger,solution,36,1440,6.650608177051674,,,,18.612,replay/us6000txpi.csv,20.27386,no_extra_network,P_sectors,13,0
-us6000txpf,2026-09-25T21:01:27.491Z,28.5408,104.6521,10,5,mb,印度至中国西南部,"11 km NNW of Xunchang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000ti1p,2026-09-17T14:19:52.234Z,52.8796,-171.3965,98,6.5,mww,阿拉斯加及阿留申弧,"170 km W of Nikolski, Alaska",global_trigger,withheld,49,,,,,,24.692,,8.70128,no_extra_network,unavailable,,
-us7000ths9,2026-09-16T05:52:03.085Z,37.7271,95.4934,10,5,mb,中国西北部,"279 km SSE of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000tgrk,2026-09-11T21:23:55.838Z,-5.0312,106.8889,372,6.5,mww,巽他弧,"121 km NNE of Teluknaga, Indonesia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000te21,2026-09-03T17:04:40.734Z,37.7925,95.4663,10,5.1,mww,中国西北部,"272 km SSE of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000tdw6,2026-09-03T11:39:42.108Z,31.8509,104.5554,10,5.5,mb,印度至中国西南部,"17 km WNW of Jiangyou, China",regional,withheld,9,,,,,,,,91.98658,no_extra_network,unavailable,,
-us7000tdv4,2026-09-03T08:16:36.404Z,31.3933,80.3486,10,5.1,mb,印度至中国西南部,"119 km NE of Joshīmath, India",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000tcht,2026-08-28T05:13:35.089Z,29.304,105.2207,10,5,mb,印度至中国西南部,"22 km NW of Fuji, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tnbm,2026-08-25T07:00:09.830Z,22.6063,121.6435,9.82,5.5,mww,中国台湾地区,"114 km NE of Hengchun, Taiwan",margin_review,withheld,18,,,,,,22.332,,27.49006,no_extra_network,P_count,6,1
-us6000tm81,2026-08-20T18:00:18.508Z,-14.6324,-73.6403,99,6.7,mww,安第斯山系,"35 km ENE of Tambo, Peru",global_trigger,withheld,36,,,,,,8.341,,7.53666,no_extra_network,unavailable,,
-us6000tm2y,2026-08-20T09:49:47.985Z,37.793,95.5387,10,5,mww,中国西北部,"273 km SSE of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tlrj,2026-08-18T21:36:27.996Z,37.8363,95.5446,6,5.6,mww,中国西北部,"269 km SSE of Dunhuang, China",regional,withheld,23,,,,,,29.116,,16.70971,no_extra_network,P_count,4,
-us6000tkyk,2026-08-15T10:54:51.798Z,2.9863,98.9853,175,6.9,mww,安达曼群岛至苏门答腊,"9 km WNW of Pematangsiantar, Indonesia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000tkt2,2026-08-14T21:58:21.561Z,-8.3358,121.3446,10,7.8,mww,巽他弧,"66 km NNW of Ende, Indonesia",priority,withheld,52,,,,,,21.056,,46.44491,no_extra_network,unavailable,,
-us6000tkci,2026-08-13T00:35:19.456Z,36.7791,74.3773,66.268,5.1,mww,兴都库什及帕米尔,"58 km NNW of Barishal, Pakistan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tjl2,2026-08-10T12:34:28.828Z,4.8601,-76.2558,116.13,7.4,mww,安第斯山系,"4 km SSW of San José del Palmar, Colombia",priority,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000tivz,2026-08-07T05:08:30.221Z,28.4238,104.722,10,5.1,mb,印度至中国西南部,"3 km SSE of Xunchang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000ti9w,2026-08-05T10:06:09.610Z,28.9711,94.7507,10,5,mb,印度至中国西南部,"61 km NE of Shi Yomi, India",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000thn0,2026-08-02T18:21:45.760Z,28.5301,104.7446,10,5,mww,印度至中国西南部,"8 km NNE of Xunchang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tgbk,2026-07-28T08:04:09.517Z,35.3948,99.5669,10,5.1,mb,中国西北部,"191 km NW of Oula Xiuma, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tgb9,2026-07-28T07:27:14.658Z,32.6177,130.6601,8,6.8,mww,日本西南部及琉球群岛,"The 2026 Kumamoto Region, Japan Earthquake",global_trigger,withheld,32,,,39.279,31.353,31.256,13.251,,9.99886,no_extra_network,compared,21,
-us6000tga9,2026-07-28T03:34:05.633Z,35.4257,99.5723,10,5.8,mww,中国西北部,"193 km NW of Oula Xiuma, China",regional,withheld,24,,,,,,23.083,,15.51698,no_extra_network,P_count,1,
-us6000tga6,2026-07-28T03:16:08.805Z,35.4075,99.5465,10,5.7,mww,中国西北部,"193 km NW of Oula Xiuma, China",regional,withheld,22,,,,,,5.536,,14.04049,no_extra_network,P_count,4,
-us7000t25s,2026-07-21T11:43:07.500Z,23.1288,101.4266,10,5.2,mww,印度至中国西南部,"59 km NE of Simao, China",regional,withheld,10,,,,,,75.786,,12.23463,no_extra_network,P_count,0,
-us7000t1bu,2026-07-17T14:48:39.881Z,14.571,-92.9624,22,7.3,mww,墨西哥及危地马拉,"60 km WSW of Puerto Madero, Mexico",priority,solution,63,1440,7.245063913491197,,,,10.833,replay/us7000t1bu.csv,2.64378,no_extra_network,P_training,15,4
-us7000sz3z,2026-07-08T23:44:14.152Z,28.5835,104.7181,10,5,mww,印度至中国西南部,"14 km N of Xunchang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000taui,2026-07-08T02:08:48.520Z,28.5603,104.793,10,5,mww,印度至中国西南部,"12 km W of Changning, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000tatd,2026-07-07T22:12:29.809Z,28.6236,104.7307,10,5,mww,印度至中国西南部,"17 km SSE of Yibin, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000taaa,2026-07-05T15:30:13.662Z,31.5778,104.0599,10,5,mb,印度至中国西南部,"30 km NNW of Mianzhu, Deyang, Sichuan, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000t9bg,2026-06-30T23:44:54.898Z,37.7819,95.4116,10,5.3,mww,中国西北部,"272 km SSE of Dunhuang, China",regional,withheld,9,,,,,,,,21.81474,no_extra_network,P_count,0,
-us6000t8ux,2026-06-28T19:09:03.942Z,16.5259,119.2294,10,5.1,mww,菲律宾群岛,"66 km WNW of Catuday, Philippines",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000t8u3,2026-06-28T16:12:08.932Z,28.6237,104.8654,10,5.2,mww,印度至中国西南部,"7 km NW of Changning, China",regional,withheld,20,,,,,,40.445,,19.83672,no_extra_network,P_count,6,2
-us6000t8ec,2026-06-26T11:34:41.463Z,5.2867,125.0719,42,6.5,mww,菲律宾群岛,"44 km SW of Balangonan, Philippines",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000t7zq,2026-06-24T22:30:12.962Z,40.2563,142.1794,34,6.9,mww,日本至堪察加,"35 km ENE of Noda, Japan",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000t7zp,2026-06-24T22:05:04.053Z,10.5955,-67.2205,10,7.5,mww,加勒比地区,"20 km W of Catia La Mar, Venezuela",priority,withheld,59,,,,,,,,2.77294,no_extra_network,P_training,17,6
-us6000t7zc,2026-06-24T22:04:31.806Z,10.3713,-68.5564,10,7.2,mww,加勒比地区,"20 km E of San Felipe, Venezuela",priority,withheld,47,,,,,,19.262,,2.87251,no_extra_network,P_count,2,
-us6000t7rx,2026-06-24T02:04:49.732Z,16.4369,119.2298,10,5,mww,菲律宾群岛,"63 km WNW of Catuday, Philippines",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000t7ll,2026-06-23T15:29:03.334Z,37.8448,95.3393,13.921,5.2,mww,中国西北部,"263 km SSE of Dunhuang, China",regional,withheld,17,,,,,,,,18.50367,no_extra_network,P_count,2,
-us7000sui3,2026-06-19T06:52:32.241Z,52.7969,160.6867,14,6.6,mww,日本至堪察加,"141 km ESE of Petropavlovsk-Kamchatsky, Russia",global_trigger,withheld,39,,,63.75,61.064,60.021,6.02,,8.80379,no_extra_network,compared,23,
-us7000stti,2026-06-17T18:56:57.971Z,-0.5843,-20.048,10,6.6,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,33,,,56.164,47.721,49.121,19.6,,8.11348,no_extra_network,compared,23,
-us7000stn8,2026-06-17T14:20:04.067Z,37.8928,95.6501,10,5.2,mb,中国西北部,"263 km WSW of Yanglong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000stdb,2026-06-16T11:14:17.518Z,37.8793,95.4636,10,5,mb,中国西北部,"262 km SSE of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000stcs,2026-06-16T09:45:26.194Z,37.7544,95.2738,10,5.4,mb,中国西北部,"272 km S of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000std2,2026-06-16T09:42:35.153Z,38.0024,95.3869,10,5.1,mb,中国西北部,"247 km SSE of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000stbz,2026-06-16T09:06:55.517Z,37.888,95.4919,10,6.3,mww,中国西北部,"262 km SSE of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000st95,2026-06-16T03:27:44.276Z,-1.1735,120.125,11,6.7,mww,婆罗洲及苏拉威西,"40 km SE of Palu, Indonesia",global_trigger,withheld,45,,,43.627,34.65,31.896,5.176,,14.28885,no_extra_network,compared,30,
-us7000srcg,2026-06-08T00:55:12.546Z,5.4747,125.2173,75.065,6.5,mb,菲律宾群岛,"18 km SW of Balangonan, Philippines",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000srb1,2026-06-07T23:37:41.970Z,5.5994,125.056,56.991,7.8,mww,菲律宾群岛,"25 km SW of Kablalan, Philippines",priority,solution,59,1440,7.739918312268061,56.449,57.683,55.552,2.803,replay/us7000srb1.csv,4.01812,no_extra_network,compared,31,
-us7000sr9j,2026-06-07T17:36:43.343Z,27.556,89.7511,34,5.6,mww,印度至中国西南部,"13 km WSW of Punākha, Bhutan",margin_review,withheld,25,,,,,,16.234,,4.87256,no_extra_network,P_count,3,
-us7000sp82,2026-05-29T06:55:52.805Z,42.0884,88.3186,10,5.2,mb,伊塞克湖至贝加尔湖,"118 km SW of Turpan, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000t04s,2026-05-25T21:52:20.140Z,-22.3667,-68.6013,109,6.9,mww,安第斯山系,"34 km ENE of Calama, Chile",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000sz1d,2026-05-20T17:43:01.865Z,-55.9978,-122.2979,10,6.6,mww,太平洋东南部及南极海域,southern East Pacific Rise,global_trigger,withheld,27,,,15.754,17.202,18.28,22.242,,4.06188,no_extra_network,compared,15,
-us6000syik,2026-05-18T13:44:26.019Z,24.4416,109.2566,10,5.1,mww,亚洲东部,"20 km NW of Liuzhou, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000sye4,2026-05-17T16:21:06.177Z,24.4295,109.2354,10,5,mww,亚洲东部,"20 km NW of Liuzhou, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000sxwq,2026-05-15T11:22:01.646Z,38.9352,142.1579,42,6.7,mww,日本至堪察加,"41 km ESE of Ōfunato, Japan",global_trigger,solution,45,1440,6.676150021447075,55.498,54.514,54.74,3.311,replay/us6000sxwq.csv,11.90803,no_extra_network,compared,24,
-us6000sx3h,2026-05-12T06:53:32.163Z,23.2462,121.531,23.172,5.1,mww,中国台湾地区,"81 km S of Hualien City, Taiwan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000shy4,2026-05-03T10:00:34.627Z,42.1818,88.1975,10,5.1,mb,伊塞克湖至贝加尔湖,"117 km SW of Turpan, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000shjp,2026-05-01T12:39:55.952Z,24.8743,122.0444,103,5.8,mww,中国台湾地区,"32 km ENE of Yilan, Taiwan",margin_review,withheld,21,,,,,,4.604,,6.96373,no_extra_network,unavailable,,
-us6000sri7,2026-04-20T07:52:58.908Z,39.971,143.0592,25,7.4,mww,日本至堪察加,"102 km ENE of Miyako, Japan",priority,solution,53,1440,7.389579786470701,40.776,60.364,61.76,17.906,replay/us6000sri7.csv,5.41248,no_extra_network,compared,26,
-us6000smlu,2026-04-04T17:14:59.583Z,24.0134,121.6249,36.85,5.2,mww,中国台湾地区,"4 km NNE of Hualien City, Taiwan",margin_review,withheld,9,,,,,,18.568,,12.59269,no_extra_network,unavailable,,
-us6000slyj,2026-04-02T07:39:11.287Z,43.225,87.7633,10,5.1,mb,伊塞克湖至贝加尔湖,"65 km SSE of Ürümqi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000slss,2026-04-01T22:48:13.063Z,1.0931,126.2354,35,7.4,mww,婆罗洲及苏拉威西,"129 km ESE of Bitung, Indonesia",priority,solution,51,1440,7.36527825115659,78.27,73.399,73.733,13.138,replay/us6000slss.csv,3.05869,no_extra_network,compared,24,
-us7000s8q0,2026-03-30T08:44:13.780Z,-15.2865,167.5825,120.628,7.3,mww,瓦努阿图群岛,"51 km ENE of Luganville, Vanuatu",priority,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000s817,2026-03-27T04:52:57.950Z,36.6041,74.3996,10,5,mb,兴都库什及帕米尔,"41 km NW of Barishal, Pakistan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000s812,2026-03-27T04:40:09.839Z,36.7245,74.4939,10,5,mb,兴都库什及帕米尔,"48 km NNW of Barishal, Pakistan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000s7xx,2026-03-26T21:02:57.437Z,36.5841,74.3994,10,5.1,mww,兴都库什及帕米尔,"39 km NW of Barishal, Pakistan",margin_review,withheld,15,,,,,,22.902,,61.55384,no_extra_network,unavailable,,
-us7000s7u4,2026-03-26T14:18:51.927Z,39.4377,143.3826,16,6.5,mww,日本至堪察加,"123 km E of Yamada, Japan",global_trigger,withheld,32,,,,,,9.209,,10.15077,no_extra_network,P_training,21,7
-us7000s789,2026-03-24T04:37:51.627Z,-18.5387,-175.4763,234,7.5,mww,克马德克至萨摩亚,"158 km W of Neiafu, Tonga",priority,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000si5l,2026-03-21T12:16:46.629Z,23.8601,-45.7987,10,6.6,mww,大西洋,northern Mid-Atlantic Ridge,global_trigger,solution,36,1440,6.69043031539323,2.413,-4.108,-1.962,18.391,replay/us6000si5l.csv,1.11745,no_extra_network,compared,21,
-us6000shlp,2026-03-20T00:22:04.661Z,-61.1875,-56.4033,21,6.5,mww,南安的列斯地区,South Shetland Islands,global_trigger,withheld,31,,,,,,15.442,,14.03523,no_extra_network,unavailable,,
-us6000sftk,2026-03-12T12:14:13.809Z,23.7234,121.5932,30.33,5.1,mww,中国台湾地区,"28 km S of Hualien City, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000s2nf,2026-03-06T21:44:46.840Z,43.761,86.4216,10,5.2,mb,伊塞克湖至贝加尔湖,"67 km SSE of Shihezi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000s24t,2026-03-05T00:15:42.098Z,43.7236,86.4689,10,5,mb,伊塞克湖至贝加尔湖,"73 km SSE of Shihezi, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000sasz,2026-02-22T16:57:46.738Z,6.8541,116.2942,629,7.1,mww,婆罗洲及苏拉威西,"57 km NNW of Kota Belud, Malaysia",priority,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000sa5f,2026-02-19T09:09:14.321Z,42.1906,80.5811,10,5,mb,中国西北部,"114 km NNE of Aksu, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000rs2q,2026-01-26T06:56:02.049Z,34.0108,103.2909,10,5.5,mww,中国西北部,"9 km SE of Dianga, China",regional,withheld,26,,,,,,7.639,,9.29008,no_extra_network,P_count,3,
-us7000rqjl,2026-01-19T11:32:06.410Z,27.1457,103.42,10,5.2,mww,印度至中国西南部,"34 km WSW of Zhaotong, China",regional,withheld,20,,,,,,26.528,,64.74058,no_extra_network,P_count,0,
-us7000rqik,2026-01-19T06:21:10.336Z,36.7225,74.4411,23,5.6,mww,兴都库什及帕米尔,"49 km NNW of Barishal, Pakistan",margin_review,withheld,24,,,,,,40.43,,22.27278,no_extra_network,P_training,12,6
-us7000rpqr,2026-01-14T23:18:18.005Z,37.5943,95.1589,10,5,mb,中国西北部,"288 km S of Dunhuang, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000rnjd,2026-01-08T21:14:18.879Z,38.3535,73.3517,133.557,5.4,mww,兴都库什及帕米尔,"57 km WNW of Murghob, Tajikistan",margin_review,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000rng1,2026-01-08T17:00:00.771Z,37.3514,74.5557,49.612,5.1,mww,兴都库什及帕米尔,"104 km SSE of Murghob, Tajikistan",margin_review,withheld,15,,,,,,,,6.71581,no_extra_network,P_count,0,
-us7000rmzt,2026-01-06T19:17:09.625Z,37.2224,74.5969,10,5,mww,兴都库什及帕米尔,"100 km N of Barishal, Pakistan",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000rme5,2026-01-04T08:30:06.436Z,42.3397,84.9827,10,5,mb,伊塞克湖至贝加尔湖,"116 km WSW of Baluntaicun, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000rm3k,2026-01-02T13:58:15.741Z,16.798,-99.3939,18,6.5,mww,墨西哥及危地马拉,"0 km W of San Marcos, Mexico",global_trigger,withheld,32,,,,,,15.618,,6.12045,no_extra_network,P_count,4,
-us7000rl2n,2025-12-27T15:05:55.388Z,24.6841,122.0354,63,6.6,mww,中国台湾地区,"29 km ESE of Yilan, Taiwan",global_trigger,solution,39,1440,6.622879954788552,67.443,50.976,51.562,12.211,replay/us7000rl2n.csv,5.37553,no_extra_network,compared,19,
-us7000rkjm,2025-12-24T09:47:06.669Z,22.8982,121.2494,8,6,mww,中国台湾地区,"2025 Taitung, Taiwan Earthquake",margin_review,withheld,21,,,,,,55.244,,24.13366,no_extra_network,P_count,5,0
-us6000rwgh,2025-12-22T10:31:27.918Z,-5.7036,145.5368,107,6.5,mww,新几内亚,"45 km NNE of Goroka, Papua New Guinea",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000ruc4,2025-12-12T02:44:12.841Z,40.8899,142.8131,19,6.7,mww,日本至堪察加,"117 km NE of Kuji, Japan",global_trigger,withheld,33,,,,,,2.763,,4.21552,no_extra_network,P_training,12,6
-us6000ru41,2025-12-11T11:59:21.849Z,32.9472,88.6555,10,5.1,mb,印度至中国西南部,western Xizang,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000rtie,2025-12-08T21:52:41.325Z,40.9761,143.1504,19,6.6,mww,日本至堪察加,"129 km S of Honchō, Japan",global_trigger,withheld,23,,,,,,8.117,,18.72824,no_extra_network,unavailable,,
-us6000rtdt,2025-12-08T14:15:09.896Z,40.9984,142.1836,40.72,7.6,mww,日本至堪察加,"2025 Aomori Prefecture, Japan Earthquake",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000rtcw,2025-12-08T11:24:54.434Z,23.8315,121.7444,10,5.2,mww,中国台湾地区,"21 km SE of Hualien City, Taiwan",margin_review,withheld,14,,,,,,72.958,,11.40015,no_extra_network,P_count,0,
-us6000rsy1,2025-12-06T20:41:49.288Z,60.3127,-139.5412,10.317,7,mww,阿拉斯加东南部至华盛顿州,2025 Hubbard Glacier Earthquake,priority,solution,64,1440,6.949319249970994,48.406,48.663,45.848,4.992,replay/us6000rsy1.csv,2.2637,no_extra_network,compared,38,
-us7000rfgy,2025-12-04T07:44:06.341Z,41.0099,78.4441,9,5.8,mww,中国西北部,"136 km NNW of Tumxuk, China",regional,withheld,25,,,,,,12.572,,7.87029,no_extra_network,P_training,12,7
-us6000rmjr,2025-11-10T05:00:48.113Z,23.1183,120.6686,10,5.1,mb,中国台湾地区,"21 km E of Yujing, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000rmea,2025-11-09T08:03:39.367Z,39.485,143.3782,18,6.8,mww,日本至堪察加,"122 km E of Yamada, Japan",global_trigger,solution,49,1440,6.69373560681568,50.017,50.281,50.712,5.043,replay/us6000rmea.csv,5.34358,no_extra_network,compared,24,
-us6000rjq8,2025-10-27T12:38:40.364Z,16.5419,-59.5574,9,6.5,mww,加勒比地区,"164 km E of Beauséjour, Guadeloupe",global_trigger,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000rjf6,2025-10-25T11:45:23.099Z,43.0876,130.9954,561.251,5.2,mb,亚洲东部,"40 km NW of Slavyanka, Russia",regional,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000rgi0,2025-10-11T03:18:16.154Z,27.0929,103.5002,10,5.2,mb,印度至中国西南部,"32 km SW of Zhaotong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000rgf4,2025-10-10T20:29:20.075Z,-60.1875,-61.8164,5.639,7.6,mww,南安的列斯地区,Drake Passage,priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000rg2r,2025-10-10T11:12:05.407Z,7.2127,126.6578,47,6.7,mww,菲律宾群岛,"12 km SE of Santiago, Philippines",global_trigger,withheld,38,,,65.762,54.586,54.621,21.899,,9.11327,no_extra_network,compared,24,
-us6000rfwz,2025-10-10T01:43:59.585Z,7.2866,126.6902,59.425,7.4,mww,菲律宾群岛,"12 km E of Santiago, Philippines",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000rfs1,2025-10-09T05:17:40.662Z,30.8826,99.8979,10,5.5,mww,印度至中国西南部,"208 km N of Daocheng, China",regional,withheld,24,,,,,,27.614,,16.10132,no_extra_network,P_count,2,
-us6000rfi6,2025-10-07T23:52:12.499Z,23.9447,121.5836,10,5.1,mb,中国台湾地区,"4 km SSW of Hualien City, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000rfb2,2025-10-07T11:05:17.136Z,-6.7359,146.8404,98,6.6,mww,新几内亚,"17 km W of Lae, Papua New Guinea",global_trigger,withheld,41,,,,,,12.368,,2.28352,no_extra_network,unavailable,,
-us6000revn,2025-10-05T01:45:43.770Z,18.1246,119.8944,10,5.1,mb,菲律宾群岛,"62 km WNW of Pagsanahan Norte, Philippines",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000rdrz,2025-09-30T13:59:43.328Z,11.1557,124.111,10,6.9,mww,菲律宾群岛,"8 km ESE of Calape, Philippines",global_trigger,solution,52,1440,6.856768223618835,5.407,-1.213,1.197,17.904,replay/us6000rdrz.csv,4.25413,no_extra_network,compared,25,
-us6000rd99,2025-09-26T21:49:58.787Z,34.9197,104.589,10,5.2,mww,中国西北部,"18 km NW of Hualin, China",regional,solution,20,1440,5.320368156738095,,,,29.429,replay/us6000rd99.csv,6.86231,no_extra_network,P_count,5,3
-us7000qx2g,2025-09-18T18:58:14.939Z,53.1426,160.7206,27,7.8,mww,日本至堪察加,"140 km E of Petropavlovsk-Kamchatsky, Russia",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000qvw5,2025-09-13T02:37:56.761Z,53.1969,160.1901,58,7.4,mww,日本至堪察加,"105 km E of Petropavlovsk-Kamchatsky, Russia",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000qvtp,2025-09-12T21:42:10.839Z,29.1796,87.0157,10,5,mb,印度至中国西南部,"137 km N of Lobuche, Nepal",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000qra8,2025-08-27T13:10:59.947Z,24.8222,121.9111,114.91,5.3,mww,中国台湾地区,"17 km ENE of Yilan, Taiwan",margin_review,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000qr6d,2025-08-26T20:16:10.377Z,33.0193,88.3561,10,5,mb,印度至中国西南部,western Xizang,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000qqxi,2025-08-26T00:03:58.080Z,33.9261,87.7533,10,5.1,mb,印度至中国西南部,western Xizang,regional,withheld,11,,,,,,,,8.28216,no_extra_network,unavailable,,
-us6000r2xq,2025-08-22T02:16:18.246Z,-60.3187,-61.9221,10,7.5,mww,南安的列斯地区,2025 Southern Drake Passage Earthquake,priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000qxt4,2025-08-03T05:37:55.148Z,50.5853,157.8643,30,6.8,mww,日本至堪察加,"123 km E of Severo-Kuril’sk, Russia",global_trigger,withheld,43,,,,,,13.348,,3.35044,no_extra_network,P_training,17,7
-us6000qw6q,2025-07-30T00:09:58.961Z,52.1946,159.8008,36.622,6.9,mww,日本至堪察加,"125 km SE of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000qw60,2025-07-29T23:24:52.483Z,52.4948,160.2395,35,8.8,mww,日本至堪察加,"2025 Kamchatka Peninsula, Russia Earthquake",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000qw1a,2025-07-29T17:53:40.918Z,-23.4497,178.858,553,6.6,mww,克马德克至萨摩亚,south of the Fiji Islands,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000qvsf,2025-07-28T22:10:35.109Z,-57.605,157.0388,31,7,mww,新西兰地区,Macquarie Island region,priority,sensitive,37,900,6.85260008613076,52.526,48.965,49.804,13.613,replay/us6000qvsf.csv,9.74838,extended_unconfirmed,compared,22,
-us6000quy1,2025-07-24T23:37:56.601Z,-14.9093,-175.7016,314.151,6.6,mww,克马德克至萨摩亚,"187 km SSE of Mata-Utu, Wallis and Futuna",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us7000qdz2,2025-07-20T07:23:02.065Z,52.8915,160.7461,34.991,6.5,mww,日本至堪察加,"143 km E of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000qdyw,2025-07-20T07:07:42.573Z,52.6981,160.8332,10,6.6,mww,日本至堪察加,"153 km ESE of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000qdyl,2025-07-20T06:49:04.327Z,52.8301,160.6816,34,7.4,mww,日本至堪察加,"2025 Eastern Kamchatka, Russia Earthquake",priority,solution,41,1440,7.30764993588327,,,,3.364,replay/us7000qdyl.csv,3.70475,no_extra_network,P_training,14,5
-us7000qdye,2025-07-20T06:28:17.860Z,52.9286,160.6233,23,6.6,mww,日本至堪察加,"134 km E of Petropavlovsk-Kamchatsky, Russia",global_trigger,withheld,68,,,50.114,53.653,52.684,8.882,,2.63352,no_extra_network,compared,23,
-us7000qd1y,2025-07-16T20:37:41.667Z,54.5652,-160.4689,38,7.3,mww,阿拉斯加及阿留申弧,"2025 Sand Point, Alaska Earthquake",priority,solution,39,1440,7.247315261807004,,,,11.559,replay/us7000qd1y.csv,5.05199,no_extra_network,P_count,0,
-us7000qcik,2025-07-14T05:49:58.119Z,-6.2201,131.2331,70.687,6.7,mww,巽他弧,"180 km WSW of Tual, Indonesia",global_trigger,solution,41,1440,6.723202056536842,26.605,18.808,22.943,4.277,replay/us7000qcik.csv,3.62237,no_extra_network,compared,20,
-us7000q9b5,2025-06-28T08:32:20.957Z,-60.9793,-38.9672,10,6.6,mww,南安的列斯地区,Scotia Sea,global_trigger,withheld,22,,,,,,12.434,,7.66078,no_extra_network,seafloor,15,10
-us7000q91k,2025-06-27T04:25:53.731Z,34.4403,98.9489,10,5.1,mb,中国西北部,"200 km W of Oula Xiuma, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000qjj5,2025-06-11T11:00:28.001Z,23.3659,121.6239,29.331,5.9,mww,中国台湾地区,"67 km S of Hualien City, Taiwan",margin_review,withheld,20,,,,,,12.895,,10.5919,no_extra_network,P_count,5,1
-us6000qhzg,2025-06-04T20:31:55.417Z,26.3717,100.0201,10,5,mww,印度至中国西南部,"21 km SSE of Jinhua, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000q0bm,2025-05-20T15:05:59.387Z,-3.7575,144.8116,16.819,6.5,mww,新几内亚,"89 km ENE of Angoram, Papua New Guinea",global_trigger,withheld,37,,,,,,14.14,,9.15754,no_extra_network,P_sectors,21,4
-us7000pyq7,2025-05-11T21:11:22.060Z,29.0536,87.6068,9,5.5,mww,印度至中国西南部,"126 km W of Rikaze, China",regional,withheld,21,,,,,,14.095,,8.81267,no_extra_network,P_count,8,3
-us7000px8h,2025-05-05T10:53:27.776Z,23.909,121.9671,27,5.6,mww,中国台湾地区,"37 km ESE of Hualien City, Taiwan",margin_review,withheld,18,,,,,,22.551,,16.04393,no_extra_network,P_count,6,1
-us7000px8b,2025-05-05T10:09:59.032Z,23.9405,122.0201,10,5.1,mww,中国台湾地区,"42 km E of Hualien City, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000pwkn,2025-05-02T12:58:26.014Z,-56.8094,-68.1019,10,7.4,mww,南安的列斯地区,2025 Drake Passage Earthquake,priority,withheld,32,,,,,,17.761,,9.95903,no_extra_network,seafloor,17,12
-us7000pvtr,2025-04-29T14:53:37.897Z,-54.2616,155.6446,18.957,6.8,mww,新西兰地区,Macquarie Island region,global_trigger,solution,20,1440,6.82997982077648,,,,6.06,replay/us7000pvtr.csv,3.22221,no_extra_network,P_count,9,4
-us7000pvry,2025-04-29T08:17:23.297Z,33.4369,81.8287,10,5,mww,印度至中国西南部,western Xizang,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000pv6f,2025-04-26T04:21:49.088Z,31.09,98.982,10,5.1,mww,印度至中国西南部,"171 km E of Qamdo, China",regional,withheld,12,,,,,,,,73.32539,no_extra_network,P_count,0,
-us6000q6cs,2025-04-16T01:42:59.524Z,-47.8089,99.613,10,6.6,mww,印度洋,southeast Indian Ridge,global_trigger,withheld,21,,,,,,18.197,,5.12582,no_extra_network,mesh_angle,15,8
-us6000q5tp,2025-04-13T20:03:22.841Z,-25.9815,-178.3309,271,6.5,mww,克马德克至萨摩亚,south of the Fiji Islands,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,
-us6000q4v3,2025-04-09T01:53:25.983Z,24.5689,121.8518,68.993,5,mww,中国台湾地区,"23 km SSE of Yilan, Taiwan",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000q41n,2025-04-04T20:04:38.129Z,-6.3025,151.6257,9,6.9,mww,俾斯麦及所罗门群岛,"184 km ESE of Kimbe, Papua New Guinea",global_trigger,withheld,45,,,,,,16.39,,25.08355,no_extra_network,P_training,28,7
-us6000q3nw,2025-04-03T14:09:29.739Z,52.4538,-32.1071,10,6.9,mww,大西洋,Reykjanes Ridge,global_trigger,withheld,43,,,-1.187,4.519,18.298,13.0,,3.73442,no_extra_network,compared,20,
-us7000pntq,2025-03-30T12:18:50.362Z,-20.3036,-174.0718,29,7,mww,克马德克至萨摩亚,"61 km SSE of Pangai, Tonga",priority,withheld,43,,,33.25,29.224,23.87,4.394,,8.36675,no_extra_network,compared,24,
-us7000pnf2,2025-03-28T17:17:27.868Z,0.7561,-29.7635,12.323,6.6,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us7000pn9z,2025-03-28T06:32:04.777Z,21.6975,95.969,10,6.7,mww,缅甸及东南亚,Burma (Myanmar),global_trigger,withheld,21,,,,,,39.218,,90.18528,no_extra_network,unavailable,,
-us7000pn9s,2025-03-28T06:20:52.715Z,22.011,95.9363,10,7.7,mww,缅甸及东南亚,"2025 Mandalay, Burma (Myanmar) Earthquake",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000pmem,2025-03-25T01:43:11.796Z,-46.7305,165.8632,21,6.7,mww,新西兰地区,"170 km WSW of Riverton, New Zealand",global_trigger,withheld,47,,,33.324,34.026,37.176,7.027,,7.93797,no_extra_network,compared,23,
-us7000pm7w,2025-03-24T11:21:38.311Z,28.1045,105.3353,10,5,mb,印度至中国西南部,"12 km SW of Xuyong, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pyi3,2025-03-13T05:09:38.116Z,23.0969,121.5318,14.692,5.2,mww,中国台湾地区,"97 km S of Hualien City, Taiwan",margin_review,withheld,8,,,,,,36.486,,59.01835,no_extra_network,unavailable,,
-us6000pxvx,2025-03-10T02:33:14.609Z,71.176,-8.1733,10,6.5,mww,北极地区,"34 km NE of Olonkinbyen, Svalbard and Jan Mayen",global_trigger,solution,40,1440,6.513282905354625,,,,11.308,replay/us6000pxvx.csv,22.92999,no_extra_network,mesh_angle,23,11
-us6000pxlv,2025-03-08T08:50:17.952Z,28.5719,87.5508,10,5,mww,印度至中国西南部,"100 km NE of Lobuche, Nepal",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pvwf,2025-02-27T21:06:10.378Z,27.8626,85.9232,10,5,mww,印度至中国西南部,"11 km SSW of Kodāri̇̄, Nepal",margin_review,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000pdvt,2025-02-15T01:48:11.119Z,49.9991,88.2237,13,5.7,mww,伊塞克湖至贝加尔湖,"32 km W of Kosh-Agach, Russia",margin_review,solution,20,1440,5.616891168826843,,,,3.252,replay/us7000pdvt.csv,6.47464,no_extra_network,P_count,9,6
-us7000pcdl,2025-02-08T23:23:14.697Z,17.6506,-82.395,14.326,7.6,mww,加勒比地区,"210 km SSW of George Town, Cayman Islands",priority,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000pbcv,2025-02-04T23:42:32.536Z,41.2296,83.7725,10,5,mb,中国西北部,"88 km SE of Kuqa, China",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000p9zz,2025-01-30T07:16:17.282Z,23.163,120.5711,10,5,mb,中国台湾地区,"12 km ENE of Yujing, Taiwan",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us7000p9yj,2025-01-30T02:11:53.748Z,23.1643,120.5775,10,5.1,mww,中国台湾地区,"12 km ENE of Yujing, Taiwan",regional,withheld,9,,,,,,15.698,,27.10835,no_extra_network,P_count,1,
-us6000pmhf,2025-01-27T00:18:49.485Z,22.7251,121.0882,10,5,mb,中国台湾地区,"71 km ENE of Donggang, Taiwan",regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pmct,2025-01-25T23:38:52.789Z,23.1079,120.4471,10,5.2,mww,中国台湾地区,"2 km SW of Yujing, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000pmaf,2025-01-25T11:49:17.031Z,23.2435,120.3972,10,5.1,mww,中国台湾地区,"14 km NNW of Yujing, Taiwan",regional,withheld,10,,,,,,2.624,,30.4405,no_extra_network,P_count,0,
-us6000plh9,2025-01-21T18:48:21.736Z,21.4057,121.0111,11.338,5.1,mww,中国台湾地区,"71 km SSE of Hengchun, Taiwan",margin_review,withheld,17,,,,,,17.732,,21.41457,no_extra_network,P_count,0,
-us6000plbf,2025-01-20T21:03:11.864Z,28.3855,87.5651,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pl8l,2025-01-20T16:26:24.700Z,23.134,120.4374,10,5.1,mb,中国台湾地区,"2 km WNW of Yujing, Taiwan",regional,withheld,19,,,,,,,,99.30342,no_extra_network,unavailable,,
-us6000pl8h,2025-01-20T16:17:26.812Z,23.1816,120.5448,16,6,mww,中国台湾地区,"10 km NE of Yujing, Taiwan",regional,solution,19,1440,5.9868294480159525,,,,7.357,replay/us6000pl8h.csv,9.77642,extended_consistent,P_training,11,6
-us6000pjpb,2025-01-13T12:58:22.257Z,28.4815,87.4058,10,5.1,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000pjp9,2025-01-13T12:57:37.995Z,28.405,87.3079,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pjny,2025-01-13T12:19:32.252Z,31.8326,131.5525,39,6.8,mww,日本西南部及琉球群岛,"15 km SE of Miyazaki, Japan",global_trigger,solution,35,1440,6.814196170792322,76.961,76.075,78.753,6.863,replay/us6000pjny.csv,7.21959,no_extra_network,compared,18,
-us6000pijd,2025-01-08T07:44:22.866Z,34.8006,97.4685,10,5.5,mww,中国西北部,"Southern Qinghai, China",regional,withheld,21,,,,,,9.716,,7.0512,no_extra_network,P_count,2,
-us6000piij,2025-01-08T03:51:21.676Z,28.4359,87.3648,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000piar,2025-01-07T01:37:13.647Z,28.7969,87.2321,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000piak,2025-01-07T01:24:25.911Z,28.4845,87.4575,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,pending,,,,,,,,,,no_extra_network,unavailable,,
-us6000pkpp,2025-01-07T01:14:42.239Z,28.5282,87.356,10,5.2,mb,印度至中国西南部,"83 km NE of Lobuche, Nepal",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000pia7,2025-01-07T01:13:27.197Z,28.4421,87.4659,10,5.2,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000pks6,2025-01-07T01:10:54.880Z,28.8057,87.1343,10,5.2,mb,印度至中国西南部,"100 km NNE of Lobuche, Nepal",regional,withheld,18,,,,,,,,64.57766,no_extra_network,P_count,0,
-us6000pks1,2025-01-07T01:09:13.529Z,28.7537,87.1968,10,5.4,mb,印度至中国西南部,"96 km NNE of Lobuche, Nepal",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,
-us6000pi9w,2025-01-07T01:05:16.734Z,28.6036,87.3781,10,7.1,mww,印度至中国西南部,2025 Southern Tibetan Plateau Earthquake,priority,withheld,55,,,76.496,79.911,81.855,7.64,,11.51602,no_extra_network,compared,27,
-us6000pi67,2025-01-06T15:26:46.849Z,33.4298,87.0306,10,5.2,mb,印度至中国西南部,Tibetan Plateau,regional,withheld,10,,,,,,,,9.99177,no_extra_network,P_count,0,
+﻿event,time_utc,agency_lat,agency_lon,agency_depth_km,magnitude,mag_type,region,place,route,status,wave_station_count,preferred_cut_s,wave_Mw,P_point_held_VR_pct,NP1_held_VR_pct,NP2_held_VR_pct,USGS_Mww_kagan_deg,waveforms,maximum_sector_turn_deg,station_set_review,P_comparison_status,P_usable,P_min_training,display_zh,display_en
+us7000u8mq,2026-12-26T08:58:07.116Z,29.0843,105.6369,10,5.1,mb,印度至中国西南部,"0 km WNW of Yunjin, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 泸州市泸县,"Luxian, Sichuan"
+us7000u727,2026-12-18T12:54:45.853Z,44.0264,147.6085,79.744,7.1,mww,日本至堪察加,"East of Hokkaido, Japan",priority,archive,,,,,,,,,,no_extra_network,unavailable,,,千岛群岛南部,Southern Kuril Islands
+us7000u61t,2026-12-13T21:13:20.863Z,35.8327,105.3882,10,5.4,mww,中国西北部,"75 km ENE of Dingxi, China",regional,archive,,,,,,,,,,no_extra_network,unavailable,,,甘肃 · 白银市会宁县,"Huining, Gansu"
+us6000uei4,2026-11-30T13:35:59.722Z,16.4652,-93.6344,127,6.8,mww,墨西哥及危地马拉,"3 km S of Nueva Palestina, Mexico",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,墨西哥 · Nueva Palestina,"Nueva Palestina, Mexico"
+us6000uee5,2026-11-30T03:07:41.209Z,51.8675,176.8881,10,7.4,mww,阿拉斯加及阿留申弧,"274 km ESE of Attu Station, Alaska",priority,archive,,,,,,,,,,no_extra_network,unavailable,,,美国 · 拉特群岛,"Rat Islands, Alaska"
+us6000uee1,2026-11-30T02:48:30.319Z,35.5373,76.5217,41.175,5.1,mww,印度至中国西南部,"72 km NNW of Thang, India",margin_review,withheld,6,,,,,,,,104.64128,no_extra_network,unavailable,,,克什米尔东部,Eastern Kashmir
+us6000ue3p,2026-11-28T13:15:07.416Z,53.6813,157.9814,191,6.7,mww,日本至堪察加,"60 km NNW of Yelizovo, Russia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,俄罗斯 · 堪察加半岛,"Kamchatka Peninsula, Russia"
+us6000ue1b,2026-11-28T01:17:42.716Z,22.257,101.7324,10,5.1,mww,缅甸及东南亚,"74 km NNW of Phôngsali, Laos",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,老挝 · 丰沙里,"Phôngsali, Laos"
+us6000udef,2026-11-25T08:47:16.359Z,21.8308,121.4702,10,5.3,mww,中国台湾地区,"77 km ESE of Hengchun, Taiwan",margin_review,withheld,17,,,,,,33.974,,21.70769,no_extra_network,P_count,0,,台湾 · 屏东县海域,"Off Pingtung, Taiwan"
+us6000ud3i,2026-11-24T01:32:41.994Z,27.8532,87.9299,10,5.3,mb,印度至中国西南部,"69 km WNW of Mangan, India",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,喜马拉雅山东段,Eastern Himalaya
+us6000ucvm,2026-11-23T02:40:58.268Z,-13.6656,172.2494,598,6.5,mww,瓦努阿图群岛,Vanuatu region,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,瓦努阿图群岛,Vanuatu Islands
+us6000ucrp,2026-11-22T09:08:27.855Z,43.4195,87.9841,10,5,mb,伊塞克湖至贝加尔湖,"52 km SE of Ürümqi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 乌鲁木齐县,"Urumqi County, Xinjiang"
+us6000ucly,2026-11-21T10:45:33.233Z,37.2013,96.6192,10,5.7,mww,中国西北部,"239 km SW of Yanglong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州德令哈市,"Delingha, Qinghai"
+us6000ucij,2026-11-21T09:42:08.666Z,-7.7539,127.5256,128.67,6.8,mww,巽他弧,"102 km NE of Lospalos, Timor Leste",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,印度尼西亚 · 西南群岛,"Barat Daya Islands, Indonesia"
+us6000ucfm,2026-11-21T00:09:21.792Z,-10.8742,-75.9785,125,6.7,mww,安第斯山系,"7 km NE of Carhuamayo, Peru",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,秘鲁 · Carhuamayo,"Carhuamayo, Peru"
+us7000tymu,2026-11-16T21:11:20.406Z,-6.0351,131.5115,68,6.6,mww,巽他弧,"144 km WSW of Tual, Indonesia",global_trigger,solution,35,1440,6.649685178939794,,,,1.623,replay/us7000tymu.csv,4.42729,no_extra_network,P_count,8,5,印度尼西亚 · 卡伊群岛,"Kai Islands, Indonesia"
+us7000tw8p,2026-11-05T16:56:26.175Z,35.6054,78.0343,85.287,5,mb,印度至中国西南部,"135 km ENE of Thang, India",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 和田地区和康县,"Hekang, Xinjiang"
+us7000tvtj,2026-11-03T21:34:08.404Z,39.2747,73.3699,10,5.2,mww,兴都库什及帕米尔,"99 km ESE of Kyzyl-Eshme, Kyrgyzstan",margin_review,withheld,19,,,,,,,,21.17109,no_extra_network,P_count,1,,吉尔吉斯斯坦南部,Southern Kyrgyzstan
+us7000ttis,2026-10-27T18:57:52.912Z,32.469,93.909,10,5.1,mww,印度至中国西南部,"206 km ENE of Nagqu, China",regional,withheld,14,,,,,,17.937,,24.26336,no_extra_network,P_count,0,,青海 · 玉树州杂多县,"Zadoi, Qinghai"
+us6000u4ty,2026-10-25T11:25:57.039Z,32.4675,94.0105,7,5.9,mww,印度至中国西南部,"214 km ENE of Nagqu, China",regional,withheld,26,,,,,,16.4,,12.16457,no_extra_network,P_count,3,,西藏 · 那曲市巴青县,"Baqing, Tibet"
+us6000u4tx,2026-10-25T11:24:13.959Z,32.3733,93.863,10,5,mb,印度至中国西南部,"197 km ENE of Nagqu, China",regional,withheld,24,,,,,,,,20.68423,no_extra_network,P_count,0,,西藏 · 那曲市巴青县,"Baqing, Tibet"
+us6000u4r9,2026-10-25T02:09:22.321Z,27.8093,139.7102,475,6.5,mww,关岛至日本,"Bonin Islands, Japan region",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,日本 · 小笠原群岛,"Ogasawara Islands, Japan"
+us6000u4lg,2026-10-24T08:39:53.065Z,32.539,94.0081,10,5.3,mb,印度至中国西南部,"218 km ENE of Nagqu, China",regional,withheld,14,,,,,,,,9.0727,no_extra_network,P_count,0,,青海 · 玉树州杂多县,"Zadoi, Qinghai"
+us6000u4j2,2026-10-24T02:31:28.777Z,-14.0046,165.5475,16,6.8,mww,瓦努阿图群岛,"200 km NW of Port-Olry, Vanuatu",global_trigger,withheld,35,,,,,,21.357,,11.80634,no_extra_network,P_sectors,11,0,瓦努阿图群岛,Vanuatu Islands
+us6000u4gs,2026-10-23T20:58:01.497Z,23.7912,121.9786,10,5,mb,中国台湾地区,"43 km ESE of Hualien City, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 花莲县海域,"Off Hualien, Taiwan"
+us6000u45j,2026-10-22T18:06:43.845Z,32.3865,94.0527,10,5,mb,印度至中国西南部,"213 km ENE of Nagqu, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 那曲东部,"Eastern Nagqu, Tibet"
+us6000u44n,2026-10-22T15:12:04.407Z,32.4058,93.8437,10,5.2,mb,印度至中国西南部,"197 km ENE of Nagqu, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 玉树州杂多县,"Zadoi, Qinghai"
+us6000u43g,2026-10-22T14:33:40.350Z,32.366,93.7792,18,7,mww,印度至中国西南部,"190 km ENE of Nagqu, China",priority,archive,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 那曲市巴青县,"Baqing, Tibet"
+us6000u3ka,2026-10-20T06:41:23.230Z,37.8278,95.6513,10,5.1,mb,中国西北部,"266 km WSW of Yanglong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us6000u3c7,2026-10-19T10:57:07.571Z,31.8166,104.5592,10,5,mb,印度至中国西南部,"15 km WNW of Jiangyou, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 绵阳市北川县,"Beichuan, Sichuan"
+us6000u2mq,2026-10-16T03:35:32.092Z,52.0153,157.133,135,6.9,mww,日本至堪察加,"72 km NE of Ozernovskiy, Russia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,俄罗斯 · 堪察加半岛,"Kamchatka Peninsula, Russia"
+us6000u214,2026-10-13T12:23:07.141Z,-0.346,-19.3913,10,6.8,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,29,,,43.984,39.668,30.879,12.564,,7.02895,no_extra_network,compared,17,,大西洋中脊中段,Central Mid-Atlantic Ridge
+us6000u1z5,2026-10-13T05:44:41.603Z,-0.5314,-19.122,10,6.7,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,19,,,,,,,,5.11342,no_extra_network,P_count,8,5,大西洋中脊中段,Central Mid-Atlantic Ridge
+us6000u19w,2026-10-09T20:25:38.424Z,7.676,-81.4515,10,6.6,mww,中美洲,"13 km WSW of Río Grande, Panama",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,巴拿马 · Río Grande,"Río Grande, Panama"
+us6000u18k,2026-10-09T17:56:05.534Z,7.5803,-80.7906,10,7.7,mww,中美洲,"15 km WSW of Pitaloza Arriba, Panama",priority,withheld,66,,,,,,5.475,,16.47216,no_extra_network,P_training,19,7,巴拿马 · Pitaloza Arriba,"Pitaloza Arriba, Panama"
+us6000u0hz,2026-10-06T16:53:12.828Z,30.0758,79.5747,19.552,5,mb,印度至中国西南部,"32 km NW of Bāgeshwar, India",margin_review,withheld,20,,,,,,,,84.37149,no_extra_network,unavailable,,,印度 · 北阿坎德邦,"Uttarakhand, India"
+us6000tzwg,2026-10-06T13:11:22.940Z,4.8423,118.7737,10,5,mww,婆罗洲及苏拉威西,"43 km NNE of Semporna, Malaysia",margin_review,withheld,7,,,,,,,,86.53291,no_extra_network,unavailable,,,马来西亚 · 沙巴东岸,"Eastern Sabah, Malaysia"
+us6000txql,2026-09-25T23:57:33.339Z,28.5296,104.61,10,5,mb,印度至中国西南部,"13 km NW of Xunchang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000txpi,2026-09-25T21:23:03.906Z,-21.3128,168.5544,10,6.7,mww,瓦努阿图群岛,"74 km ENE of Tadine, New Caledonia",global_trigger,solution,36,1440,6.650608177051674,,,,18.612,replay/us6000txpi.csv,20.27386,no_extra_network,P_sectors,13,0,洛亚蒂群岛,Loyalty Islands
+us6000txpf,2026-09-25T21:01:27.491Z,28.5408,104.6521,10,5,mb,印度至中国西南部,"11 km NNW of Xunchang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us7000ti1p,2026-09-17T14:19:52.234Z,52.8796,-171.3965,98,6.5,mww,阿拉斯加及阿留申弧,"170 km W of Nikolski, Alaska",global_trigger,withheld,49,,,,,,24.692,,8.70128,no_extra_network,unavailable,,,美国 · 福克斯群岛,"Fox Islands, Alaska"
+us7000ths9,2026-09-16T05:52:03.085Z,37.7271,95.4934,10,5,mb,中国西北部,"279 km SSE of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000tgrk,2026-09-11T21:23:55.838Z,-5.0312,106.8889,372,6.5,mww,巽他弧,"121 km NNE of Teluknaga, Indonesia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,印度尼西亚 · 爪哇岛海域,"Off Java, Indonesia"
+us7000te21,2026-09-03T17:04:40.734Z,37.7925,95.4663,10,5.1,mww,中国西北部,"272 km SSE of Dunhuang, China",regional,withheld,19,,,,,,17.873,,17.83189,no_extra_network,P_count,0,,青海 · 海西州,"Haixi, Qinghai"
+us7000tdw6,2026-09-03T11:39:42.108Z,31.8509,104.5554,10,5.5,mb,印度至中国西南部,"17 km WNW of Jiangyou, China",regional,withheld,9,,,,,,,,91.98658,no_extra_network,unavailable,,,四川 · 绵阳市北川县,"Beichuan, Sichuan"
+us7000tdv4,2026-09-03T08:16:36.404Z,31.3933,80.3486,10,5.1,mb,印度至中国西南部,"119 km NE of Joshīmath, India",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 阿里地区噶尔县,"Gar, Tibet"
+us7000tcht,2026-08-28T05:13:35.089Z,29.304,105.2207,10,5,mb,印度至中国西南部,"22 km NW of Fuji, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 内江市隆昌市,"Longchang, Sichuan"
+us6000tnbm,2026-08-25T07:00:09.830Z,22.6063,121.6435,9.82,5.5,mww,中国台湾地区,"114 km NE of Hengchun, Taiwan",margin_review,withheld,18,,,,,,22.332,,27.49006,no_extra_network,P_count,6,1,台湾 · 台东县海域,"Off Taitung, Taiwan"
+us6000tm81,2026-08-20T18:00:18.508Z,-14.6324,-73.6403,99,6.7,mww,安第斯山系,"35 km ENE of Tambo, Peru",global_trigger,withheld,36,,,,,,8.341,,7.53666,no_extra_network,unavailable,,,秘鲁 · Tambo,"Tambo, Peru"
+us6000tm2y,2026-08-20T09:49:47.985Z,37.793,95.5387,10,5,mww,中国西北部,"273 km SSE of Dunhuang, China",regional,withheld,12,,,,,,,,13.60585,no_extra_network,P_count,0,,青海 · 海西州,"Haixi, Qinghai"
+us6000tlrj,2026-08-18T21:36:27.996Z,37.8363,95.5446,6,5.6,mww,中国西北部,"269 km SSE of Dunhuang, China",regional,withheld,23,,,,,,29.116,,16.70971,no_extra_network,P_count,4,,青海 · 海西州,"Haixi, Qinghai"
+us6000tkyk,2026-08-15T10:54:51.798Z,2.9863,98.9853,175,6.9,mww,安达曼群岛至苏门答腊,"9 km WNW of Pematangsiantar, Indonesia",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,印度尼西亚 · 苏门答腊岛,"Sumatra, Indonesia"
+us6000tkt2,2026-08-14T21:58:21.561Z,-8.3358,121.3446,10,7.8,mww,巽他弧,"66 km NNW of Ende, Indonesia",priority,withheld,52,,,,,,21.056,,46.44491,no_extra_network,unavailable,,,印度尼西亚 · 弗洛勒斯岛海域,"Off Flores, Indonesia"
+us6000tkci,2026-08-13T00:35:19.456Z,36.7791,74.3773,66.268,5.1,mww,兴都库什及帕米尔,"58 km NNW of Barishal, Pakistan",margin_review,withheld,13,,,,,,,,33.17301,no_extra_network,P_count,0,,克什米尔北部,Northern Kashmir
+us6000tjl2,2026-08-10T12:34:28.828Z,4.8601,-76.2558,116.13,7.4,mww,安第斯山系,"4 km SSW of San José del Palmar, Colombia",priority,depth,,,,,,,,,,no_extra_network,unavailable,,,哥伦比亚 · San José del Palmar,"San José del Palmar, Colombia"
+us6000tivz,2026-08-07T05:08:30.221Z,28.4238,104.722,10,5.1,mb,印度至中国西南部,"3 km SSE of Xunchang, China",regional,withheld,9,,,,,,,,60.68238,no_extra_network,P_count,1,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000ti9w,2026-08-05T10:06:09.610Z,28.9711,94.7507,10,5,mb,印度至中国西南部,"61 km NE of Shi Yomi, India",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 林芝市墨脱县,"Medog, Tibet"
+us6000thn0,2026-08-02T18:21:45.760Z,28.5301,104.7446,10,5,mww,印度至中国西南部,"8 km NNE of Xunchang, China",regional,withheld,11,,,,,,26.745,,51.17461,no_extra_network,unavailable,,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000tgbk,2026-07-28T08:04:09.517Z,35.3948,99.5669,10,5.1,mb,中国西北部,"191 km NW of Oula Xiuma, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海南州兴海县,"Xinghai, Qinghai"
+us6000tgb9,2026-07-28T07:27:14.658Z,32.6177,130.6601,8,6.8,mww,日本西南部及琉球群岛,"The 2026 Kumamoto Region, Japan Earthquake",global_trigger,withheld,32,,,39.279,31.353,31.256,13.251,,9.99886,no_extra_network,compared,21,,日本 · 熊本,"Kumamoto, Japan"
+us6000tga9,2026-07-28T03:34:05.633Z,35.4257,99.5723,10,5.8,mww,中国西北部,"193 km NW of Oula Xiuma, China",regional,withheld,24,,,,,,23.083,,15.51698,no_extra_network,P_count,1,,青海 · 海南州兴海县,"Xinghai, Qinghai"
+us6000tga6,2026-07-28T03:16:08.805Z,35.4075,99.5465,10,5.7,mww,中国西北部,"193 km NW of Oula Xiuma, China",regional,withheld,22,,,,,,5.536,,14.04049,no_extra_network,P_count,4,,青海 · 海南州兴海县,"Xinghai, Qinghai"
+us7000t25s,2026-07-21T11:43:07.500Z,23.1288,101.4266,10,5.2,mww,印度至中国西南部,"59 km NE of Simao, China",regional,withheld,10,,,,,,75.786,,12.23463,no_extra_network,P_count,0,,云南 · 普洱市墨江县,"Mojiang, Yunnan"
+us7000t1bu,2026-07-17T14:48:39.881Z,14.571,-92.9624,22,7.3,mww,墨西哥及危地马拉,"60 km WSW of Puerto Madero, Mexico",priority,solution,63,1440,7.245063913491197,,,,10.833,replay/us7000t1bu.csv,2.64378,no_extra_network,P_training,15,4,墨西哥 · 恰帕斯州外海,"Off Chiapas, Mexico"
+us7000sz3z,2026-07-08T23:44:14.152Z,28.5835,104.7181,10,5,mww,印度至中国西南部,"14 km N of Xunchang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000taui,2026-07-08T02:08:48.520Z,28.5603,104.793,10,5,mww,印度至中国西南部,"12 km W of Changning, China",regional,withheld,8,,,,,,23.313,,63.53572,no_extra_network,unavailable,,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000tatd,2026-07-07T22:12:29.809Z,28.6236,104.7307,10,5,mww,印度至中国西南部,"17 km SSE of Yibin, China",regional,withheld,12,,,,,,23.156,,29.08942,no_extra_network,P_count,2,,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000taaa,2026-07-05T15:30:13.662Z,31.5778,104.0599,10,5,mb,印度至中国西南部,"30 km NNW of Mianzhu, Deyang, Sichuan, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 德阳市绵竹市,"Mianzhu, Sichuan"
+us6000t9bg,2026-06-30T23:44:54.898Z,37.7819,95.4116,10,5.3,mww,中国西北部,"272 km SSE of Dunhuang, China",regional,withheld,9,,,,,,,,21.81474,no_extra_network,P_count,0,,青海 · 海西州,"Haixi, Qinghai"
+us6000t8ux,2026-06-28T19:09:03.942Z,16.5259,119.2294,10,5.1,mww,菲律宾群岛,"66 km WNW of Catuday, Philippines",margin_review,withheld,9,,,,,,45.605,,23.72223,no_extra_network,unavailable,,,菲律宾 · 吕宋岛西侧海域,"West of Luzon, Philippines"
+us6000t8u3,2026-06-28T16:12:08.932Z,28.6237,104.8654,10,5.2,mww,印度至中国西南部,"7 km NW of Changning, China",regional,withheld,20,,,,,,40.445,,19.83672,no_extra_network,P_count,6,2,四川 · 宜宾市高县,"Gaoxian, Sichuan"
+us6000t8ec,2026-06-26T11:34:41.463Z,5.2867,125.0719,42,6.5,mww,菲律宾群岛,"44 km SW of Balangonan, Philippines",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,苏拉威西海,Celebes Sea
+us6000t7zq,2026-06-24T22:30:12.962Z,40.2563,142.1794,34,6.9,mww,日本至堪察加,"35 km ENE of Noda, Japan",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,日本 · 岩手县外海,"Off Iwate, Japan"
+us6000t7zp,2026-06-24T22:05:04.053Z,10.5955,-67.2205,10,7.5,mww,加勒比地区,"20 km W of Catia La Mar, Venezuela",priority,withheld,59,,,,,,,,2.77294,no_extra_network,P_training,17,6,委内瑞拉 · 北部沿岸,Northern coast of Venezuela
+us6000t7zc,2026-06-24T22:04:31.806Z,10.3713,-68.5564,10,7.2,mww,加勒比地区,"20 km E of San Felipe, Venezuela",priority,withheld,47,,,,,,19.262,,2.87251,no_extra_network,P_count,2,,委内瑞拉 · San Felipe,"San Felipe, Venezuela"
+us6000t7rx,2026-06-24T02:04:49.732Z,16.4369,119.2298,10,5,mww,菲律宾群岛,"63 km WNW of Catuday, Philippines",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,菲律宾 · 吕宋岛西侧海域,"West of Luzon, Philippines"
+us6000t7ll,2026-06-23T15:29:03.334Z,37.8448,95.3393,13.921,5.2,mww,中国西北部,"263 km SSE of Dunhuang, China",regional,withheld,17,,,,,,,,18.50367,no_extra_network,P_count,2,,青海 · 海西州,"Haixi, Qinghai"
+us7000sui3,2026-06-19T06:52:32.241Z,52.7969,160.6867,14,6.6,mww,日本至堪察加,"141 km ESE of Petropavlovsk-Kamchatsky, Russia",global_trigger,withheld,39,,,63.75,61.064,60.021,6.02,,8.80379,no_extra_network,compared,23,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000stti,2026-06-17T18:56:57.971Z,-0.5843,-20.048,10,6.6,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,withheld,33,,,56.164,47.721,49.121,19.6,,8.11348,no_extra_network,compared,23,,大西洋中脊中段,Central Mid-Atlantic Ridge
+us7000stn8,2026-06-17T14:20:04.067Z,37.8928,95.6501,10,5.2,mb,中国西北部,"263 km WSW of Yanglong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000stdb,2026-06-16T11:14:17.518Z,37.8793,95.4636,10,5,mb,中国西北部,"262 km SSE of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000stcs,2026-06-16T09:45:26.194Z,37.7544,95.2738,10,5.4,mb,中国西北部,"272 km S of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000std2,2026-06-16T09:42:35.153Z,38.0024,95.3869,10,5.1,mb,中国西北部,"247 km SSE of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000stbz,2026-06-16T09:06:55.517Z,37.888,95.4919,10,6.3,mww,中国西北部,"262 km SSE of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000st95,2026-06-16T03:27:44.276Z,-1.1735,120.125,11,6.7,mww,婆罗洲及苏拉威西,"40 km SE of Palu, Indonesia",global_trigger,withheld,45,,,43.627,34.65,31.896,5.176,,14.28885,no_extra_network,compared,30,,印度尼西亚 · 苏拉威西岛,"Sulawesi, Indonesia"
+us7000srcg,2026-06-08T00:55:12.546Z,5.4747,125.2173,75.065,6.5,mb,菲律宾群岛,"18 km SW of Balangonan, Philippines",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,苏拉威西海,Celebes Sea
+us7000srb1,2026-06-07T23:37:41.970Z,5.5994,125.056,56.991,7.8,mww,菲律宾群岛,"25 km SW of Kablalan, Philippines",priority,solution,59,1440,7.739918312268061,56.449,57.683,55.552,2.803,replay/us7000srb1.csv,4.01812,no_extra_network,compared,31,,菲律宾 · 棉兰老岛南岸,"Southern Mindanao, Philippines"
+us7000sr9j,2026-06-07T17:36:43.343Z,27.556,89.7511,34,5.6,mww,印度至中国西南部,"13 km WSW of Punākha, Bhutan",margin_review,withheld,25,,,,,,16.234,,4.87256,no_extra_network,P_count,3,,不丹 · 普那卡,"Punakha, Bhutan"
+us7000sp82,2026-05-29T06:55:52.805Z,42.0884,88.3186,10,5.2,mb,伊塞克湖至贝加尔湖,"118 km SW of Turpan, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 吐鲁番市托克逊县,"Toksun, Xinjiang"
+us6000t04s,2026-05-25T21:52:20.140Z,-22.3667,-68.6013,109,6.9,mww,安第斯山系,"34 km ENE of Calama, Chile",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,智利 · 卡拉马,"Calama, Chile"
+us6000sz1d,2026-05-20T17:43:01.865Z,-55.9978,-122.2979,10,6.6,mww,太平洋东南部及南极海域,southern East Pacific Rise,global_trigger,withheld,27,,,15.754,17.202,18.28,22.242,,4.06188,no_extra_network,compared,15,,东太平洋海隆南段,Southern East Pacific Rise
+us6000syik,2026-05-18T13:44:26.019Z,24.4416,109.2566,10,5.1,mww,亚洲东部,"20 km NW of Liuzhou, China",regional,withheld,24,,,,,,19.733,,21.64091,no_extra_network,P_count,4,,广西 · 柳州市柳南区,"Liunan, Guangxi"
+us6000sye4,2026-05-17T16:21:06.177Z,24.4295,109.2354,10,5,mww,亚洲东部,"20 km NW of Liuzhou, China",regional,withheld,23,,,,,,34.739,,11.21361,no_extra_network,P_count,1,,广西 · 柳州市柳南区,"Liunan, Guangxi"
+us6000sxwq,2026-05-15T11:22:01.646Z,38.9352,142.1579,42,6.7,mww,日本至堪察加,"41 km ESE of Ōfunato, Japan",global_trigger,solution,45,1440,6.676150021447075,55.498,54.514,54.74,3.311,replay/us6000sxwq.csv,11.90803,no_extra_network,compared,24,,日本 · 大船渡外海,"Off Ōfunato, Japan"
+us6000sx3h,2026-05-12T06:53:32.163Z,23.2462,121.531,23.172,5.1,mww,中国台湾地区,"81 km S of Hualien City, Taiwan",margin_review,withheld,11,,,,,,9.537,,82.98789,no_extra_network,unavailable,,,台湾 · 台东县海域,"Off Taitung, Taiwan"
+us7000shy4,2026-05-03T10:00:34.627Z,42.1818,88.1975,10,5.1,mb,伊塞克湖至贝加尔湖,"117 km SW of Turpan, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 吐鲁番市托克逊县,"Toksun, Xinjiang"
+us7000shjp,2026-05-01T12:39:55.952Z,24.8743,122.0444,103,5.8,mww,中国台湾地区,"32 km ENE of Yilan, Taiwan",margin_review,withheld,21,,,,,,4.604,,6.96373,no_extra_network,unavailable,,,台湾 · 宜兰县海域,"Off Yilan, Taiwan"
+us6000sri7,2026-04-20T07:52:58.908Z,39.971,143.0592,25,7.4,mww,日本至堪察加,"102 km ENE of Miyako, Japan",priority,solution,53,1440,7.389579786470701,40.776,60.364,61.76,17.906,replay/us6000sri7.csv,5.41248,no_extra_network,compared,26,,日本 · 岩手县宫古外海,"Off Miyako, Iwate, Japan"
+us6000smlu,2026-04-04T17:14:59.583Z,24.0134,121.6249,36.85,5.2,mww,中国台湾地区,"4 km NNE of Hualien City, Taiwan",margin_review,withheld,9,,,,,,18.568,,12.59269,no_extra_network,unavailable,,,台湾 · 花莲县海域,"Off Hualien, Taiwan"
+us6000slyj,2026-04-02T07:39:11.287Z,43.225,87.7633,10,5.1,mb,伊塞克湖至贝加尔湖,"65 km SSE of Ürümqi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 吐鲁番市托克逊县,"Toksun, Xinjiang"
+us6000slss,2026-04-01T22:48:13.063Z,1.0931,126.2354,35,7.4,mww,婆罗洲及苏拉威西,"129 km ESE of Bitung, Indonesia",priority,solution,51,1440,7.36527825115659,78.27,73.399,73.733,13.138,replay/us6000slss.csv,3.05869,no_extra_network,compared,24,,印度尼西亚 · 马鲁古海,"Molucca Sea, Indonesia"
+us7000s8q0,2026-03-30T08:44:13.780Z,-15.2865,167.5825,120.628,7.3,mww,瓦努阿图群岛,"51 km ENE of Luganville, Vanuatu",priority,depth,,,,,,,,,,no_extra_network,unavailable,,,瓦努阿图群岛,Vanuatu Islands
+us7000s817,2026-03-27T04:52:57.950Z,36.6041,74.3996,10,5,mb,兴都库什及帕米尔,"41 km NW of Barishal, Pakistan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,喀喇昆仑山,Karakoram
+us7000s812,2026-03-27T04:40:09.839Z,36.7245,74.4939,10,5,mb,兴都库什及帕米尔,"48 km NNW of Barishal, Pakistan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,喀喇昆仑山,Karakoram
+us7000s7xx,2026-03-26T21:02:57.437Z,36.5841,74.3994,10,5.1,mww,兴都库什及帕米尔,"39 km NW of Barishal, Pakistan",margin_review,withheld,15,,,,,,22.902,,61.55384,no_extra_network,unavailable,,,喀喇昆仑山,Karakoram
+us7000s7u4,2026-03-26T14:18:51.927Z,39.4377,143.3826,16,6.5,mww,日本至堪察加,"123 km E of Yamada, Japan",global_trigger,withheld,32,,,,,,9.209,,10.15077,no_extra_network,P_training,21,7,日本 · 岩手县外海,"Off Iwate, Japan"
+us7000s789,2026-03-24T04:37:51.627Z,-18.5387,-175.4763,234,7.5,mww,克马德克至萨摩亚,"158 km W of Neiafu, Tonga",priority,depth,,,,,,,,,,no_extra_network,unavailable,,,汤加群岛,Tonga Islands
+us6000si5l,2026-03-21T12:16:46.629Z,23.8601,-45.7987,10,6.6,mww,大西洋,northern Mid-Atlantic Ridge,global_trigger,solution,36,1440,6.69043031539323,2.413,-4.108,-1.962,18.391,replay/us6000si5l.csv,1.11745,no_extra_network,compared,21,,大西洋中脊北段,Northern Mid-Atlantic Ridge
+us6000shlp,2026-03-20T00:22:04.661Z,-61.1875,-56.4033,21,6.5,mww,南安的列斯地区,South Shetland Islands,global_trigger,withheld,31,,,,,,15.442,,14.03523,no_extra_network,unavailable,,,南设得兰群岛,South Shetland Islands
+us6000sftk,2026-03-12T12:14:13.809Z,23.7234,121.5932,30.33,5.1,mww,中国台湾地区,"28 km S of Hualien City, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 花莲县,"Hualien, Taiwan"
+us7000s2nf,2026-03-06T21:44:46.840Z,43.761,86.4216,10,5.2,mb,伊塞克湖至贝加尔湖,"67 km SSE of Shihezi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 昌吉州呼图壁县,"Hutubi, Xinjiang"
+us7000s24t,2026-03-05T00:15:42.098Z,43.7236,86.4689,10,5,mb,伊塞克湖至贝加尔湖,"73 km SSE of Shihezi, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 昌吉州呼图壁县,"Hutubi, Xinjiang"
+us6000sasz,2026-02-22T16:57:46.738Z,6.8541,116.2942,629,7.1,mww,婆罗洲及苏拉威西,"57 km NNW of Kota Belud, Malaysia",priority,depth,,,,,,,,,,no_extra_network,unavailable,,,加里曼丹岛北部海域,Off northern Borneo
+us6000sa5f,2026-02-19T09:09:14.321Z,42.1906,80.5811,10,5,mb,中国西北部,"114 km NNE of Aksu, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 阿克苏地区温宿县,"Wensu, Xinjiang"
+us7000rs2q,2026-01-26T06:56:02.049Z,34.0108,103.2909,10,5.5,mww,中国西北部,"9 km SE of Dianga, China",regional,withheld,26,,,,,,7.639,,9.29008,no_extra_network,P_count,3,,甘肃 · 甘南州迭部县,"Diebu, Gansu"
+us7000rqjl,2026-01-19T11:32:06.410Z,27.1457,103.42,10,5.2,mww,印度至中国西南部,"34 km WSW of Zhaotong, China",regional,withheld,20,,,,,,26.528,,64.74058,no_extra_network,P_count,0,,云南 · 昭通市巧家县,"Qiaojia, Yunnan"
+us7000rqik,2026-01-19T06:21:10.336Z,36.7225,74.4411,23,5.6,mww,兴都库什及帕米尔,"49 km NNW of Barishal, Pakistan",margin_review,withheld,24,,,,,,40.43,,22.27278,no_extra_network,P_training,12,6,喀喇昆仑山,Karakoram
+us7000rpqr,2026-01-14T23:18:18.005Z,37.5943,95.1589,10,5,mb,中国西北部,"288 km S of Dunhuang, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 海西州,"Haixi, Qinghai"
+us7000rnjd,2026-01-08T21:14:18.879Z,38.3535,73.3517,133.557,5.4,mww,兴都库什及帕米尔,"57 km WNW of Murghob, Tajikistan",margin_review,depth,,,,,,,,,,no_extra_network,unavailable,,,塔吉克斯坦 · 帕米尔高原,"Pamir, Tajikistan"
+us7000rng1,2026-01-08T17:00:00.771Z,37.3514,74.5557,49.612,5.1,mww,兴都库什及帕米尔,"104 km SSE of Murghob, Tajikistan",margin_review,withheld,15,,,,,,,,6.71581,no_extra_network,P_count,0,,塔吉克斯坦 · 帕米尔高原,"Pamir, Tajikistan"
+us7000rmzt,2026-01-06T19:17:09.625Z,37.2224,74.5969,10,5,mww,兴都库什及帕米尔,"100 km N of Barishal, Pakistan",regional,withheld,14,,,,,,52.818,,22.22829,no_extra_network,P_count,0,,新疆 · 塔什库尔干县,"Tashkurgan, Xinjiang"
+us7000rme5,2026-01-04T08:30:06.436Z,42.3397,84.9827,10,5,mb,伊塞克湖至贝加尔湖,"116 km WSW of Baluntaicun, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 巴音郭楞州和静县,"Hejing, Xinjiang"
+us7000rm3k,2026-01-02T13:58:15.741Z,16.798,-99.3939,18,6.5,mww,墨西哥及危地马拉,"0 km W of San Marcos, Mexico",global_trigger,withheld,32,,,,,,15.618,,6.12045,no_extra_network,P_count,4,,墨西哥 · San Marcos,"San Marcos, Mexico"
+us7000rl2n,2025-12-27T15:05:55.388Z,24.6841,122.0354,63,6.6,mww,中国台湾地区,"29 km ESE of Yilan, Taiwan",global_trigger,solution,39,1440,6.622879954788552,67.443,50.976,51.562,12.211,replay/us7000rl2n.csv,5.37553,no_extra_network,compared,19,,台湾 · 宜兰县海域,"Off Yilan, Taiwan"
+us7000rkjm,2025-12-24T09:47:06.669Z,22.8982,121.2494,8,6,mww,中国台湾地区,"2025 Taitung, Taiwan Earthquake",margin_review,withheld,21,,,,,,55.244,,24.13366,no_extra_network,P_count,5,0,台湾 · 台东县,"Taitung, Taiwan"
+us6000rwgh,2025-12-22T10:31:27.918Z,-5.7036,145.5368,107,6.5,mww,新几内亚,"45 km NNE of Goroka, Papua New Guinea",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,巴布亚新几内亚 · Goroka,"Goroka, Papua New Guinea"
+us6000ruc4,2025-12-12T02:44:12.841Z,40.8899,142.8131,19,6.7,mww,日本至堪察加,"117 km NE of Kuji, Japan",global_trigger,withheld,33,,,,,,2.763,,4.21552,no_extra_network,P_training,12,6,日本 · 久慈外海,"Off Kuji, Japan"
+us6000ru41,2025-12-11T11:59:21.849Z,32.9472,88.6555,10,5.1,mb,印度至中国西南部,western Xizang,regional,withheld,17,,,,,,,,79.67341,no_extra_network,P_count,0,,西藏 · 那曲市双湖县,"Shuanghu, Tibet"
+us6000rtie,2025-12-08T21:52:41.325Z,40.9761,143.1504,19,6.6,mww,日本至堪察加,"129 km S of Honchō, Japan",global_trigger,withheld,23,,,,,,8.117,,18.72824,no_extra_network,unavailable,,,日本 · 本州东部外海,"Off eastern Honshu, Japan"
+us6000rtdt,2025-12-08T14:15:09.896Z,40.9984,142.1836,40.72,7.6,mww,日本至堪察加,"2025 Aomori Prefecture, Japan Earthquake",priority,solution,58,1440,7.438607756597947,29.316,31.155,26.842,6.585,replay/us6000rtdt.csv,4.30057,no_extra_network,compared,25,,日本 · 青森县外海,"Off Aomori, Japan"
+us6000rtcw,2025-12-08T11:24:54.434Z,23.8315,121.7444,10,5.2,mww,中国台湾地区,"21 km SE of Hualien City, Taiwan",margin_review,withheld,14,,,,,,72.958,,11.40015,no_extra_network,P_count,0,,台湾 · 花莲县海域,"Off Hualien, Taiwan"
+us6000rsy1,2025-12-06T20:41:49.288Z,60.3127,-139.5412,10.317,7,mww,阿拉斯加东南部至华盛顿州,2025 Hubbard Glacier Earthquake,priority,solution,64,1440,6.949319249970994,48.406,48.663,45.848,4.992,replay/us6000rsy1.csv,2.2637,no_extra_network,compared,38,,美国 · 哈伯德冰川,"Hubbard Glacier, Alaska"
+us7000rfgy,2025-12-04T07:44:06.341Z,41.0099,78.4441,9,5.8,mww,中国西北部,"136 km NNW of Tumxuk, China",regional,withheld,25,,,,,,12.572,,7.87029,no_extra_network,P_training,12,7,新疆 · 克孜勒苏州阿合奇县,"Akqi, Xinjiang"
+us6000rmjr,2025-11-10T05:00:48.113Z,23.1183,120.6686,10,5.1,mb,中国台湾地区,"21 km E of Yujing, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 台南市,"Tainan, Taiwan"
+us6000rmea,2025-11-09T08:03:39.367Z,39.485,143.3782,18,6.8,mww,日本至堪察加,"122 km E of Yamada, Japan",global_trigger,solution,49,1440,6.69373560681568,50.017,50.281,50.712,5.043,replay/us6000rmea.csv,5.34358,no_extra_network,compared,24,,日本 · 岩手县外海,"Off Iwate, Japan"
+us6000rjq8,2025-10-27T12:38:40.364Z,16.5419,-59.5574,9,6.5,mww,加勒比地区,"164 km E of Beauséjour, Guadeloupe",global_trigger,withheld,44,,,,,,40.631,,14.73081,no_extra_network,P_training,21,7,小安的列斯群岛,Lesser Antilles
+us6000rjf6,2025-10-25T11:45:23.099Z,43.0876,130.9954,561.251,5.2,mb,亚洲东部,"40 km NW of Slavyanka, Russia",regional,depth,,,,,,,,,,no_extra_network,unavailable,,,吉林 · 延边州珲春市,"Hunchun, Jilin"
+us6000rgi0,2025-10-11T03:18:16.154Z,27.0929,103.5002,10,5.2,mb,印度至中国西南部,"32 km SW of Zhaotong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,云南 · 昭通市鲁甸县,"Ludian, Yunnan"
+us6000rgf4,2025-10-10T20:29:20.075Z,-60.1875,-61.8164,5.639,7.6,mww,南安的列斯地区,Drake Passage,priority,withheld,36,,,,,,5.737,,2.04855,no_extra_network,mesh_angle,18,12,德雷克海峡,Drake Passage
+us6000rg2r,2025-10-10T11:12:05.407Z,7.2127,126.6578,47,6.7,mww,菲律宾群岛,"12 km SE of Santiago, Philippines",global_trigger,withheld,38,,,65.762,54.586,54.621,21.899,,9.11327,no_extra_network,compared,24,,菲律宾 · 棉兰老岛东岸,"Eastern Mindanao, Philippines"
+us6000rfwz,2025-10-10T01:43:59.585Z,7.2866,126.6902,59.425,7.4,mww,菲律宾群岛,"12 km E of Santiago, Philippines",priority,solution,55,1440,7.360789816288174,71.522,77.722,77.203,4.198,replay/us6000rfwz.csv,2.30828,no_extra_network,compared,25,,菲律宾 · 棉兰老岛东岸,"Eastern Mindanao, Philippines"
+us6000rfs1,2025-10-09T05:17:40.662Z,30.8826,99.8979,10,5.5,mww,印度至中国西南部,"208 km N of Daocheng, China",regional,withheld,24,,,,,,27.614,,16.10132,no_extra_network,P_count,2,,四川 · 甘孜州新龙县,"Xinlong, Sichuan"
+us6000rfi6,2025-10-07T23:52:12.499Z,23.9447,121.5836,10,5.1,mb,中国台湾地区,"4 km SSW of Hualien City, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 花莲县,"Hualien, Taiwan"
+us6000rfb2,2025-10-07T11:05:17.136Z,-6.7359,146.8404,98,6.6,mww,新几内亚,"17 km W of Lae, Papua New Guinea",global_trigger,withheld,41,,,,,,12.368,,2.28352,no_extra_network,unavailable,,,巴布亚新几内亚 · 莱城,"Lae, Papua New Guinea"
+us6000revn,2025-10-05T01:45:43.770Z,18.1246,119.8944,10,5.1,mb,菲律宾群岛,"62 km WNW of Pagsanahan Norte, Philippines",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,菲律宾 · 吕宋岛西侧海域,"West of Luzon, Philippines"
+us6000rdrz,2025-09-30T13:59:43.328Z,11.1557,124.111,10,6.9,mww,菲律宾群岛,"8 km ESE of Calape, Philippines",global_trigger,solution,52,1440,6.856768223618835,5.407,-1.213,1.197,17.904,replay/us6000rdrz.csv,4.25413,no_extra_network,compared,25,,菲律宾 · 宿务岛北部,"Northern Cebu, Philippines"
+us6000rd99,2025-09-26T21:49:58.787Z,34.9197,104.589,10,5.2,mww,中国西北部,"18 km NW of Hualin, China",regional,solution,20,1440,5.320368156738095,,,,29.429,replay/us6000rd99.csv,6.86231,no_extra_network,P_count,5,3,甘肃 · 定西市陇西县,"Longxi, Gansu"
+us7000qx2g,2025-09-18T18:58:14.939Z,53.1426,160.7206,27,7.8,mww,日本至堪察加,"140 km E of Petropavlovsk-Kamchatsky, Russia",priority,solution,75,1440,7.561710698945671,47.334,55.933,50.494,11.276,replay/us7000qx2g.csv,4.92013,no_extra_network,compared,23,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qvw5,2025-09-13T02:37:56.761Z,53.1969,160.1901,58,7.4,mww,日本至堪察加,"105 km E of Petropavlovsk-Kamchatsky, Russia",priority,solution,70,1440,7.237206761155769,65.017,66.277,65.722,7.558,replay/us7000qvw5.csv,3.44357,no_extra_network,compared,22,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qvtp,2025-09-12T21:42:10.839Z,29.1796,87.0157,10,5,mb,印度至中国西南部,"137 km N of Lobuche, Nepal",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us7000qra8,2025-08-27T13:10:59.947Z,24.8222,121.9111,114.91,5.3,mww,中国台湾地区,"17 km ENE of Yilan, Taiwan",margin_review,depth,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 宜兰县,"Yilan, Taiwan"
+us7000qr6d,2025-08-26T20:16:10.377Z,33.0193,88.3561,10,5,mb,印度至中国西南部,western Xizang,regional,withheld,8,,,,,,,,21.90983,no_extra_network,unavailable,,,西藏 · 那曲市双湖县,"Shuanghu, Tibet"
+us7000qqxi,2025-08-26T00:03:58.080Z,33.9261,87.7533,10,5.1,mb,印度至中国西南部,western Xizang,regional,withheld,11,,,,,,,,8.28216,no_extra_network,unavailable,,,西藏 · 那曲市双湖县,"Shuanghu, Tibet"
+us6000r2xq,2025-08-22T02:16:18.246Z,-60.3187,-61.9221,10,7.5,mww,南安的列斯地区,2025 Southern Drake Passage Earthquake,priority,withheld,37,,,7.043,11.134,11.618,22.931,,2.96825,no_extra_network,compared,19,,德雷克海峡,Drake Passage
+us6000qxt4,2025-08-03T05:37:55.148Z,50.5853,157.8643,30,6.8,mww,日本至堪察加,"123 km E of Severo-Kuril’sk, Russia",global_trigger,withheld,43,,,,,,13.348,,3.35044,no_extra_network,P_training,17,7,千岛群岛北部海域,Northern Kuril Islands
+us6000qw6q,2025-07-30T00:09:58.961Z,52.1946,159.8008,36.622,6.9,mww,日本至堪察加,"125 km SE of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us6000qw60,2025-07-29T23:24:52.483Z,52.4948,160.2395,35,8.8,mww,日本至堪察加,"2025 Kamchatka Peninsula, Russia Earthquake",priority,withheld,72,,,36.315,21.647,21.743,19.921,,14.53472,no_extra_network,compared,23,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us6000qw1a,2025-07-29T17:53:40.918Z,-23.4497,178.858,553,6.6,mww,克马德克至萨摩亚,south of the Fiji Islands,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,斐济群岛以南海域,South of the Fiji Islands
+us6000qvsf,2025-07-28T22:10:35.109Z,-57.605,157.0388,31,7,mww,新西兰地区,Macquarie Island region,priority,sensitive,37,900,6.85260008613076,52.526,48.965,49.804,13.613,replay/us6000qvsf.csv,9.74838,extended_unconfirmed,compared,22,,麦夸里岛海域,Macquarie Island region
+us6000quy1,2025-07-24T23:37:56.601Z,-14.9093,-175.7016,314.151,6.6,mww,克马德克至萨摩亚,"187 km SSE of Mata-Utu, Wallis and Futuna",global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,西南太平洋 · 斐济群岛海域,"Fiji region, SW Pacific"
+us7000qdz2,2025-07-20T07:23:02.065Z,52.8915,160.7461,34.991,6.5,mww,日本至堪察加,"143 km E of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qdyw,2025-07-20T07:07:42.573Z,52.6981,160.8332,10,6.6,mww,日本至堪察加,"153 km ESE of Petropavlovsk-Kamchatsky, Russia",global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qdyl,2025-07-20T06:49:04.327Z,52.8301,160.6816,34,7.4,mww,日本至堪察加,"2025 Eastern Kamchatka, Russia Earthquake",priority,solution,41,1440,7.30764993588327,,,,3.364,replay/us7000qdyl.csv,3.70475,no_extra_network,P_training,14,5,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qdye,2025-07-20T06:28:17.860Z,52.9286,160.6233,23,6.6,mww,日本至堪察加,"134 km E of Petropavlovsk-Kamchatsky, Russia",global_trigger,withheld,68,,,50.114,53.653,52.684,8.882,,2.63352,no_extra_network,compared,23,,俄罗斯 · 堪察加东岸外海,"Off eastern Kamchatka, Russia"
+us7000qd1y,2025-07-16T20:37:41.667Z,54.5652,-160.4689,38,7.3,mww,阿拉斯加及阿留申弧,"2025 Sand Point, Alaska Earthquake",priority,solution,39,1440,7.247315261807004,,,,11.559,replay/us7000qd1y.csv,5.05199,no_extra_network,P_count,0,,美国 · 阿拉斯加半岛外海,Off the Alaska Peninsula
+us7000qcik,2025-07-14T05:49:58.119Z,-6.2201,131.2331,70.687,6.7,mww,巽他弧,"180 km WSW of Tual, Indonesia",global_trigger,solution,41,1440,6.723202056536842,26.605,18.808,22.943,4.277,replay/us7000qcik.csv,3.62237,no_extra_network,compared,20,,印度尼西亚 · 卡伊群岛海域,"Kai Islands region, Indonesia"
+us7000q9b5,2025-06-28T08:32:20.957Z,-60.9793,-38.9672,10,6.6,mww,南安的列斯地区,Scotia Sea,global_trigger,withheld,22,,,,,,12.434,,7.66078,no_extra_network,seafloor,15,10,斯科舍海,Scotia Sea
+us7000q91k,2025-06-27T04:25:53.731Z,34.4403,98.9489,10,5.1,mb,中国西北部,"200 km W of Oula Xiuma, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,青海 · 果洛州玛沁县,"Maqen, Qinghai"
+us6000qjj5,2025-06-11T11:00:28.001Z,23.3659,121.6239,29.331,5.9,mww,中国台湾地区,"67 km S of Hualien City, Taiwan",margin_review,withheld,20,,,,,,12.895,,10.5919,no_extra_network,P_count,5,1,台湾 · 台东县海域,"Off Taitung, Taiwan"
+us6000qhzg,2025-06-04T20:31:55.417Z,26.3717,100.0201,10,5,mww,印度至中国西南部,"21 km SSE of Jinhua, China",regional,withheld,13,,,,,,,,16.6371,no_extra_network,unavailable,,,云南 · 大理州洱源县,"Eryuan, Yunnan"
+us7000q0bm,2025-05-20T15:05:59.387Z,-3.7575,144.8116,16.819,6.5,mww,新几内亚,"89 km ENE of Angoram, Papua New Guinea",global_trigger,withheld,37,,,,,,14.14,,9.15754,no_extra_network,P_sectors,21,4,巴布亚新几内亚海域,Off Papua New Guinea
+us7000pyq7,2025-05-11T21:11:22.060Z,29.0536,87.6068,9,5.5,mww,印度至中国西南部,"126 km W of Rikaze, China",regional,withheld,21,,,,,,14.095,,8.81267,no_extra_network,P_count,8,3,西藏 · 日喀则市拉孜县,"Lhatse, Tibet"
+us7000px8h,2025-05-05T10:53:27.776Z,23.909,121.9671,27,5.6,mww,中国台湾地区,"37 km ESE of Hualien City, Taiwan",margin_review,withheld,18,,,,,,22.551,,16.04393,no_extra_network,P_count,6,1,台湾 · 花莲县海域,"Off Hualien, Taiwan"
+us7000px8b,2025-05-05T10:09:59.032Z,23.9405,122.0201,10,5.1,mww,中国台湾地区,"42 km E of Hualien City, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 花莲县海域,"Off Hualien, Taiwan"
+us7000pwkn,2025-05-02T12:58:26.014Z,-56.8094,-68.1019,10,7.4,mww,南安的列斯地区,2025 Drake Passage Earthquake,priority,withheld,32,,,,,,17.761,,9.95903,no_extra_network,seafloor,17,12,德雷克海峡,Drake Passage
+us7000pvtr,2025-04-29T14:53:37.897Z,-54.2616,155.6446,18.957,6.8,mww,新西兰地区,Macquarie Island region,global_trigger,solution,20,1440,6.82997982077648,,,,6.06,replay/us7000pvtr.csv,3.22221,no_extra_network,P_count,9,4,麦夸里岛海域,Macquarie Island region
+us7000pvry,2025-04-29T08:17:23.297Z,33.4369,81.8287,10,5,mww,印度至中国西南部,western Xizang,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 阿里地区日土县,"Rutog, Tibet"
+us7000pv6f,2025-04-26T04:21:49.088Z,31.09,98.982,10,5.1,mww,印度至中国西南部,"171 km E of Qamdo, China",regional,withheld,12,,,,,,,,73.32539,no_extra_network,P_count,0,,四川 · 甘孜州白玉县,"Baiyu, Sichuan"
+us6000q6cs,2025-04-16T01:42:59.524Z,-47.8089,99.613,10,6.6,mww,印度洋,southeast Indian Ridge,global_trigger,withheld,21,,,,,,18.197,,5.12582,no_extra_network,mesh_angle,15,8,东南印度洋洋中脊,Southeast Indian Ridge
+us6000q5tp,2025-04-13T20:03:22.841Z,-25.9815,-178.3309,271,6.5,mww,克马德克至萨摩亚,south of the Fiji Islands,global_trigger,depth,,,,,,,,,,no_extra_network,unavailable,,,斐济群岛以南海域,South of the Fiji Islands
+us6000q4v3,2025-04-09T01:53:25.983Z,24.5689,121.8518,68.993,5,mww,中国台湾地区,"23 km SSE of Yilan, Taiwan",margin_review,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 宜兰县,"Yilan, Taiwan"
+us6000q41n,2025-04-04T20:04:38.129Z,-6.3025,151.6257,9,6.9,mww,俾斯麦及所罗门群岛,"184 km ESE of Kimbe, Papua New Guinea",global_trigger,withheld,45,,,,,,16.39,,25.08355,no_extra_network,P_training,28,7,巴布亚新几内亚海域,Off Papua New Guinea
+us6000q3nw,2025-04-03T14:09:29.739Z,52.4538,-32.1071,10,6.9,mww,大西洋,Reykjanes Ridge,global_trigger,withheld,43,,,-1.187,4.519,18.298,13.0,,3.73442,no_extra_network,compared,20,,雷克雅内斯海岭,Reykjanes Ridge
+us7000pntq,2025-03-30T12:18:50.362Z,-20.3036,-174.0718,29,7,mww,克马德克至萨摩亚,"61 km SSE of Pangai, Tonga",priority,withheld,43,,,33.25,29.224,23.87,4.394,,8.36675,no_extra_network,compared,24,,汤加群岛,Tonga Islands
+us7000pnf2,2025-03-28T17:17:27.868Z,0.7561,-29.7635,12.323,6.6,mww,大西洋,central Mid-Atlantic Ridge,global_trigger,insufficient,,,,,,,,,,no_extra_network,unavailable,,,大西洋中脊中段,Central Mid-Atlantic Ridge
+us7000pn9z,2025-03-28T06:32:04.777Z,21.6975,95.969,10,6.7,mww,缅甸及东南亚,Burma (Myanmar),global_trigger,withheld,21,,,,,,39.218,,90.18528,no_extra_network,unavailable,,,缅甸 · 曼德勒,"Mandalay, Myanmar"
+us7000pn9s,2025-03-28T06:20:52.715Z,22.011,95.9363,10,7.7,mww,缅甸及东南亚,"2025 Mandalay, Burma (Myanmar) Earthquake",priority,withheld,54,,,45.675,46.817,49.655,7.968,,3.1603,no_extra_network,compared,27,,缅甸 · 曼德勒,"Mandalay, Myanmar"
+us7000pmem,2025-03-25T01:43:11.796Z,-46.7305,165.8632,21,6.7,mww,新西兰地区,"170 km WSW of Riverton, New Zealand",global_trigger,withheld,47,,,33.324,34.026,37.176,7.027,,7.93797,no_extra_network,compared,23,,新西兰 · 南岛西岸外海,"Off western South Island, New Zealand"
+us7000pm7w,2025-03-24T11:21:38.311Z,28.1045,105.3353,10,5,mb,印度至中国西南部,"12 km SW of Xuyong, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,四川 · 泸州市叙永县,"Xuyong, Sichuan"
+us6000pyi3,2025-03-13T05:09:38.116Z,23.0969,121.5318,14.692,5.2,mww,中国台湾地区,"97 km S of Hualien City, Taiwan",margin_review,withheld,8,,,,,,36.486,,59.01835,no_extra_network,unavailable,,,台湾 · 台东县海域,"Off Taitung, Taiwan"
+us6000pxvx,2025-03-10T02:33:14.609Z,71.176,-8.1733,10,6.5,mww,北极地区,"34 km NE of Olonkinbyen, Svalbard and Jan Mayen",global_trigger,solution,40,1440,6.513282905354625,,,,11.308,replay/us6000pxvx.csv,22.92999,no_extra_network,mesh_angle,23,11,挪威 · 扬马延岛,"Jan Mayen, Norway"
+us6000pxlv,2025-03-08T08:50:17.952Z,28.5719,87.5508,10,5,mww,印度至中国西南部,"100 km NE of Lobuche, Nepal",regional,withheld,10,,,,,,,,16.18374,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000pvwf,2025-02-27T21:06:10.378Z,27.8626,85.9232,10,5,mww,印度至中国西南部,"11 km SSW of Kodāri̇̄, Nepal",margin_review,withheld,8,,,,,,,,61.56122,no_extra_network,unavailable,,,尼泊尔 · 科达里,"Kodari, Nepal"
+us7000pdvt,2025-02-15T01:48:11.119Z,49.9991,88.2237,13,5.7,mww,伊塞克湖至贝加尔湖,"32 km W of Kosh-Agach, Russia",margin_review,solution,20,1440,5.616891168826843,,,,3.252,replay/us7000pdvt.csv,6.47464,no_extra_network,P_count,9,6,俄罗斯 · 阿尔泰山,"Altai, Russia"
+us7000pcdl,2025-02-08T23:23:14.697Z,17.6506,-82.395,14.326,7.6,mww,加勒比地区,"210 km SSW of George Town, Cayman Islands",priority,solution,56,1440,7.58563917802728,,,,1.966,replay/us7000pcdl.csv,4.62303,no_extra_network,P_training,20,6,加勒比海西北部,Northwestern Caribbean Sea
+us7000pbcv,2025-02-04T23:42:32.536Z,41.2296,83.7725,10,5,mb,中国西北部,"88 km SE of Kuqa, China",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,新疆 · 阿克苏地区库车市,"Kuqa, Xinjiang"
+us7000p9zz,2025-01-30T07:16:17.282Z,23.163,120.5711,10,5,mb,中国台湾地区,"12 km ENE of Yujing, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 台南市,"Tainan, Taiwan"
+us7000p9yj,2025-01-30T02:11:53.748Z,23.1643,120.5775,10,5.1,mww,中国台湾地区,"12 km ENE of Yujing, Taiwan",regional,withheld,9,,,,,,15.698,,27.10835,no_extra_network,P_count,1,,台湾 · 嘉义县,"Chiayi, Taiwan"
+us6000pmhf,2025-01-27T00:18:49.485Z,22.7251,121.0882,10,5,mb,中国台湾地区,"71 km ENE of Donggang, Taiwan",regional,withheld,8,,,,,,,,28.35703,no_extra_network,unavailable,,,台湾 · 台东县,"Taitung, Taiwan"
+us6000pmct,2025-01-25T23:38:52.789Z,23.1079,120.4471,10,5.2,mww,中国台湾地区,"2 km SW of Yujing, Taiwan",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,台湾 · 台南市,"Tainan, Taiwan"
+us6000pmaf,2025-01-25T11:49:17.031Z,23.2435,120.3972,10,5.1,mww,中国台湾地区,"14 km NNW of Yujing, Taiwan",regional,withheld,10,,,,,,2.624,,30.4405,no_extra_network,P_count,0,,台湾 · 台南市,"Tainan, Taiwan"
+us6000plh9,2025-01-21T18:48:21.736Z,21.4057,121.0111,11.338,5.1,mww,中国台湾地区,"71 km SSE of Hengchun, Taiwan",margin_review,withheld,17,,,,,,17.732,,21.41457,no_extra_network,P_count,0,,台湾 · 屏东县海域,"Off Pingtung, Taiwan"
+us6000plbf,2025-01-20T21:03:11.864Z,28.3855,87.5651,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定结县,"Dinggye, Tibet"
+us6000pl8l,2025-01-20T16:26:24.700Z,23.134,120.4374,10,5.1,mb,中国台湾地区,"2 km WNW of Yujing, Taiwan",regional,withheld,19,,,,,,,,99.30342,no_extra_network,unavailable,,,台湾 · 台南市,"Tainan, Taiwan"
+us6000pl8h,2025-01-20T16:17:26.812Z,23.1816,120.5448,16,6,mww,中国台湾地区,"10 km NE of Yujing, Taiwan",regional,solution,19,1440,5.9868294480159525,,,,7.357,replay/us6000pl8h.csv,9.77642,extended_consistent,P_training,11,6,台湾 · 台南市,"Tainan, Taiwan"
+us6000pjpb,2025-01-13T12:58:22.257Z,28.4815,87.4058,10,5.1,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000pjp9,2025-01-13T12:57:37.995Z,28.405,87.3079,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000pjny,2025-01-13T12:19:32.252Z,31.8326,131.5525,39,6.8,mww,日本西南部及琉球群岛,"15 km SE of Miyazaki, Japan",global_trigger,solution,35,1440,6.814196170792322,76.961,76.075,78.753,6.863,replay/us6000pjny.csv,7.21959,no_extra_network,compared,18,,日本 · 宫崎外海,"Off Miyazaki, Japan"
+us6000pijd,2025-01-08T07:44:22.866Z,34.8006,97.4685,10,5.5,mww,中国西北部,"Southern Qinghai, China",regional,withheld,21,,,,,,9.716,,7.0512,no_extra_network,P_count,2,,青海 · 果洛州玛多县,"Madoi, Qinghai"
+us6000piij,2025-01-08T03:51:21.676Z,28.4359,87.3648,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000piar,2025-01-07T01:37:13.647Z,28.7969,87.2321,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则南部,"Southern Shigatse, Tibet"
+us6000piak,2025-01-07T01:24:25.911Z,28.4845,87.4575,10,5,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000pkpp,2025-01-07T01:14:42.239Z,28.5282,87.356,10,5.2,mb,印度至中国西南部,"83 km NE of Lobuche, Nepal",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则南部,"Southern Shigatse, Tibet"
+us6000pia7,2025-01-07T01:13:27.197Z,28.4421,87.4659,10,5.2,mb,印度至中国西南部,Southern Tibetan Plateau,regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则南部,"Southern Shigatse, Tibet"
+us6000pks6,2025-01-07T01:10:54.880Z,28.8057,87.1343,10,5.2,mb,印度至中国西南部,"100 km NNE of Lobuche, Nepal",regional,withheld,18,,,,,,,,64.57766,no_extra_network,P_count,0,,西藏 · 日喀则南部,"Southern Shigatse, Tibet"
+us6000pks1,2025-01-07T01:09:13.529Z,28.7537,87.1968,10,5.4,mb,印度至中国西南部,"96 km NNE of Lobuche, Nepal",regional,insufficient,,,,,,,,,,no_extra_network,unavailable,,,西藏 · 日喀则南部,"Southern Shigatse, Tibet"
+us6000pi9w,2025-01-07T01:05:16.734Z,28.6036,87.3781,10,7.1,mww,印度至中国西南部,2025 Southern Tibetan Plateau Earthquake,priority,withheld,55,,,76.496,79.911,81.855,7.64,,11.51602,no_extra_network,compared,27,,西藏 · 日喀则市定日县,"Dingri, Tibet"
+us6000pi67,2025-01-06T15:26:46.849Z,33.4298,87.0306,10,5.2,mb,印度至中国西南部,Tibetan Plateau,regional,withheld,10,,,,,,,,9.99177,no_extra_network,P_count,0,,西藏 · 那曲市尼玛县,"Nyima, Tibet"
