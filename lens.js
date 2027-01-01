@@ -758,6 +758,7 @@ const lookup77=(()=>{
       r.stamp.title=zone==='utc'?dateOf(r.time+28800000).slice(0,19).replace('T',' ')+' 北京时间':r.utc.slice(0,19).replace('T',' ')+' UTC';
       r.link.setAttribute('aria-label',$('h2',r.link).textContent+'，'+r.shown.slice(0,19).replace('T',' ')+' '+name+'，查看报告');
     }
+    timeline();
     const group=$('.months66');
     group.replaceChildren();
     for(const month of [...options].sort().reverse()){
@@ -770,6 +771,75 @@ const lookup77=(()=>{
       group.append(b);
     }
   }
+  const timeline78=$('.timeline78'),tabs78=$('.tabs78');
+  if(tabs78){
+    tabs78.hidden=false;
+    $('.line78').append($('.utility66'));
+  }
+  function timeline(){
+    if(!timeline78)return;
+    const bins=new Map(),ns='http://www.w3.org/2000/svg';
+    for(const r of rows){
+      const key=r.day.slice(0,7);
+      if(!bins.has(key))bins.set(key,{total:0,big:0});
+      const b=bins.get(key);b.total++;if(r.magnitude>=7)b.big++;
+    }
+    if(!bins.size)return;
+    timeline78.hidden=false;
+    const keys=[...bins.keys()].sort(),from=keys[0].slice(0,4),to=keys.at(-1).slice(0,4);
+    const axis=$('.series78'),title=$('[data-period-view]');axis.replaceChildren();
+    const months=[],end=Date.parse(keys.at(-1)+'-01T00:00:00Z');
+    let t=new Date(keys[0]+'-01T00:00:00Z');
+    while(t.getTime()<=end&&months.length<240){months.push(t.toISOString().slice(0,7));t.setUTCMonth(t.getUTCMonth()+1);}
+    const max=Math.max(...[...bins.values()].map(b=>b.total),1);
+    axis.dataset.max78=String(max);
+    const selected=key=>lo===key+'-01'&&hi===monthEnd(key);
+    function show(msg){
+      const active=months.find(selected);
+      title.textContent=msg||(active?active+' · '+bins.get(active)?.total+' 场 · 再选清除':from+(to===from?'':' – '+to)+'  /  按月筛选');
+    }
+    for(const [i,key]of months.entries()){
+      const btn=document.createElement('button'),label=document.createElement('span');
+      const b=bins.get(key)||{total:0,big:0};btn.type='button';btn.dataset.bar78=key;
+      const msg=key+' · '+b.total+' 场 · 其中 '+b.big+' 场 M ≥ 7';
+      btn.setAttribute('aria-label',msg);btn.setAttribute('aria-pressed',String(selected(key)));
+      btn.disabled=!b.total;
+      const svg=document.createElementNS(ns,'svg');svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('viewBox','0 0 24 64');svg.setAttribute('preserveAspectRatio','none');
+      function mark(n,start,cls){
+        if(!n)return;const rect=document.createElementNS(ns,'rect'),u=60/max;
+        for(const [k,v] of Object.entries({x:2.2,width:19.6,y:64-start*u,height:n*u,class:cls}))rect.setAttribute(k,String(v));
+        svg.append(rect);
+      }
+      mark(b.total-b.big,b.total-b.big,'regular78');mark(b.big,b.total,'major78');
+      btn.append(svg);
+      const mo=Number(key.slice(-2));
+      if(!i||mo===1||mo===7||i===months.length-1){
+        label.textContent=!i||mo===1?key.slice(0,4):mo+'月';
+        if(i===months.length-1&&mo!==1)label.className='last78';
+        if(!i||mo===1)label.classList.add('year78');
+        if(i===0||i===months.length-1||months.length-i>=3)btn.append(label);
+      }
+      btn.addEventListener('pointerenter',()=>show(msg));btn.addEventListener('pointerleave',()=>show());
+      btn.addEventListener('focus',()=>show(msg));btn.addEventListener('blur',()=>show());
+      btn.addEventListener('click',()=>{
+        if(selected(key))lo=hi='';
+        else{lo=key+'-01';hi=monthEnd(key);}
+        update();show();
+      });
+      axis.append(btn);
+    }
+    function refresh(){
+      for(const b of $$('[data-bar78]'))b.setAttribute('aria-pressed',String(selected(b.dataset.bar78)));
+      show();
+    }
+    timeline78.refresh=refresh;refresh();
+  }
+  // Persist just a same-site query in this tab. The event URL itself stays portable.
+  if(tabs78)list.addEventListener('click',event=>{
+    const item=event.target.closest('[data-entry]');if(!item||event.target.closest('[download]'))return;
+    try{sessionStorage.setItem('rl-last-query',JSON.stringify({id:item.dataset.entry,at:Date.now(),q:location.search,route:'index'}));}catch{}
+  },true);
   const monthEnd = m => dateOf(Date.UTC(+m.slice(0,4),+m.slice(5),0)).slice(0,10);
   // Parse numbers before removing punctuation. A magnitude is never matched by a date or event ID.
   const index77=$('#search77');
@@ -862,7 +932,7 @@ const lookup77=(()=>{
       lastOrder=sort.value;
     }
     matches=rows.filter(r=>
-      (kind==='all'||kind===r.kind)&&(!lo||r.day>=lo)&&(!hi||r.day<=hi)&&
+      (kind==='all'||kind===r.kind||r.tags.includes(kind))&&(!lo||r.day>=lo)&&(!hi||r.day<=hi)&&
       (mag.value==='all'||r.magnitude>=+mag.value)&&
       (mech.value==='all'||r.mech===mech.value)&&
       (product.value==='all'||r.tags.includes(product.value))&&tests.every(test=>test(r)));
@@ -892,7 +962,7 @@ const lookup77=(()=>{
     $('.paging66').hidden=pages<=1;
     back.disabled=page<=1;more.disabled=page>=pages;
     $('[data-pages]').textContent=page+' / '+pages;
-    showFilters();syncAddress();extra77();
+    showFilters();syncAddress();extra77();timeline78?.refresh?.();
   }
   function closeDates(focus=false){
     dateBox.open=false;
@@ -1000,7 +1070,7 @@ const lookup77=(()=>{
     kind=$$('[data-kind-choice]').some(b=>b.dataset.kindChoice===p.get('kind'))?p.get('kind'):'all';
     arrival=lookup.has(p.get('event'))?p.get('event'):'';
     page=Math.max(1,Math.trunc(Number(p.get('page')))||1);
-    bar.hidden=false;updateClocks();update(true);
+    bar.hidden=false;updateClocks();update(true); if(tabs78)root.classList.add('enhanced78');
     if(arrival)requestAnimationFrame(()=>lookup.get(arrival)?.el.scrollIntoView({block:'nearest'}));
   }
   init();
@@ -1076,6 +1146,19 @@ const lookup77=(()=>{
  const rows=[...list.querySelectorAll('a[data-key]')],step=18;
  const byId=new Map(rows.map(r=>[r.dataset.key,r]));
  const activeFilter=el=>el.tagName==='SELECT'?el.selectedIndex>0:!!el.value;
+ const expand=$('.more77'),shortcuts=[...root.querySelectorAll('[data-kind77]')];
+ const showMore=value=>{root.classList.toggle('showfilters77',value);expand.setAttribute('aria-expanded',String(value));expand.querySelector('span').textContent=value?'收起':'筛选';};
+ expand.addEventListener('click',()=>showMore(!root.classList.contains('showfilters77')));
+ root.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&root.classList.contains('showfilters77')&&e.target!==find&&expand.offsetWidth){
+     showMore(false);expand.focus({preventScroll:true});
+   }
+ });
+ for(const el of shortcuts)el.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+    e.preventDefault();const s=$('select[name=kind]');s.value=el.dataset.kind77===s.value?'':el.dataset.kind77;
+    page=0;paint();save('pushState');
+ });
  let page=0,previousMode=null,pick=null;
  const params=()=>new URLSearchParams(location.search);
  function save(action='replaceState'){
@@ -1114,7 +1197,10 @@ const lookup77=(()=>{
      }
    });
    out.textContent=invalid?'开始日期不能晚于结束日期':hits.length?'共 '+hits.length+' 场　·　点击行查看记录':'没有匹配的地震，请调整筛选条件';
-   reset.hidden=!(find.value||filters.some(activeFilter));
+   const n=filters.filter(activeFilter).length;
+   expand.querySelector('b').textContent=n?' '+n:'';
+   for(const el of shortcuts){if(el.dataset.kind77===kind)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');}
+   reset.hidden=!(find.value||n);
    pager.hidden=pages<=1;$('[data-prev77]').disabled=page===0;$('[data-next77]').disabled=page>=pages-1;
    pager.querySelector('span').textContent=(page+1)+' / '+pages;
  }
@@ -1157,6 +1243,14 @@ const lookup77=(()=>{
     const recent=JSON.parse(sessionStorage.getItem('rl-last-query')||'null');
     if(recent&&recent.id===id&&Date.now()-recent.at<3600000&&recent.q.length<680){
       const q=new URLSearchParams(recent.q);
+      if(recent.route==='index'){
+        const keys=['event','tz','q','sort','level','from','to','page','mechanism','product','kind'];
+        for(const key of [...q.keys()])if(!keys.includes(key))q.delete(key);
+        q.set('event',id);
+        const back=report.querySelector('.crumb77 a[href="../../index.html"]');
+        if(back){back.href='../../index.html?'+q.toString()+'#event-'+id;back.textContent='返回地震目录';}
+        return;
+      }
       for(const key of [...q.keys()])if(!['event','tz','q','sort','mag','from','to','page','year','kind'].includes(key))q.delete(key);
       q.set('event',id);
       for(const a of report.querySelectorAll('[data-archive-return]'))a.href='../../history.html?'+q.toString()+'#case-'+id;
