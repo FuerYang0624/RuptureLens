@@ -1,0 +1,33 @@
+{
+  "audience": "公众可查看位置、时间和地震动估计。研究者可复查台站、波形拟合、节面和不同观测给出的约束。",
+  "catalog": {
+    "detail": "波形回放记录",
+    "history": "波形回放",
+    "reports": "事件报告",
+    "search": "搜索地名、日期、震级或事件号"
+  },
+  "density": "standard",
+  "name": "RuptureLens",
+  "navigation": {
+    "data": "InSAR 数据",
+    "index": "地震目录",
+    "methods": "平台介绍",
+    "software": "程序下载",
+    "tsunami": "海啸预警"
+  },
+  "palette": {
+    "accent": "#076558",
+    "ink": "#142e39",
+    "paper": "#f2f7f5",
+    "rule": "#cedbd9"
+  },
+  "purpose": "震后快速响应与震源研究",
+  "sections": {
+    "ai": "AI 复核",
+    "data": "下载与出处",
+    "finite": "破裂约束",
+    "mechanism": "震源机制",
+    "wave": "波形检验"
+  },
+  "summary": "先确认哪里发生了地震、哪些地方可能震感强，再用波形检验震源机制和破裂范围。每项结果都保留资料来源、适用范围和可下载的证据。"
+}

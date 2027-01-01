@@ -4,6 +4,10 @@
 
 RuptureLens 公开震后科研试算与历史波形回放。本仓库存放网站和获准公开的研究成果。观测、机构估计和独立反演分开标注。请核对版本与数据时间。自动结果可能修订或撤回。请查阅相应区域主管部门的最新公报。
 
+0.7.7 新增[2025–2026 波形回放](https://fueryang0624.github.io/RuptureLens/history.html)，提供[目录 CSV](https://fueryang0624.github.io/RuptureLens/replay/catalogue.csv)、[目录震中 KML](https://fueryang0624.github.io/RuptureLens/replay/epicentres.kml)和[数值诊断](https://fueryang0624.github.io/RuptureLens/replay/summary.json)。
+
+0.7.7 增加[双模型复核说明](https://fueryang0624.github.io/RuptureLens/methods.html#ai77)，分开展示波形解、有限断层分辨能力与地震动估计。可分别查看 MMI、PGA、PGV、居民点估计与地震动分区 KML。
+
 0.6.9 增加[陆地地震动估计](https://fueryang0624.github.io/RuptureLens/methods.html#motion69)。事件页提供 MMI、PGA 与 PGV 三联图、七波段 GeoTIFF、格点 CSV、KML、GeoJSON 和参数说明。台站参与情况和机构对照分别标注。
 
 0.6.8 修订 [有限断层分析](https://fueryang0624.github.io/RuptureLens/methods.html#source68)。四震均未解析出可靠滑移分布，撤下旧候选面地图。查看[会宁波形与合成试验](https://fueryang0624.github.io/RuptureLens/evaluation.html#comparison-us7000u61t)。
