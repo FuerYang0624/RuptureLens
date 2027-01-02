@@ -1,0 +1,49 @@
+{
+ "schema": "rl-insar/81",
+ "datasets": [
+  {
+   "event": "us6000u43g",
+   "track": "112A",
+   "version": 1,
+   "folder": "us6000u43g/112A/v1",
+   "title": "西藏 · 那曲市巴青县",
+   "sensor": "NISAR",
+   "direction": "ascending",
+   "reference": "2026-10-19",
+   "secondary": "2026-10-31",
+   "points": 6883,
+   "los": [
+    -1.5205,
+    0.592
+   ],
+   "authors": [
+    "NASA / ISRO",
+    "COMET LiCSAR"
+   ],
+   "license": "NASA 与 ISRO 开放数据，引用 COMET LiCSAR",
+   "processor": "COMET LiCSAR"
+  },
+  {
+   "event": "us6000u43g",
+   "track": "091D",
+   "version": 1,
+   "folder": "us6000u43g/091D/v1",
+   "title": "西藏 · 那曲市巴青县",
+   "sensor": "NISAR",
+   "direction": "descending",
+   "reference": "2026-10-18",
+   "secondary": "2026-10-30",
+   "points": 7041,
+   "los": [
+    -0.7221,
+    0.4202
+   ],
+   "authors": [
+    "NASA / ISRO",
+    "COMET LiCSAR"
+   ],
+   "license": "NASA 与 ISRO 开放数据，引用 COMET LiCSAR",
+   "processor": "COMET LiCSAR"
+  }
+ ]
+}

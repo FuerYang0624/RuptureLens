@@ -4,6 +4,8 @@
 
 RuptureLens 汇集震后速报、波形反演和多源观测。本仓库存放网站和获准公开的研究成果。观测、机构估计和独立反演分开标注。请核对版本与数据时间。自动结果可能修订或撤回。请查阅相应区域主管部门的最新公报。
 
+0.8.0 增加[破裂过程](https://fueryang0624.github.io/RuptureLens/methods.html#rupture80)。千岛群岛南部、拉特群岛和巴青三场给出两个节面的滑移分布、震源时程与不确定度，并标明等级。[InSAR 共享数据](https://fueryang0624.github.io/RuptureLens/data.html)采用统一格式。事件页可以打开本地断层模型或形变数据，与本站结果放在同一张图上，文件不会上传。
+
 0.7.9 [震源速报](https://fueryang0624.github.io/RuptureLens/)以时间排列，提供地球定位和[2025–2026 完整目录](https://fueryang0624.github.io/RuptureLens/history.html)，提供[目录 CSV](https://fueryang0624.github.io/RuptureLens/replay/catalogue.csv)、[目录震中 KML](https://fueryang0624.github.io/RuptureLens/replay/epicentres.kml)和[数值诊断](https://fueryang0624.github.io/RuptureLens/replay/summary.json)。
 
 0.7.7 增加[双模型复核说明](https://fueryang0624.github.io/RuptureLens/methods.html#ai77)，分开展示波形解、有限断层分辨能力与地震动估计。可分别查看 MMI、PGA、PGV、居民点估计与地震动分区 KML。

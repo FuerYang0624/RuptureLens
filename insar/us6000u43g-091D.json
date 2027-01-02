@@ -1,0 +1,41 @@
+{
+ "schema": "rl-insar/81",
+ "version": 1,
+ "event": "us6000u43g",
+ "sensor": "NISAR",
+ "track": "091D",
+ "direction": "descending",
+ "look": "left",
+ "reference": "2026-10-18",
+ "secondary": "2026-10-30",
+ "file": "us6000u43g-091D.csv",
+ "unit": "m",
+ "positive": "toward",
+ "processor": "COMET LiCSAR",
+ "authors": [
+  "NASA / ISRO",
+  "COMET LiCSAR"
+ ],
+ "license": "NASA 与 ISRO 开放数据，引用 COMET LiCSAR",
+ "notes": "1 km 网格，含长波项",
+ "points": 7041,
+ "averaged_to_km": null,
+ "los_min_m": -0.7221,
+ "los_max_m": 0.4202,
+ "bounds": [
+  93.3797,
+  32.02,
+  94.4007,
+  32.8857
+ ],
+ "columns": {
+  "los_m": "metres, toward the satellite positive",
+  "look": "unit vector from ground to satellite, east north up"
+ },
+ "remarks": [
+  "远场中位数 -3.3 cm，联合反演会为每条轨道单独估计常数和斜面",
+  "与本站机制正演的最大相关系数 0.82"
+ ],
+ "source_sha256": "a39b8595a08c027a146e52b32f4ee21fc11786281d2ebe550b81fa13652222ac",
+ "added": "2027-01-01T17:14:37Z"
+}
